@@ -3,7 +3,7 @@
   "edition": {
     "number": 22,
     "publishedAt": "2026-12-03T21:32:24+10:30",
-    "lastUpdatedAt": "2026-12-03T22:55:08+10:30",
+    "lastUpdatedAt": "2026-12-03T23:15:55+10:30",
     "scheduledFor": "2026-12-03T06:00:00+10:30",
     "displayDate": "Published 3 December 2026",
     "deck": "AI safety · Robotics · Human agency",
@@ -180,6 +180,30 @@
       "title": "Launch staffing for the Châteauroux minibuses",
       "date": "Launch coverage · checked 3 December 2026",
       "url": "https://fr.linkedin.com/posts/cci-indre_ch%C3%A2teauroux-innovation-transports-activity-7533787299562844160-wBS7"
+    },
+    {
+      "publisher": "Serve Robotics",
+      "title": "New pavement navigation system and early rollout claims",
+      "date": "Published 2 December 2026",
+      "url": "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/serve-robotics-launches-shared-space-foundation-model-bringing-end-to-end-autonomy-to-sidewalks.html"
+    },
+    {
+      "publisher": "US FDA",
+      "title": "Workshop on autonomous and remotely operated medical robots",
+      "date": "Workshop 2–3 December 2026",
+      "url": "https://www.fda.gov/media/197065/download"
+    },
+    {
+      "publisher": "US FDA",
+      "title": "Medical robot benefit and risk discussion paper",
+      "date": "Consultation open at 3 December 2026",
+      "url": "https://www.fda.gov/medical-devices/robotic-medical-devices/evaluating-benefit-risk-robotic-medical-devices-autonomous-or-remote-teleoperation-capabilities"
+    },
+    {
+      "publisher": "North Carolina A&T",
+      "title": "Wheelchair-accessible automated research van unveiled",
+      "date": "Unveiled 1 December 2026",
+      "url": "https://www.ncat.edu/news/2026/12/ada-accessible-van.php"
     }
   ],
   "voices": [],
@@ -216,6 +240,46 @@
     ],
     "news": [
       {
+        "title": "Serve starts rolling out new navigation for pavement delivery robots",
+        "date": "2 December 2026",
+        "label": "Early commercial rollout",
+        "what": "Serve Robotics introduced a system that learns how to move around people instead of relying only on hand-coded navigation rules. The company reports roughly one-third fewer remote-supervisor interventions early in rollout.",
+        "safety": "Fewer interventions do not establish fewer collisions, near misses or blocked paths. The company announcement does not give enough detail to assess those outcomes independently.",
+        "agency": "People on the pavement cannot opt out of sharing it. Can the robot reliably yield to a wheelchair user or a person with low vision, and can a human intervene when it gets in the way?",
+        "sources": [
+          {
+            "title": "Serve Robotics rollout announcement",
+            "url": "https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/serve-robotics-launches-shared-space-foundation-model-bringing-end-to-end-autonomy-to-sidewalks.html"
+          }
+        ],
+        "clips": [
+          {
+            "title": "Watch Serve’s pavement navigation examples",
+            "url": "https://serverobotics.com/blog/sidewalks-and-shared-spaces-the-next-frontier-for-autonomous-robots/index.html",
+            "credit": "Serve Robotics",
+            "context": "Company-selected clips illustrate navigation around people and street furniture. They are not an independent safety test."
+          }
+        ]
+      },
+      {
+        "title": "US FDA workshop puts medical robot safeguards under discussion",
+        "date": "2–3 December 2026",
+        "label": "Regulatory workshop",
+        "what": "The FDA scheduled a workshop on how to evaluate robots that act autonomously or are operated remotely in medical settings. It is seeking public input on a discussion paper, not issuing a new rule.",
+        "safety": "A practical question is what happens when a network connection drops or a device behaves unexpectedly during a procedure.",
+        "agency": "Patients and clinicians need to know who is in control and how a qualified clinician can pause or take over. Patients and the public can also comment on the discussion paper.",
+        "sources": [
+          {
+            "title": "FDA workshop agenda",
+            "url": "https://www.fda.gov/media/197065/download"
+          },
+          {
+            "title": "FDA discussion paper and feedback information",
+            "url": "https://www.fda.gov/medical-devices/robotic-medical-devices/evaluating-benefit-risk-robotic-medical-devices-autonomous-or-remote-teleoperation-capabilities"
+          }
+        ]
+      },
+      {
         "title": "Automated minibuses open to passengers in France",
         "date": "2 December 2026",
         "label": "Public service launch",
@@ -240,6 +304,20 @@
             "context": "Shows earlier closed-course trials and a remote supervisor describing how staff intervene. It does not show the December passenger service or establish safety on public roads."
           }
         ]
+      },
+      {
+        "title": "Wheelchair-accessible automated van unveiled for transport research",
+        "date": "1 December 2026",
+        "label": "Research demonstration",
+        "what": "North Carolina A&T unveiled an adapted automated van with a boarding ramp. The university plans to study transport barriers for people with disabilities and rural residents. This is a research vehicle, not a new public service.",
+        "safety": "The unveiling shows a vehicle and boarding design, not yet whether it works safely and reliably in everyday use.",
+        "agency": "A useful test is whether wheelchair users can board, travel and get help on their own terms, and whether their feedback changes the service design.",
+        "sources": [
+          {
+            "title": "North Carolina A&T unveiling report",
+            "url": "https://www.ncat.edu/news/2026/12/ada-accessible-van.php"
+          }
+        ]
       }
     ],
     "watchlist": [
@@ -248,7 +326,8 @@
         "summary": "The US regulator is examining whether an earlier software fix adequately addressed vehicles passing stopped school buses. We have not verified a final finding.",
         "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
       }
-    ]
+    ],
+    "newsCheckedAt": "3 December 2026"
   },
   "humanAgencyTracker": {
     "scope": "Selected Australian guidance and one fictional workflow; disclosure, intervention and remedy.",
