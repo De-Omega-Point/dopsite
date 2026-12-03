@@ -37,6 +37,20 @@
 }
 </script>
   <meta name="dop-deploy" content="edition-22-2026-12-03" />
+  <style>
+    .human-agency-guide {margin:20px 0 34px;padding:clamp(1rem,3vw,1.75rem);border:1px solid rgba(110,239,196,.38);border-radius:22px;background:linear-gradient(135deg,rgba(110,239,196,.08),rgba(101,223,247,.05));color:#e6f3fa;font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
+    .human-agency-guide .guide-label {margin:0 0 .35rem;color:#6eefc4;font-size:.875rem;font-weight:800;letter-spacing:.075em;text-transform:uppercase}
+    .human-agency-guide h2 {margin:.15rem 0 .65rem;font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.15}
+    .human-agency-guide h3 {font-size:1.125rem;margin:0 0 .35rem}
+    .human-agency-guide p {margin:.4rem 0 .8rem;max-width:76ch}
+    .human-agency-guide ol {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:1rem 0 1.25rem;padding-left:1.4rem}
+    .human-agency-guide li {padding:.75rem;background:rgba(0,0,0,.22);border-radius:.75rem}
+    .human-agency-guide li::marker {color:#6eefc4;font-weight:800}
+    .human-agency-guide li p {margin:0}
+    .human-agency-guide blockquote {margin:.5rem 0 1rem;padding:.7rem .9rem;border-left:3px solid #6eefc4;background:rgba(0,0,0,.22);max-width:74ch}
+    .human-agency-guide a {color:#9af8d9;text-decoration:underline;text-underline-offset:.18em}
+    .human-agency-guide a:focus-visible {outline:2px solid #9af8d9;outline-offset:3px}
+  </style>
 </head>
 <body>
   <svg class="svg-library" aria-hidden="true">
@@ -84,7 +98,7 @@
         <a href="https://de-omega-point.com/">de-omega-point.com</a>
       </div>
 
-      <nav class="edition-jump-links" aria-label="Edition sections"><a href="archive/edition-19/">Edition 19 archive</a><a href="#report">Full report</a><a href="#robotics-assessment">Robotics</a><a href="#human-agency-tracker">Human agency</a><a href="#sources">Evidence ledger</a><a href="#method-story">Methodology</a></nav>
+      <nav class="edition-jump-links" aria-label="Edition sections"><a href="archive/edition-19/">Edition 19 archive</a><a href="#report">Full report</a><a href="#human-agency-checklist">Human Agency Checklist</a><a href="#robotics-assessment">Robotics</a><a href="#human-agency-tracker">Human agency</a><a href="#sources">Evidence ledger</a><a href="#method-story">Methodology</a></nav>
 
       <section class="metric-grid" aria-label="Latest AI safety indicators">
         <a class="metric-card" data-metric-index="0" href="#method-story">
@@ -137,13 +151,19 @@
         </ul>
       </section>
 
-      <section aria-label="AI Agent Exposure Check" style="margin:20px 0 34px;padding:24px;border:1px solid rgba(110,239,196,.28);border-radius:22px;background:linear-gradient(135deg,rgba(110,239,196,.07),rgba(101,223,247,.05));display:flex;flex-wrap:wrap;gap:24px;align-items:center;">
-        <div style="flex:1 1 560px;min-width:0;">
-          <p style="margin:0 0 7px;color:#6eefc4;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;">From intelligence to action</p>
-          <h2 style="margin:0 0 8px;font-size:clamp(1.45rem,3vw,2.25rem);line-height:1.05;">What proves a safety control works for the people affected?</h2>
-          <p style="margin:0;color:#a8bfcc;max-width:760px;">Run the free 5-minute DΩP Agent Exposure Check. Your answers stay in your browser unless you choose to share them.</p>
-        </div>
-        <a href="https://de-omega-point.com/ai-assurance/" style="display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 18px;border-radius:999px;background:#6eefc4;color:#032015;text-decoration:none;font-weight:850;white-space:nowrap;flex:0 1 auto;">Run free check →</a>
+      <section id="human-agency-checklist" class="human-agency-guide" aria-labelledby="human-agency-guide-title">
+        <p class="guide-label">Human Agency Checklist</p>
+        <h2 id="human-agency-guide-title">An AI-assisted decision affected you. What can you do?</h2>
+        <p>Start with the organisation that made or acted on the decision. For example, if a support service records that you declined a visit when you asked to reschedule it, ask the service to check the record and any decision that relied on it.</p>
+        <ol>
+          <li><h3>Find out what happened</h3><p>Ask what was decided, whether an automated tool helped make the decision and what information was used.</p></li>
+          <li><h3>Correct the record</h3><p>Say exactly what is wrong and what should replace it. If the decision is still being acted on, ask if it can be paused while the information is checked.</p></li>
+          <li><h3>Ask a person to review it</h3><p>Ask for someone who can change the outcome. Request a written reply, a timeframe and the next route if you disagree.</p></li>
+        </ol>
+        <h3>Words you can use</h3>
+        <blockquote>I’m asking you to review [decision or record, date]. Please explain how it was made, whether an automated tool was used and what information you relied on. The part I believe is wrong is [detail]; the correct information is [detail]. Please tell me who can review or change the outcome, when I can expect a reply, and how to challenge it if it stands.</blockquote>
+        <p><strong>Keep a copy and check deadlines.</strong> Use the organisation’s official contact channel. Keep the date, reference number and reply. If there’s an appeal or complaint deadline, don’t assume this request extends it. Don’t send sensitive documents until you’ve checked the secure way to provide them.</p>
+        <p><strong>Australian privacy guidance:</strong> The OAIC explains how to <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/access-your-personal-information">request access to your personal information</a> and <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/correct-your-personal-information">request a correction</a> where Australian privacy law applies. A pause, explanation or human review is a request, not a guaranteed outcome. Separate complaint and review processes may apply.</p>
       </section>
 
       <section class="story-band" aria-labelledby="key-stories-title">
