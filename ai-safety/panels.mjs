@@ -1,8 +1,14 @@
 // Same renderer is used at publication time and in the browser.
 const e=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function link(s){try{if(new URL(s.url).protocol!=='https:'||!s.title)return '';return `<a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">${e(s.title)}</a>`;}catch{return '';}}
+function renderRobotics(p,id){
+ const news=(Array.isArray(p?.news)?p.news:[]).filter(n=>n?.title&&n.date&&n.what&&n.safety&&n.agency&&(n.sources||[]).some(s=>link(s)));
+ const body=news.map(n=>'<article class="assessment-card"><p><strong>'+e(n.label||'Robotics news')+' · '+e(n.date)+'</strong></p><h4>'+e(n.title)+'</h4><p>'+e(n.what)+'</p><p><strong>Safety:</strong> '+e(n.safety)+'</p><p><strong>Human agency:</strong> '+e(n.agency)+'</p><p><strong>Sources:</strong> '+n.sources.map(link).filter(Boolean).join(' · ')+'</p>'+ (n.clips||[]).filter(x=>x.credit&&x.context&&link(x)).map(x=>'<p class="robotics-clip"><strong>Video:</strong> '+link(x)+' <span>('+e(x.credit)+')</span><br>'+e(x.context)+'</p>').join('')+'</article>').join('');
+ const watch=(p?.watchlist||[]).filter(x=>x.summary&&link(x)).map(x=>'<p><strong>Watchlist:</strong> '+link(x)+' · '+e(x.summary)+'</p>').join('');
+ return '<section class="report-section" id="'+id+'" aria-labelledby="'+id+'-title"><h3 id="'+id+'-title">Robotics &amp; Physical AI News</h3>'+(body||'<p>No new robotics or physical AI development met our reporting threshold for this edition.</p>')+watch+'</section>';
+}
 export function renderPanels(data){return [['roboticsAssessment','robotics-assessment','Robotics News & Safety'],['humanAgencyTracker','human-agency-tracker','Human Agency Tracker']].map(([key,id,title])=>{
- const p=data[key];let body;
+ const p=data[key];if(key==='roboticsAssessment')return renderRobotics(p,id);let body;
  if(!p?.scope||!p?.assessedAt||!p?.status)body='<p>NOT VERIFIED THIS RUN · Assessment metadata unavailable.</p>';
  else{body=`<p><strong>${e(p.status)}</strong></p><p>${e(p.scope)}</p><p>Assessed: ${e(p.assessedAt)}</p><p>${e(p.methodologyNote||'Qualitative assessment; no numeric score assigned.')}</p>`;
  body+=(p.entries||[]).map(x=>{const sources=(x.sources||[]).map(link).filter(Boolean);return `<article class="assessment-card"><h4>${e(x.title)}</h4>${['id','affectedGroup','finding','evidenceStatus','controlGap','nextVerification'].filter(k=>x[k]).map(k=>`<p><strong>${e({id:'Case',affectedGroup:'Affected people',finding:'Finding',evidenceStatus:'Evidence',controlGap:'Control gap',nextVerification:'Next verification'}[k])}:</strong> ${e(x[k])}</p>`).join('')}<p>${sources.length?sources.join(' · '):'EVIDENCE LINK MISSING · Not publication-ready.'}</p></article>`;}).join('');

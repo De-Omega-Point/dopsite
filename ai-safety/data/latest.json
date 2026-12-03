@@ -3,7 +3,7 @@
   "edition": {
     "number": 22,
     "publishedAt": "2026-12-03T21:32:24+10:30",
-    "lastUpdatedAt": "2026-12-03T21:32:24+10:30",
+    "lastUpdatedAt": "2026-12-03T22:55:08+10:30",
     "scheduledFor": "2026-12-03T06:00:00+10:30",
     "displayDate": "Published 3 December 2026",
     "deck": "AI safety · Robotics · Human agency",
@@ -168,6 +168,18 @@
       "title": "Recall Query RQ26006: Waymo school-bus remedy",
       "date": "6 November 2026 · continuing watchpoint",
       "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
+    },
+    {
+      "publisher": "Keolis",
+      "title": "Mach2 automated minibus passenger-service launch",
+      "date": "Passenger service opened 2 December 2026",
+      "url": "https://www.keolis.com/en/newsroom-en/press-releases/in-chateauroux-the-first-passengers-board-the-mach2-autonomous-transport-service"
+    },
+    {
+      "publisher": "CCI Indre",
+      "title": "Launch staffing for the Châteauroux minibuses",
+      "date": "Launch coverage · checked 3 December 2026",
+      "url": "https://fr.linkedin.com/posts/cci-indre_ch%C3%A2teauroux-innovation-transports-activity-7533787299562844160-wBS7"
     }
   ],
   "voices": [],
@@ -200,6 +212,41 @@
             "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
           }
         ]
+      }
+    ],
+    "news": [
+      {
+        "title": "Automated minibuses open to passengers in France",
+        "date": "2 December 2026",
+        "label": "Public service launch",
+        "what": "Keolis says two electric minibuses began carrying passengers on a five-kilometre route in Châteauroux, sharing public roads with pedestrians, cyclists and drivers.",
+        "safety": "Keolis says a control centre monitors the service. The local chamber of commerce reports that the launch phase has an operator at the wheel. Remote-only operation is a future goal. The launch reports do not show how the vehicles handle unexpected situations in daily service.",
+        "agency": "The route gives passengers another way to travel. The practical question is whether someone can reach a person who can intervene mid-trip, and what accessible alternative is available if a ride is interrupted or they choose not to use it.",
+        "sources": [
+          {
+            "title": "Keolis launch announcement",
+            "url": "https://www.keolis.com/en/newsroom-en/press-releases/in-chateauroux-the-first-passengers-board-the-mach2-autonomous-transport-service"
+          },
+          {
+            "title": "CCI Indre: how the launch is staffed (French)",
+            "url": "https://fr.linkedin.com/posts/cci-indre_ch%C3%A2teauroux-innovation-transports-activity-7533787299562844160-wBS7"
+          }
+        ],
+        "clips": [
+          {
+            "title": "Watch the pre-launch shuttle tests (French)",
+            "url": "https://fr.linkedin.com/posts/keolis_keolis-mobilit%C3%A9autonome-innovation-activity-7444388521294925824-u3pj",
+            "credit": "France Télévisions, shared by Keolis",
+            "context": "Shows earlier closed-course trials and a remote supervisor describing how staff intervene. It does not show the December passenger service or establish safety on public roads."
+          }
+        ]
+      }
+    ],
+    "watchlist": [
+      {
+        "title": "Waymo school-bus recall inquiry",
+        "summary": "The US regulator is examining whether an earlier software fix adequately addressed vehicles passing stopped school buses. We have not verified a final finding.",
+        "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
       }
     ]
   },
