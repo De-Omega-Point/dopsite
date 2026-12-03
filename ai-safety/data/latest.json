@@ -3,7 +3,7 @@
   "edition": {
     "number": 22,
     "publishedAt": "2026-12-03T21:32:24+10:30",
-    "lastUpdatedAt": "2026-12-03T23:15:55+10:30",
+    "lastUpdatedAt": "2026-12-04T00:02:36+10:30",
     "scheduledFor": "2026-12-03T06:00:00+10:30",
     "displayDate": "Published 3 December 2026",
     "deck": "AI safety · Robotics · Human agency",
@@ -74,7 +74,7 @@
     "currentLabel": "Unscored",
     "score": "Not scored",
     "status": "methodology-unverified",
-    "disclaimer": "No current tier assigned. The six target labels are approved; numerical thresholds and display compatibility have not been verified."
+    "disclaimer": "No overall threat rating has been assigned for this edition."
   },
   "outlook": {
     "label": "Follow one decision from record to remedy",
@@ -210,11 +210,9 @@
   "incidents": [],
   "investigativeSummary": "The OAIC’s 3 December announcement reports the first notices under new powers after a January sweep covering 60 entities in selected sectors. This establishes that the regulator reviewed those privacy policies and reported problems in how some described information handling and complaints. It is not a random sample, a measure of Australian compliance, or evidence of violations of an automated-decision obligation that begins later. The distinction matters for people whose access to a service or opportunity depends on a record they may not see. An accessible privacy notice can help someone locate the organisation and understand which information is involved. It cannot correct an error or reverse a decision on its own. The OAIC’s September guidance gives a separate test for the incoming duty: determine whether the entity is covered, whether the program uses the person’s information, what it does in the decision process and whether the decision can significantly affect rights or interests. De-Omega-Point recommends trying a fictional error before launch: identify what was recorded, which decision used it, who can pause reliance on it, and how the person can request correction and a review. Record whether the reviewer can actually revisit the outcome, rather than merely logging a complaint. The main remaining question is whether the published route works for an affected person without specialist help.",
   "methodology": {
-    "status": "NOT SCORED THIS RUN; SIX-TIER DISPLAY PENDING VERIFICATION",
-    "version": "DΩP AI Safety Metrics Standard: authoritative version unavailable",
-    "note": "Selected public cases and guidance do not establish prevalence or global trend. No score or incident grade assigned.",
-    "tierStatus": "SIX-TIER DISPLAY PENDING VERIFICATION",
-    "history": "Edition 19 is the preceding verified public snapshot. No missing edition or historical rating is silently reconstructed."
+    "status": "What this edition can tell us",
+    "version": "Selected public cases and guidance",
+    "note": "This edition examines specific cases and guidance. The evidence doesn’t show how common these risks are or whether they’re rising globally, so we haven’t assigned an overall risk score."
   },
   "roboticsAssessment": {
     "scope": "Waymo fifth-generation ADS school-bus recall-remedy query only",

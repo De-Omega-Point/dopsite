@@ -22,7 +22,7 @@ test('panel text is escaped and unsafe links excluded',()=>{const s=renderPanels
 test('archive cannot fetch newer editions',async()=>{const archive=await readFile(new URL('../ai-safety/archive/edition-14/index.html',import.meta.url),'utf8');assert(!/<script[^>]+src="app.js"/.test(archive));assert(!archive.includes('<base'));assert(archive.includes('src="../../assets/de-omega-point-emblem-v2.png"'));assert(archive.includes('href="#capability-story"'));assert(archive.includes('href="#i-shield"'));const old=JSON.parse(await readFile(new URL('../ai-safety/archive/edition-14/latest.json',import.meta.url),'utf8'));assert.equal(old.edition.number,14);});
 test('synchronisation is idempotent',()=>{const once=syncBindings(html,feed);assert.equal(syncBindings(once,feed),once);});
 test('recovery edition preserves scheduling date separately from actual publication',()=>{if(feed.edition.number!==15)return;assert.equal(feed.edition.scheduledFor.slice(0,10),'2026-11-09');assert.equal(feed.edition.publishedAt.slice(0,10),'2026-11-10');});
-test('unscored recovery shows no active legacy threat tier',()=>{if(feed.threat.status!=='methodology-unverified')return;assert.equal(feed.threat.currentTier,null);assert(!/data-tier="[^"]+"[^>]*class="[^"]*current/.test(html));assert(html.includes('SIX-TIER DISPLAY PENDING VERIFICATION'));});
+test('unscored recovery shows no active legacy threat tier',()=>{if(feed.threat.status!=='methodology-unverified')return;assert.equal(feed.threat.currentTier,null);assert(!/data-tier="[^"]+"[^>]*class="[^"]*current/.test(html));assert.equal(feed.threat.currentLabel,'Unscored');});
 test('current page removes prior incident and score assertions',()=>{if(feed.edition.number!==15)return;for(const old of ['86 / 100','74 / 100','60 / 100','95 / 100','Threat 86','Control Debt +12','Cursor marketplace','Tencent Hy4','I4C warning'])assert(!html.includes(old),old);});
 test('report citations refer to canonical source ids',()=>{for(const s of feed.report.sections){assert(s.sourceIds.length>0);for(const id of s.sourceIds)assert(feed.sources.some(x=>x.id===id));}});
 
@@ -60,4 +60,11 @@ test('robotics publishes dated news and separates legacy monitoring',()=>{
  const out=renderPanels({roboticsAssessment:p});
  assert(out.includes('&lt;img'));assert(!out.includes('javascript:'));assert(!out.includes('Internal record'));assert(out.includes('Pre-launch footage'));assert(out.includes('Watchlist:'));assert(out.includes('Older case'));
  assert(renderPanels({roboticsAssessment:{entries:p.entries}}).includes('No new robotics or physical AI development'));
+});
+test('public method states the evidence limits without internal publishing notes',()=>{
+ if(feed.edition.number!==22)return;
+ assert.match(html,/What this edition can tell us/);
+ assert.match(html,/haven’t assigned an overall risk score/);
+ assert(!/SIX-TIER DISPLAY PENDING VERIFICATION|authoritative version unavailable|No missing edition/i.test(html));
+ assert.match(html,/href="archive\/edition-17\/">Edition 17 archive/);
 });
