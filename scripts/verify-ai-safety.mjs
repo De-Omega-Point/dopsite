@@ -96,7 +96,10 @@ console.log("Local AI Safety edition valid:", JSON.stringify(baseline));
 if (mode === "local") process.exit(0);
 assert(mode === "public", "Use local or public.");
 const due = latestDueDate();
-assert(baseline.published >= due, "Repository edition " + baseline.published + " is stale; expected " + due + " (Mon/Thu 06:00 Australia/Adelaide).");
+if (baseline.published < due) {
+  console.error("Repository edition " + baseline.published + " is stale; expected " + due + " (Mon/Thu 06:00 Australia/Adelaide).");
+  process.exit(3); // Stale before any HTTP request.
+}
 async function get(url) {
   const response = await fetch(url, { headers: { "cache-control": "no-cache" }, signal: AbortSignal.timeout(15000) });
   assert(response.ok, "Public URL failed (" + response.status + "): " + url);

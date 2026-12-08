@@ -15,6 +15,7 @@ const receipt={schemaVersion:1,checkedAt:new Date().toISOString(),edition:JSON.p
 for(const [name,url] of Object.entries({main,mirror})){
  const result=spawnSync(process.execPath,['scripts/verify-ai-safety.mjs','public'],{cwd:root,encoding:'utf8',env:{...process.env,AI_SAFETY_PUBLIC_URL:url},timeout:60000,maxBuffer:1024*1024});
  const record={url,status:result.status===0?'verified':'failed',exitCode:result.status,output:(result.stdout||'')+(result.stderr||''),error:result.error?.message||null};
+ if(result.status===3)record.blocker='stale-repository-before-fetch';
  receipt.destinations[name]=record;
  console.log(name+': '+record.status+'\n'+record.output);
 }
@@ -22,4 +23,5 @@ receipt.status=Object.values(receipt.destinations).every(x=>x.status==='verified
 const output=resolve(process.env.AI_SAFETY_RECEIPT_PATH||'/tmp/ai-safety-publication-receipt.json');
 await mkdir(dirname(output),{recursive:true});await writeFile(output,JSON.stringify(receipt,null,2)+'\n');
 console.log('Receipt: '+output+' ('+receipt.status+')');
-process.exitCode=receipt.status==='both-verified'?0:1;
+const stale=Object.values(receipt.destinations).every(x=>x.blocker==='stale-repository-before-fetch');
+process.exitCode=stale?3:receipt.status==='both-verified'?0:1;

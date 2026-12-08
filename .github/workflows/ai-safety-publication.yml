@@ -43,7 +43,11 @@ jobs:
           AI_SAFETY_RECEIPT_PATH: artifacts/ai-safety-publication-receipt.json
         run: |
           for attempt in {1..10}; do
-            if node scripts/verify-ai-safety-destinations.mjs; then exit 0; fi
+            if node scripts/verify-ai-safety-destinations.mjs; then exit 0; else rc=$?; fi
+            if [[ "$rc" == 3 ]]; then
+              echo "STALE_REPOSITORY=true" >> "$GITHUB_ENV"
+              exit 1
+            fi
             if [[ "$attempt" != "10" ]]; then sleep 15; fi
           done
           exit 1
@@ -62,6 +66,9 @@ jobs:
           title="AI Safety publication needs attention"
           issue="$(gh issue list --state open --json number,title --jq '.[] | select(.title == "AI Safety publication needs attention") | .number' | head -n 1)"
           message="The Monday/Thursday AI Safety publication gate failed. Check this workflow run, independent receipt and both publication destinations before claiming publication. Do not roll forward an old story or alter scores without verified evidence. Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          if [[ "${STALE_REPOSITORY:-}" == true ]]; then
+            message="Repository edition overdue. Neither site was contacted. Check the Engine run, editorial approval and handoff to main. $message"
+          fi
           if [[ -n "$issue" ]]; then
             gh issue comment "$issue" --body "$message"
           else
