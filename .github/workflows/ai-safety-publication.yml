@@ -26,10 +26,17 @@ permissions:
 
 jobs:
   verify-edition:
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: ai-safety-gate-main
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
@@ -41,13 +48,16 @@ jobs:
         env:
           AI_SAFETY_MIRROR_URL: https://dop-ai-safety-observatory.sammielee.chatgpt.site/
           AI_SAFETY_RECEIPT_PATH: artifacts/ai-safety-publication-receipt.json
+        timeout-minutes: 5
         run: |
+          # Keep time for both 60s probes, artifact upload and incident handling.
           for attempt in {1..10}; do
             if node scripts/verify-ai-safety-destinations.mjs; then exit 0; else rc=$?; fi
             if [[ "$rc" == 3 ]]; then
               echo "STALE_REPOSITORY=true" >> "$GITHUB_ENV"
               exit 1
             fi
+            if (( SECONDS >= 140 )); then break; fi
             if [[ "$attempt" != "10" ]]; then sleep 15; fi
           done
           exit 1
@@ -57,7 +67,19 @@ jobs:
         with:
           name: ai-safety-publication-receipt
           path: artifacts/ai-safety-publication-receipt.json
-          if-no-files-found: warn
+          if-no-files-found: error
+      - name: Require the verified feed to remain current on main
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          expected="$(node -p "require('./artifacts/ai-safety-publication-receipt.json').feedSha256")"
+          actual="$(gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/contents/ai-safety/data/latest.json?ref=main" | sha256sum | cut -d' ' -f1)"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error::Verified feed superseded on main. Verify the latest release before closing."
+            exit 1
+          fi
       - name: Open or update one missing-edition alert
         if: failure()
         env:

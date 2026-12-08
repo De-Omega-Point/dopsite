@@ -39,3 +39,27 @@ test('overdue repository blocks both probes before network access',async()=>{
   }
  }finally{await rm(dir,{recursive:true,force:true});}
 });
+
+test('alert handling has a time budget and requires a retained current receipt',async()=>{
+ const workflow=await readFile(new URL('.github/workflows/ai-safety-publication.yml',root),'utf8');
+ assert.match(workflow,/ref: main/);
+ assert.match(workflow,/if-no-files-found: error/);
+ assert.match(workflow,/SECONDS >= 140/);
+ assert.match(workflow,/timeout-minutes: 5/);
+ assert.match(workflow,/timeout-minutes: 8/);
+ assert.match(workflow,/feedSha256/);
+ assert.match(workflow,/latest.json\?ref=main/);
+ assert.ok(workflow.indexOf('if-no-files-found: error')<workflow.indexOf('feedSha256'));
+ assert.ok(workflow.indexOf('feedSha256')<workflow.indexOf('gh issue close'));
+});
+
+test('December incident blocks at the Adelaide review boundary',async()=>{
+ const feed=JSON.parse(await readFile(new URL('ai-safety/data/latest.json',root)));
+ if(feed.edition.number!==22)return;
+ for(const [iso,code] of [['2026-12-06T19:29:59Z',91],['2026-12-06T19:30:00Z',3],['2026-12-09T19:30:00Z',3]]){
+  const mock=`globalThis.Date=class extends Date{constructor(...a){super(...(a.length?a:['${iso}']))}};globalThis.fetch=()=>process.exit(91)`;
+  const r=spawnSync(process.execPath,['--import=data:text/javascript,'+encodeURIComponent(mock),'scripts/verify-ai-safety.mjs','public'],{cwd:root});
+  assert.equal(r.status,code,r.stderr.toString());
+  if(code===3)assert.match(r.stderr.toString(),/expected 2026-12-(07|10)/);
+ }
+});
