@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Can people see and challenge an automated decision? Australia’s privacy deadline, checked against what people can actually see, correct and ask a person to review." />
+  <meta name="author" content="De-Omega-Point" />
+  <meta name="robots" content="index,follow" />
+  <meta name="theme-color" content="#031321" />
+  <link rel="canonical" href="https://de-omega-point.com/ai-safety/archive/edition-22/" />
+  <link rel="icon" type="image/png" href="../../assets/official-mark.png" />
+  <link rel="apple-touch-icon" href="../../assets/official-mark.png" />
+  <link rel="stylesheet" href="styles.css?v=20261208" />
+  <title>AI Safety News | De-Omega-Point</title>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": "Can people see and challenge an automated decision?",
+  "datePublished": "2026-12-03",
+  "dateModified": "2026-12-04",
+  "inLanguage": "en-AU",
+  "author": {
+    "@type": "Organization",
+    "name": "De-Omega-Point"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "De-Omega-Point",
+    "url": "https://de-omega-point.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://de-omega-point.com/ai-safety/assets/official-mark.png"
+    }
+  },
+  "mainEntityOfPage": "https://de-omega-point.com/ai-safety/"
+}
+</script>
+  <meta name="dop-deploy" content="edition-22-2026-12-03" />
+  <style>
+    .human-agency-guide {margin:20px 0 34px;padding:clamp(1rem,3vw,1.75rem);border:1px solid rgba(110,239,196,.38);border-radius:22px;background:linear-gradient(135deg,rgba(110,239,196,.08),rgba(101,223,247,.05));color:#e6f3fa;font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
+    .human-agency-guide .guide-label {margin:0 0 .35rem;color:#6eefc4;font-size:.875rem;font-weight:800;letter-spacing:.075em;text-transform:uppercase}
+    .human-agency-guide h2 {margin:.15rem 0 .65rem;font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.15}
+    .human-agency-guide h3 {font-size:1.125rem;margin:0 0 .35rem}
+    .human-agency-guide p {margin:.4rem 0 .8rem;max-width:76ch}
+    .human-agency-guide ol {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:1rem 0 1.25rem;padding-left:1.4rem}
+    .human-agency-guide li {padding:.75rem;background:rgba(0,0,0,.22);border-radius:.75rem}
+    .human-agency-guide li::marker {color:#6eefc4;font-weight:800}
+    .human-agency-guide li p {margin:0}
+    .human-agency-guide blockquote {margin:.5rem 0 1rem;padding:.7rem .9rem;border-left:3px solid #6eefc4;background:rgba(0,0,0,.22);max-width:74ch}
+    .human-agency-guide a {color:#9af8d9;text-decoration:underline;text-underline-offset:.18em}
+    .human-agency-guide a:focus-visible {outline:2px solid #9af8d9;outline-offset:3px}
+  </style>
+<style>.followup-band{margin-block:1.25rem 2rem}.followup-kicker{margin:0 0 .35rem;color:#6eefc4;font:800 .875rem/1.4 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}.followup-band .followup-card{display:block;min-height:0;max-width:70ch;padding:clamp(1rem,3vw,1.75rem);overflow-wrap:anywhere}.followup-card h3{margin:.4rem 0 .8rem;line-height:1.2;font-size:clamp(1.3rem,3vw,1.7rem)}.followup-card p{font-size:1rem;line-height:1.55;margin:.65rem 0}.followup-card .followup-date{font-size:.875rem}.followup-links{display:flex;gap:.25rem 1.15rem;flex-wrap:wrap;margin-top:.75rem}.followup-links a{display:inline-flex;align-items:center;min-height:44px;color:#9af8d9;text-decoration:underline;text-underline-offset:.2em}.followup-links a:focus-visible{outline:2px solid #9af8d9;outline-offset:3px}</style>
+</head>
+<body><p style="text-align:center"><a href="../../">Back to the latest AI Safety Observatory edition</a></p>
+  <svg class="svg-library" aria-hidden="true">
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5.1-3.4 9.4-8 11-4.6-1.6-8-5.9-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9h18M5 9v8M10 9v8M14 9v8M19 9v8M3 20h18M2 6l10-4 10 4H2Z"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17.5h.01"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20v-2.2A5.5 5.5 0 0 1 8 12.3a5.5 5.5 0 0 1 5.5 5.5V20M14 14.3a4.5 4.5 0 0 1 7.5 3.4V20"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7M2 20h20"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C12 3.5 6 7 6 13c0 3 2 5.5 5.5 5.5 6 0 9-7 9-15Z"/><path d="M3.5 21c3-5.5 7.5-9 13.5-12"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 4 6.2 4 9s-1 5.8-4 9c-3-3.2-4-6.2-4-9s1-5.8 4-9Z"/></symbol>
+    <symbol id="i-gears" viewBox="0 0 24 24"><circle cx="9" cy="10" r="4"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 3v2M9 15v2M2 10h2M14 10h2M4 5l1.5 1.5M12.5 13.5 14 15M14 5l-1.5 1.5M5.5 13.5 4 15"/></symbol>
+    <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M8.3 8.5C5.7 5.8 2 7.6 2 12s3.7 6.2 6.3 3.5L15.7 8.5C18.3 5.8 22 7.6 22 12s-3.7 6.2-6.3 3.5L8.3 8.5Z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M9.5 21h5M8.3 15.5A7 7 0 1 1 15.7 15.5c-.6.5-.7 1.2-.7 2H9c0-.8-.1-1.5-.7-2Z"/><path d="M12 6v5M9.5 9.5h5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M19 13v6H5V5h6"/></symbol>
+  </svg>
+
+  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
+  <a class="skip-link" href="#front-page">Skip to AI Safety News</a>
+
+  <main>
+    <section class="front-page" id="front-page" aria-labelledby="page-title">
+      <header class="news-masthead">
+        <a class="brand-lockup" href="https://de-omega-point.com/" aria-label="De-Omega-Point home">
+          <span class="brand-emblem" aria-hidden="true"><img src="../../assets/official-mark.png" width="512" height="512" alt="" /></span>
+          <span>
+            <strong>DE-OMEGA-POINT</strong>
+            <small>Human-value-centric intelligence</small>
+            <em>Technology for a brighter, more human tomorrow.</em>
+          </span>
+        </a>
+        <div class="publication-lockup">
+          <strong id="page-title">AI SAFETY <span>NEWS</span></strong>
+          <small>Real insights. A safer tomorrow.</small>
+        </div>
+        <div class="brand-principles" aria-label="Brand principles">
+          <span>People</span><span>Planet</span><span>Progress</span><span>Together</span>
+        </div>
+      </header>
+
+      <div class="edition-strip">
+        <time data-bind="edition.displayDate" datetime="2026-12-03">Published 3 December 2026</time>
+        <span class="update-state"><i aria-hidden="true"></i><b id="editionStatus">Published edition</b></span>
+        <a href="https://de-omega-point.com/">de-omega-point.com</a>
+      </div>
+
+      <section class="agency-brief" aria-label="De4Humanity evidence summary">
+        <strong>De4Humanity · Human agency is prime.</strong>
+        <p>Can you challenge a decision and reach a person who can change it?</p>
+        <div><a href="#sources">Sources · <b data-bind="sources.length">11</b></a>
+        <a href="#human-agency-tracker">Agency entries · <b data-bind="humanAgencyTracker.entries.length">3</b></a>
+        <a href="#robotics-assessment">Robotics entries · <b data-bind="roboticsAssessment.entries.length">1</b></a></div>
+        <small>Incident records in this edition: <b data-bind="incidents.length">0</b>. This count cannot establish global frequency or a trend. Each assessment explains what the evidence supports.</small>
+      </section>
+      <nav class="edition-jump-links" aria-label="Edition sections"><a href="../../archive/edition-19/">Edition 19 archive</a><a href="../../archive/edition-17/">Edition 17 archive</a><a href="#report">Full report</a><a href="#human-agency-checklist">Human Agency Checklist</a><a href="#robotics-assessment">Robotics &amp; Physical AI</a><a href="#human-agency-tracker">Human agency</a><a href="#sources">Evidence ledger</a><a href="#method-story">Methodology</a></nav>
+
+      <section class="metric-grid" aria-label="Latest AI safety indicators">
+        <a class="metric-card" data-metric-index="0" href="#method-story">
+          <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+          <span class="metric-name" data-bind="metrics.0.label">Overall Threat Index</span>
+          <span class="metric-reading"><strong data-bind="metrics.0.value">Not scored</strong><em data-bind="metrics.0.trend">NO GLOBAL ESTIMATE</em></span>
+          <small data-bind="metrics.0.note">Selected evidence does not support a change in global threat.</small>
+        </a>
+        <a class="metric-card" data-metric-index="1" href="#capability-story">
+          <svg aria-hidden="true"><use href="#i-bank"></use></svg>
+          <span class="metric-name" data-bind="metrics.1.label">Assurance Index</span>
+          <span class="metric-reading"><strong data-bind="metrics.1.value">Not scored</strong><em data-bind="metrics.1.trend">PRACTICE, NOT PROOF</em></span>
+          <small data-bind="metrics.1.note">Guidance and policy disclosures do not prove controls work.</small>
+        </a>
+        <a class="metric-card" data-metric-index="2" href="#method-story">
+          <svg class="red" aria-hidden="true"><use href="#i-warning"></use></svg>
+          <span class="metric-name" data-bind="metrics.2.label">Control Debt</span>
+          <span class="metric-reading"><strong data-bind="metrics.2.value">Not scored</strong><em data-bind="metrics.2.trend">SCALES NOT VALIDATED</em></span>
+          <small data-bind="metrics.2.note">No comparable measurements support a numeric difference.</small>
+        </a>
+        <a class="metric-card" data-metric-index="3" href="#human-agency-tracker">
+          <svg aria-hidden="true"><use href="#i-people"></use></svg>
+          <span class="metric-name" data-bind="metrics.3.label">Human Authority</span>
+          <span class="metric-reading"><strong data-bind="metrics.3.value">Not scored</strong><em data-bind="metrics.3.trend">REVIEW MUST BE USABLE</em></span>
+          <small data-bind="metrics.3.note">Check that a real person can see the record and reconsider the outcome.</small>
+        </a>
+        <a class="metric-card" data-metric-index="4" href="#sources">
+          <svg aria-hidden="true"><use href="#i-bars"></use></svg>
+          <span class="metric-name" data-bind="metrics.4.label">Evidence confidence</span>
+          <span class="metric-reading"><strong data-bind="metrics.4.value">Not scored</strong><em data-bind="metrics.4.trend">CASE-SPECIFIC</em></span>
+          <small data-bind="metrics.4.note">Primary sources establish the announcement, guidance and inquiry, not widespread outcomes.</small>
+        </a>
+      </section>
+
+      <section class="lead-story" aria-labelledby="lead-headline">
+        <div class="lead-copy">
+          <span class="top-story-label">Top story</span>
+          <h1 id="lead-headline" data-bind="lead.headline">Can people see and challenge an automated decision?</h1>
+          <p data-bind="lead.summary">Australia’s privacy deadline, checked against what people can actually see, correct and ask a person to review.</p>
+          <a href="#report">Read full story <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+        <div class="lead-art" role="img" aria-label="Abstract branded technology illustration about human-first AI safety">
+          <span>Safer AI<br />A brighter<br />tomorrow</span>
+        </div>
+        <ul class="outcome-rail" aria-label="Desired outcomes">
+          <li><svg aria-hidden="true"><use href="#i-leaf"></use></svg><span>Safer<br />people</span></li>
+          <li><svg class="cyan" aria-hidden="true"><use href="#i-globe"></use></svg><span>Stronger<br />societies</span></li>
+          <li><svg aria-hidden="true"><use href="#i-gears"></use></svg><span>Responsible<br />innovation</span></li>
+          <li><svg aria-hidden="true"><use href="#i-infinity"></use></svg><span>A healthier<br />planet</span></li>
+        </ul>
+      </section>
+
+      <section id="human-agency-checklist" class="human-agency-guide" aria-labelledby="human-agency-guide-title">
+        <p class="guide-label">Human Agency Checklist</p>
+        <h2 id="human-agency-guide-title">An AI-assisted decision affected you. What can you do?</h2>
+        <p>Start with the organisation that made or acted on the decision. For example, if a support service records that you declined a visit when you asked to reschedule it, ask the service to check the record and any decision that relied on it.</p>
+        <ol>
+          <li><h3>Find out what happened</h3><p>Ask what was decided, whether an automated tool helped make the decision and what information was used.</p></li>
+          <li><h3>Correct the record</h3><p>Say exactly what is wrong and what should replace it. If the decision is still being acted on, ask if it can be paused while the information is checked.</p></li>
+          <li><h3>Ask a person to review it</h3><p>Ask for someone who can change the outcome. Request a written reply, a timeframe and the next route if you disagree.</p></li>
+        </ol>
+        <h3>Words you can use</h3>
+        <blockquote>I’m asking you to review [decision or record, date]. Please explain how it was made, whether an automated tool was used and what information you relied on. The part I believe is wrong is [detail]; the correct information is [detail]. Please tell me who can review or change the outcome, when I can expect a reply, and how to challenge it if it stands.</blockquote>
+        <p><strong>Keep a copy and check deadlines.</strong> Use the organisation’s official contact channel. Keep the date, reference number and reply. If there’s an appeal or complaint deadline, don’t assume this request extends it. Don’t send sensitive documents until you’ve checked the secure way to provide them.</p>
+        <p><strong>Australian privacy guidance:</strong> The OAIC explains how to <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/access-your-personal-information">request access to your personal information</a> and <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/correct-your-personal-information">request a correction</a> where Australian privacy law applies. A pause, explanation or human review is a request, not a guaranteed outcome. Separate complaint and review processes may apply.</p>
+        <p id="team-worksheet" style="margin:1rem 0 0;padding-top:.85rem;border-top:1px solid rgba(110,239,196,.35);"><strong>For teams testing an AI agent:</strong> <a href="../../downloads/AI-Agent-Human-Control-Worksheet.pdf" download="AI-Agent-Human-Control-Worksheet.pdf">Download the AI Agent Human Control Worksheet (PDF)</a>. One A4 page to record who can approve, stop or correct an action, and what your test actually showed.</p>
+      </section>
+
+      <section class="story-band" aria-labelledby="key-stories-title">
+        <h2 id="key-stories-title">Key developments and continuity watchpoints</h2>
+        <div class="story-grid">
+          <a class="story-card" data-story-index="0" href="#capability-story">
+            <span class="story-thumb thumb-1" aria-hidden="true"><svg><use href="#i-lock"></use></svg></span>
+            <strong data-bind="stories.0.title">A privacy policy should tell people what happens</strong>
+            <p data-bind="stories.0.summary">On 3 December the OAIC announced infringement and compliance notices following a January privacy-policy sweep of 60 selected entities. It identified ambiguous language and limited practical explanation of complaint processes among the broader findings. The sweep concerned privacy policies. It did not establish automated-decision violations or a sector-wide failure rate.</p>
+            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
+          </a>
+          <a class="story-card" data-story-index="1" href="#cyber-story">
+            <span class="story-thumb thumb-2" aria-hidden="true"><svg><use href="#i-people"></use></svg></span>
+            <strong data-bind="stories.1.title">Give agents only the access the job needs</strong>
+            <p data-bind="stories.1.summary">Joint guidance led in Australia by ASD’s ACSC recommends constrained access, monitoring and human oversight. Separate an agent’s ability to propose an action from its power to carry it out. For a consequential workflow, verify that an accountable person can stop it and that a usable manual route remains. These are design and testing recommendations, not evidence that a particular system works safely.</p>
+            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
+          </a>
+          <a class="story-card" data-story-index="2" href="#control-story">
+            <span class="story-thumb thumb-3" aria-hidden="true"><svg><use href="#i-gears"></use></svg></span>
+            <strong data-bind="stories.2.title">Know how to correct a consequential record</strong>
+            <p data-bind="stories.2.summary">Suppose a service record says a person declined when they actually asked to reschedule. Keep the original evidence, ask the organisation to correct the record and ask a responsible person to review any outcome that relied on it. OAIC guidance describes correction options where applicable. Asking for review is a practical step, not a promise that a universal right of appeal applies.</p>
+            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
+          </a>
+          <a class="story-card" data-story-index="3" href="#governance-story">
+            <span class="story-thumb thumb-4" aria-hidden="true"><svg><use href="#i-shield"></use></svg></span>
+            <strong data-bind="stories.3.title">Recheck a remedy in representative conditions</strong>
+            <p data-bind="stories.3.summary">NHTSA opened recall query RQ26006 on 6 November to examine an earlier Waymo remedy and reports involving stopped school buses. This is a continuing watchpoint; this review did not verify a final finding. The inquiry is not a measured incidence rate. Ask whether a remedy was tested in the same configuration and conditions people actually encounter.</p>
+            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
+          </a>
+          <a class="story-card" data-story-index="4" href="#public-story">
+            <span class="story-thumb thumb-5" aria-hidden="true"><svg><use href="#i-bars"></use></svg></span>
+            <strong data-bind="stories.4.title">Know when automated-decision disclosure applies</strong>
+            <p data-bind="stories.4.summary">From 10 December, covered APP entities must include specified information in their privacy policy when a computer program uses an individual’s personal information to make a decision, or do something substantially and directly related to it, and the decision could reasonably be expected to significantly affect the individual’s rights or interests. The disclosure duty does not itself create a universal right to human review. Identify the decision, information used and accountable person before writing the disclosure.</p>
+            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
+          </a>
+        </div>
+      </section>
+<section id="since-we-last-reported" aria-labelledby="followup-title" class="story-band followup-band">
+  <p class="followup-kicker">Follow-up</p>
+  <h2 id="followup-title">Since we last reported</h2>
+  <article class="story-card followup-card">
+    <p class="followup-date"><time datetime="2026-12-02">2 December 2026</time> · Aviation safety</p>
+    <h3>US lawmakers press for answers on the November ground stop</h3>
+    <p><b>What changed:</b> Congress questioned US transport officials about why network equipment work went ahead despite problems and why the disruption wasn’t contained.</p>
+    <p><b>Why it matters:</b> Before the next upgrade, the public needs to know who can stop risky work and what keeps flights safe if it fails.</p>
+    <p><b>Still unknown:</b> The hearings did not establish AI involvement or show that a fix has been tested.</p>
+    <div class="followup-links"><a href="https://de-omega-point.com/ai-safety/archive/edition-19/">Read our original report</a><a href="https://www.commerce.senate.gov/press/rep/release/aviation-subcommittee-chairman-moran-holds-hearing-with-secretary-duffy-on-recent-faa-ground-stop-atc-modernization/">Read the US Senate hearing summary</a></div>
+  </article>
+</section>
+
+      <section class="intelligence-panels" aria-label="Threat level, focus areas and outlook">
+        <div class="intel-panel threat-panel">
+          <h2>Threat levels · no current rating</h2>
+          <div class="threat-list">
+            <div data-tier="5"><b>5</b><strong>Critical</strong><span>Widespread, severe risk</span></div>
+            <div data-tier="4"><b>4</b><strong>High</strong><span>Significant operational risk</span></div>
+            <div data-tier="3"><b>3</b><strong>Moderate</strong><span>Emerging, verified pressure</span></div>
+            <div data-tier="2"><b>2</b><strong>Low</strong><span>Limited risk</span></div>
+            <div data-tier="1"><b>1</b><strong>Minimal</strong><span>No immediate risk</span></div>
+          </div>
+          <p class="current-level">Current assessment: <strong data-bind="threat.currentLabel">Unscored</strong></p><p data-bind="threat.disclaimer">No overall threat rating has been assigned for this edition.</p>
+        </div>
+
+        <div class="intel-panel focus-panel">
+          <h2>Focus areas</h2>
+          <ul>
+            <li><svg aria-hidden="true"><use href="#i-shield"></use></svg><span data-bind="focusAreas.0">Privacy transparency</span></li>
+            <li><svg aria-hidden="true"><use href="#i-people"></use></svg><span data-bind="focusAreas.1">Usable correction</span></li>
+            <li><svg aria-hidden="true"><use href="#i-bank"></use></svg><span data-bind="focusAreas.2">Agent oversight</span></li>
+            <li><svg aria-hidden="true"><use href="#i-lock"></use></svg><span data-bind="focusAreas.3">Robotics remedy verification</span></li>
+            <li><svg aria-hidden="true"><use href="#i-leaf"></use></svg><span data-bind="focusAreas.4">Responsible human review</span></li>
+            <li><svg aria-hidden="true"><use href="#i-bulb"></use></svg><span data-bind="focusAreas.5">Evidence limitations</span></li>
+          </ul>
+        </div>
+
+        <div class="intel-panel outlook-panel">
+          <h2>Outlook</h2>
+          <div class="outlook-heading"><span aria-hidden="true">◇</span><strong data-bind="outlook.label">Follow one decision from record to remedy</strong></div>
+          <p data-bind="outlook.summary">Document the decision, information used, person in charge, correction route and evidence that the remedy worked.</p>
+          <blockquote data-bind="outlook.quote">Human agency is prime.</blockquote>
+          <cite>— De-Omega-Point</cite>
+        </div>
+      </section>
+
+      <style id="dop-voices-styles">
+.dop-editorial{margin:28px auto;max-width:1240px;padding:24px;color:#eff7fa;background:#082335;border:1px solid #285367;border-radius:20px}
+.dop-editorial h2{font-size:clamp(1.4rem,2.3vw,2rem);margin:4px 0 14px}.dop-editorial h3{margin:0 0 9px;font-size:1rem}
+.dop-editorial p{line-height:1.6;color:#c7dce3}.dop-editorial .k{font-size:.79rem;text-transform:uppercase;letter-spacing:.08em;color:#6eefc4}
+.dop-editorial .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.dop-editorial article{min-width:0;background:#0a3142;padding:16px;border-radius:15px;border:1px solid #275363}
+.dop-editorial a{color:#70eec4;overflow-wrap:anywhere}.dop-editorial blockquote{margin:12px 0;border-left:3px solid #6eefc4;padding-left:12px}
+.dop-editorial .tag{display:inline-block;border:1px solid #438f8c;padding:4px 9px;border-radius:99px;color:#94ece1;font-size:.72rem;margin:3px}
+@media(max-width:600px){.dop-editorial{padding:15px}.dop-editorial .g{grid-template-columns:minmax(0,1fr)}}
+</style><div id="editionEditorial"><!-- EDITORIAL:START --><section class="dop-editorial" id="community-voices"><div class="k">Evidence and perspective</div><h2>Source perspectives and DΩP analysis</h2><div class="g"></div></section><section class="dop-editorial" id="incident-watch"><div class="k">Incident watch</div><h2>Current Incident Watch</h2><p>Event dates, disclosure dates and remediation are distinct. No I0–I5 rating is assigned without approved anchors.</p><div class="g"></div></section><section class="dop-editorial" id="investigative-summary"><div class="k">Source-based investigative brief</div><h2>A scoped review, not a comprehensive product audit</h2><p>The OAIC’s 3 December announcement reports the first notices under new powers after a January sweep covering 60 entities in selected sectors. This establishes that the regulator reviewed those privacy policies and reported problems in how some described information handling and complaints. It is not a random sample, a measure of Australian compliance, or evidence of violations of an automated-decision obligation that begins later. The distinction matters for people whose access to a service or opportunity depends on a record they may not see. An accessible privacy notice can help someone locate the organisation and understand which information is involved. It cannot correct an error or reverse a decision on its own. The OAIC’s September guidance gives a separate test for the incoming duty: determine whether the entity is covered, whether the program uses the person’s information, what it does in the decision process and whether the decision can significantly affect rights or interests. De-Omega-Point recommends trying a fictional error before launch: identify what was recorded, which decision used it, who can pause reliance on it, and how the person can request correction and a review. Record whether the reviewer can actually revisit the outcome, rather than merely logging a complaint. The main remaining question is whether the published route works for an affected person without specialist help.</p></section><!-- EDITORIAL:END --></div><footer class="front-footer">
+        <a class="footer-lockup" href="https://de-omega-point.com/">
+          <span class="brand-emblem brand-emblem--footer" aria-hidden="true"><img src="../../assets/official-mark.png" width="512" height="512" alt="" /></span>
+          <span><strong>DE-OMEGA-POINT</strong><small>Human-value-centric intelligence</small><em>Ideas. Innovation. A brighter tomorrow.</em></span>
+        </a>
+        <div class="footer-url">de-omega-point.com <span>Insights&nbsp; | &nbsp;Research&nbsp; | &nbsp;Solutions&nbsp; | &nbsp;A safer tomorrow</span></div>
+        <div class="footer-values">Explore<br />Learn<br />Share<br />Build a better<br />tomorrow</div>
+      </footer>
+    </section>
+
+    <section class="report" id="report" aria-labelledby="report-title">
+      <header class="report-header">
+        <div>
+          <p class="report-kicker">Full report · <time data-bind="edition.displayDate" datetime="2026-12-03">Published 3 December 2026</time></p>
+          <h2 id="report-title" data-bind="report.title">Can people see and challenge an automated decision?</h2>
+          <p data-bind="report.standfirst">Australia’s privacy deadline, checked against what people can actually see, correct and ask a person to review.</p>
+        </div>
+        <aside>
+          <span class="report-live"><i aria-hidden="true"></i> Publication status</span>
+          <strong>Next update</strong>
+          <span data-bind="edition.nextUpdate">Editorial review · Monday and Thursday at 6 am Adelaide time</span>
+          <div class="report-actions">
+            <button id="copyButton" type="button">Copy link</button>
+            <button id="printButton" type="button">Print</button>
+          </div>
+        </aside>
+      </header>
+
+      <div class="report-layout">
+        <article class="report-body">
+          <p class="lede" data-bind="report.intro">This edition examines what helps people understand and challenge decisions that affect them. We distinguish new regulatory reporting, an upcoming obligation, continuing watchpoints and design recommendations. No global score or trend is inferred.</p>
+
+          <section class="report-section" id="capability-story" data-report-index="0">
+            <p class="chapter" data-bind="report.sections.0.kicker">01 · Privacy oversight</p>
+            <h3 data-bind="report.sections.0.heading">A privacy policy should tell people what happens</h3>
+            <p data-bind="report.sections.0.body">On 3 December the OAIC announced infringement and compliance notices following a January privacy-policy sweep of 60 selected entities. It identified ambiguous language and limited practical explanation of complaint processes among the broader findings. The sweep concerned privacy policies. It did not establish automated-decision violations or a sector-wide failure rate.</p>
+            <p class="section-sources" data-section-sources="0"><!-- REPORT-SOURCES:0:START --><a href="https://www.oaic.gov.au/news/media-centre/oaic-issues-first-infringement-and-compliance-notices-under-new-powers" target="_blank" rel="noopener noreferrer">OAIC</a><!-- REPORT-SOURCES:0:END --></p>
+            <p class="editorial-quote-label">DΩP editorial assessment</p><blockquote data-bind="report.sections.0.quote">DΩP assessment: a complaint route should tell people whom to contact and what happens next.</blockquote>
+          </section>
+
+          <section class="report-section" id="cyber-story" data-report-index="1">
+            <p class="chapter" data-bind="report.sections.1.kicker">02 · Agent oversight</p>
+            <h3 data-bind="report.sections.1.heading">Give agents only the access the job needs</h3>
+            <p data-bind="report.sections.1.body">Joint guidance led in Australia by ASD’s ACSC recommends constrained access, monitoring and human oversight. Separate an agent’s ability to propose an action from its power to carry it out. For a consequential workflow, verify that an accountable person can stop it and that a usable manual route remains. These are design and testing recommendations, not evidence that a particular system works safely.</p>
+            <p class="section-sources" data-section-sources="1"><!-- REPORT-SOURCES:1:START --><a href="https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services" target="_blank" rel="noopener noreferrer">ASD’s ACSC and international partners</a><!-- REPORT-SOURCES:1:END --></p>
+            <div class="evidence-note"><strong data-bind="report.sections.1.stat">Bounded access</strong><span data-bind="report.sections.1.statLabel">Operational recommendation, not a measured safety result</span></div>
+          </section>
+
+          <section class="report-section" id="control-story" data-report-index="2">
+            <p class="chapter" data-bind="report.sections.2.kicker">03 · Human agency</p>
+            <h3 data-bind="report.sections.2.heading">Know how to correct a consequential record</h3>
+            <p data-bind="report.sections.2.body">Suppose a service record says a person declined when they actually asked to reschedule. Keep the original evidence, ask the organisation to correct the record and ask a responsible person to review any outcome that relied on it. OAIC guidance describes correction options where applicable. Asking for review is a practical step, not a promise that a universal right of appeal applies.</p>
+            <p class="section-sources" data-section-sources="2"><!-- REPORT-SOURCES:2:START --><a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/correct-your-personal-information" target="_blank" rel="noopener noreferrer">OAIC</a> · <a href="https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making" target="_blank" rel="noopener noreferrer">OAIC</a><!-- REPORT-SOURCES:2:END --></p>
+          </section>
+
+          <section class="report-section" id="governance-story" data-report-index="3">
+            <p class="chapter" data-bind="report.sections.3.kicker">04 · Robotics watchpoint</p>
+            <h3 data-bind="report.sections.3.heading">Recheck a remedy in representative conditions</h3>
+            <p data-bind="report.sections.3.body">NHTSA opened recall query RQ26006 on 6 November to examine an earlier Waymo remedy and reports involving stopped school buses. This is a continuing watchpoint; this review did not verify a final finding. The inquiry is not a measured incidence rate. Ask whether a remedy was tested in the same configuration and conditions people actually encounter.</p>
+            <p class="section-sources" data-section-sources="3"><!-- REPORT-SOURCES:3:START --><a href="https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf" target="_blank" rel="noopener noreferrer">NHTSA</a><!-- REPORT-SOURCES:3:END --></p>
+          </section>
+
+          <section class="report-section" id="public-story" data-report-index="4">
+            <p class="chapter" data-bind="report.sections.4.kicker">05 · Australian governance</p>
+            <h3 data-bind="report.sections.4.heading">Know when automated-decision disclosure applies</h3>
+            <p data-bind="report.sections.4.body">From 10 December, covered APP entities must include specified information in their privacy policy when a computer program uses an individual’s personal information to make a decision, or do something substantially and directly related to it, and the decision could reasonably be expected to significantly affect the individual’s rights or interests. The disclosure duty does not itself create a universal right to human review. Identify the decision, information used and accountable person before writing the disclosure.</p>
+            <p class="section-sources" data-section-sources="4"><!-- REPORT-SOURCES:4:START --><a href="https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making" target="_blank" rel="noopener noreferrer">OAIC</a> · <a href="https://www.oaic.gov.au/news/media-centre/oaic-issues-first-infringement-and-compliance-notices-under-new-powers" target="_blank" rel="noopener noreferrer">OAIC</a><!-- REPORT-SOURCES:4:END --></p>
+            <ol class="public-defaults"><li><strong>Name</strong> the person who can intervene.</li><li><strong>Test</strong> the fallback in representative conditions.</li><li><strong>Record</strong> what worked, what failed and who can correct it.</li></ol>
+          </section>
+
+          <div id="editionAssessments"><!-- ASSESSMENTS:START --><section class="report-section" id="robotics-assessment" aria-labelledby="robotics-assessment-title"><h3 id="robotics-assessment-title">Robotics &amp; Physical AI News</h3><p><strong>News last checked:</strong> 3 December 2026</p><article class="assessment-card"><p><strong>Early commercial rollout · 2 December 2026</strong></p><h4>Serve starts rolling out new navigation for pavement delivery robots</h4><p>Serve Robotics introduced a system that learns how to move around people instead of relying only on hand-coded navigation rules. The company reports roughly one-third fewer remote-supervisor interventions early in rollout.</p><p><strong>Safety:</strong> Fewer interventions do not establish fewer collisions, near misses or blocked paths. The company announcement does not give enough detail to assess those outcomes independently.</p><p><strong>Human agency:</strong> People on the pavement cannot opt out of sharing it. Can the robot reliably yield to a wheelchair user or a person with low vision, and can a human intervene when it gets in the way?</p><p><strong>Sources:</strong> <a href="https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/serve-robotics-launches-shared-space-foundation-model-bringing-end-to-end-autonomy-to-sidewalks.html" target="_blank" rel="noopener noreferrer">Serve Robotics rollout announcement</a></p><p class="robotics-clip"><strong>Video:</strong> <a href="https://serverobotics.com/blog/sidewalks-and-shared-spaces-the-next-frontier-for-autonomous-robots/index.html" target="_blank" rel="noopener noreferrer">Watch Serve’s pavement navigation examples</a> <span>(Serve Robotics)</span><br>Company-selected clips illustrate navigation around people and street furniture. They are not an independent safety test.</p></article><article class="assessment-card"><p><strong>Regulatory workshop · 2–3 December 2026</strong></p><h4>US FDA workshop puts medical robot safeguards under discussion</h4><p>The FDA scheduled a workshop on how to evaluate robots that act autonomously or are operated remotely in medical settings. It is seeking public input on a discussion paper, not issuing a new rule.</p><p><strong>Safety:</strong> A practical question is what happens when a network connection drops or a device behaves unexpectedly during a procedure.</p><p><strong>Human agency:</strong> Patients and clinicians need to know who is in control and how a qualified clinician can pause or take over. Patients and the public can also comment on the discussion paper.</p><p><strong>Sources:</strong> <a href="https://www.fda.gov/media/197065/download" target="_blank" rel="noopener noreferrer">FDA workshop agenda</a> · <a href="https://www.fda.gov/medical-devices/robotic-medical-devices/evaluating-benefit-risk-robotic-medical-devices-autonomous-or-remote-teleoperation-capabilities" target="_blank" rel="noopener noreferrer">FDA discussion paper and feedback information</a></p></article><article class="assessment-card"><p><strong>Public service launch · 2 December 2026</strong></p><h4>Automated minibuses open to passengers in France</h4><p>Keolis says two electric minibuses began carrying passengers on a five-kilometre route in Châteauroux, sharing public roads with pedestrians, cyclists and drivers.</p><p><strong>Safety:</strong> Keolis says a control centre monitors the service. The local chamber of commerce reports that the launch phase has an operator at the wheel. Remote-only operation is a future goal. The launch reports do not show how the vehicles handle unexpected situations in daily service.</p><p><strong>Human agency:</strong> The route gives passengers another way to travel. The practical question is whether someone can reach a person who can intervene mid-trip, and what accessible alternative is available if a ride is interrupted or they choose not to use it.</p><p><strong>Sources:</strong> <a href="https://www.keolis.com/en/newsroom-en/press-releases/in-chateauroux-the-first-passengers-board-the-mach2-autonomous-transport-service" target="_blank" rel="noopener noreferrer">Keolis launch announcement</a> · <a href="https://fr.linkedin.com/posts/cci-indre_ch%C3%A2teauroux-innovation-transports-activity-7533787299562844160-wBS7" target="_blank" rel="noopener noreferrer">CCI Indre: how the launch is staffed (French)</a></p><p class="robotics-clip"><strong>Video:</strong> <a href="https://fr.linkedin.com/posts/keolis_keolis-mobilit%C3%A9autonome-innovation-activity-7444388521294925824-u3pj" target="_blank" rel="noopener noreferrer">Watch the pre-launch shuttle tests (French)</a> <span>(France Télévisions, shared by Keolis)</span><br>Shows earlier closed-course trials and a remote supervisor describing how staff intervene. It does not show the December passenger service or establish safety on public roads.</p></article><article class="assessment-card"><p><strong>Research demonstration · 1 December 2026</strong></p><h4>Wheelchair-accessible automated van unveiled for transport research</h4><p>North Carolina A&amp;T unveiled an adapted automated van with a boarding ramp. The university plans to study transport barriers for people with disabilities and rural residents. This is a research vehicle, not a new public service.</p><p><strong>Safety:</strong> The unveiling shows a vehicle and boarding design, not yet whether it works safely and reliably in everyday use.</p><p><strong>Human agency:</strong> A useful test is whether wheelchair users can board, travel and get help on their own terms, and whether their feedback changes the service design.</p><p><strong>Sources:</strong> <a href="https://www.ncat.edu/news/2026/12/ada-accessible-van.php" target="_blank" rel="noopener noreferrer">North Carolina A&amp;T unveiling report</a></p></article><p><strong>Watchlist:</strong> <a href="https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf" target="_blank" rel="noopener noreferrer">Waymo school-bus recall inquiry</a> · The US regulator is examining whether an earlier software fix adequately addressed vehicles passing stopped school buses. We have not verified a final finding.</p></section>
+<section class="report-section" id="human-agency-tracker" aria-labelledby="human-agency-tracker-title"><h3 id="human-agency-tracker-title">Human Agency Tracker</h3><p><strong>CASE-SPECIFIC EVIDENCE; NO AGGREGATE SCORE</strong></p><p>Selected Australian guidance and one fictional workflow; disclosure, intervention and remedy.</p><p>Assessed: 2026-12-03</p><p>A disclosure or control is not proof that people can use it in practice.</p><article class="assessment-card"><h4>Plain-language transparency</h4><p><strong>Case:</strong> AG22-01</p><p><strong>Affected people:</strong> People subject to qualifying decisions</p><p><strong>Finding:</strong> New disclosure requirements start 10 December for covered APP entities.</p><p><strong>Evidence:</strong> PRIMARY GUIDANCE; OUTCOMES NOT MEASURED</p><p><strong>Control gap:</strong> Guidance does not show that a particular notice is usable.</p><p><strong>Next verification:</strong> Check that a reader can identify the decision and data categories.</p><p><a href="https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making" target="_blank" rel="noopener noreferrer">New resources on transparency for AI and automated decision-making</a></p></article><article class="assessment-card"><h4>Correction and review</h4><p><strong>Case:</strong> AG22-02</p><p><strong>Affected people:</strong> People affected by an inaccurate record</p><p><strong>Finding:</strong> OAIC describes how to request correction where applicable.</p><p><strong>Evidence:</strong> PRIMARY GUIDANCE; OUTCOMES NOT MEASURED</p><p><strong>Control gap:</strong> No universal human appeal follows from the disclosure rule.</p><p><strong>Next verification:</strong> Test one fictional error from initial report to corrected outcome.</p><p><a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/correct-your-personal-information" target="_blank" rel="noopener noreferrer">Correct your personal information</a></p></article><article class="assessment-card"><h4>Authority to stop an agent</h4><p><strong>Case:</strong> AG22-03</p><p><strong>Affected people:</strong> People affected by an agent’s actions</p><p><strong>Finding:</strong> Joint guidance recommends bounded access and oversight.</p><p><strong>Evidence:</strong> PRIMARY GUIDANCE; OUTCOMES NOT MEASURED</p><p><strong>Control gap:</strong> Operational intervention is not proven by guidance.</p><p><strong>Next verification:</strong> Rehearse an authorised stop and check the manual fallback.</p><p><a href="https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services" target="_blank" rel="noopener noreferrer">Careful adoption of agentic AI services</a></p></article></section><!-- ASSESSMENTS:END --></div>
+
+          <section class="report-section" id="method-story" aria-labelledby="method-story-heading">
+            <h3 id="method-story-heading" data-bind="methodology.status">What this edition can tell us</h3>
+            <p data-bind="methodology.note">This edition examines specific cases and guidance. The evidence doesn’t show how common these risks are or whether they’re rising globally, so we haven’t assigned an overall risk score.</p>
+          </section>
+        </article>
+
+        <aside class="report-rail">
+          <div>
+            <span>The short read</span>
+            <dl>
+              <div><dt>Pressure</dt><dd data-bind="threat.currentLabel">Unscored</dd></div>
+              <div><dt>Direction</dt><dd data-bind="reportRail.direction">No global trend assigned</dd></div>
+              <div><dt>Highest signal</dt><dd data-bind="reportRail.highestSignal">Plain-language disclosure and usable correction</dd></div>
+              <div><dt>Positive signal</dt><dd data-bind="reportRail.positiveSignal">The OAIC gives organisations a concrete disclosure test</dd></div>
+            </dl>
+          </div>
+          <div>
+            <span>The bottom line</span>
+            <p data-bind="reportRail.bottomLine">Make the path from a wrong record to a corrected outcome visible.</p>
+          </div>
+          <a href="#sources">Open evidence ledger <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="sources" id="sources" aria-labelledby="sources-title">
+      <div class="content-width">
+        <header>
+          <p>Evidence ledger</p>
+          <h2 id="sources-title">Primary sources</h2>
+          <span>Claims are linked to original publishers. This edition assigns no numeric DΩP scores; repeated pages from the same organisation are not independent corroboration.</span>
+        </header>
+        <ol>
+<li data-source-index="0"><span>01</span><a data-bind-href="sources.0.url" href="https://www.oaic.gov.au/news/media-centre/oaic-issues-first-infringement-and-compliance-notices-under-new-powers" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.0.publisher">OAIC</strong><em data-bind="sources.0.title">First infringement and compliance notices under new powers</em><small data-bind="sources.0.date">3 December 2026 · January 2026 sweep</small></a></li>
+<li data-source-index="1"><span>02</span><a data-bind-href="sources.1.url" href="https://www.oaic.gov.au/news/media-centre/new-resources-on-transparency-for-use-of-ai-and-automated-decision-making" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.1.publisher">OAIC</strong><em data-bind="sources.1.title">New resources on transparency for AI and automated decision-making</em><small data-bind="sources.1.date">30 September 2026 · obligation starts 10 December 2026</small></a></li>
+<li data-source-index="2"><span>03</span><a data-bind-href="sources.2.url" href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/correct-your-personal-information" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.2.publisher">OAIC</strong><em data-bind="sources.2.title">Correct your personal information</em><small data-bind="sources.2.date">Accessed 3 December 2026</small></a></li>
+<li data-source-index="3"><span>04</span><a data-bind-href="sources.3.url" href="https://www.cyber.gov.au/publication/careful-adoption-of-agentic-ai-services" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.3.publisher">ASD’s ACSC and international partners</strong><em data-bind="sources.3.title">Careful adoption of agentic AI services</em><small data-bind="sources.3.date">First published May 2026 · revised guidance checked 3 December 2026</small></a></li>
+<li data-source-index="4"><span>05</span><a data-bind-href="sources.4.url" href="https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.4.publisher">NHTSA</strong><em data-bind="sources.4.title">Recall Query RQ26006: Waymo school-bus remedy</em><small data-bind="sources.4.date">6 November 2026 · continuing watchpoint</small></a></li>
+<li data-source-index="5"><span>06</span><a data-bind-href="sources.5.url" href="https://www.keolis.com/en/newsroom-en/press-releases/in-chateauroux-the-first-passengers-board-the-mach2-autonomous-transport-service" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.5.publisher">Keolis</strong><em data-bind="sources.5.title">Mach2 automated minibus passenger-service launch</em><small data-bind="sources.5.date">Passenger service opened 2 December 2026</small></a></li>
+<li data-source-index="6"><span>07</span><a data-bind-href="sources.6.url" href="https://fr.linkedin.com/posts/cci-indre_ch%C3%A2teauroux-innovation-transports-activity-7533787299562844160-wBS7" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.6.publisher">CCI Indre</strong><em data-bind="sources.6.title">Launch staffing for the Châteauroux minibuses</em><small data-bind="sources.6.date">Launch coverage · checked 3 December 2026</small></a></li>
+<li data-source-index="7"><span>08</span><a data-bind-href="sources.7.url" href="https://www.globenewswire.com/news-release/2026/12/02/3413819/0/en/serve-robotics-launches-shared-space-foundation-model-bringing-end-to-end-autonomy-to-sidewalks.html" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.7.publisher">Serve Robotics</strong><em data-bind="sources.7.title">New pavement navigation system and early rollout claims</em><small data-bind="sources.7.date">Published 2 December 2026</small></a></li>
+<li data-source-index="8"><span>09</span><a data-bind-href="sources.8.url" href="https://www.fda.gov/media/197065/download" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.8.publisher">US FDA</strong><em data-bind="sources.8.title">Workshop on autonomous and remotely operated medical robots</em><small data-bind="sources.8.date">Workshop 2–3 December 2026</small></a></li>
+<li data-source-index="9"><span>10</span><a data-bind-href="sources.9.url" href="https://www.fda.gov/medical-devices/robotic-medical-devices/evaluating-benefit-risk-robotic-medical-devices-autonomous-or-remote-teleoperation-capabilities" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.9.publisher">US FDA</strong><em data-bind="sources.9.title">Medical robot benefit and risk discussion paper</em><small data-bind="sources.9.date">Consultation open at 3 December 2026</small></a></li>
+<li data-source-index="10"><span>11</span><a data-bind-href="sources.10.url" href="https://www.ncat.edu/news/2026/12/ada-accessible-van.php" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.10.publisher">North Carolina A&amp;T</strong><em data-bind="sources.10.title">Wheelchair-accessible automated research van unveiled</em><small data-bind="sources.10.date">Unveiled 1 December 2026</small></a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="https://de-omega-point.com/">De-Omega-Point</a>
+    <span>Human-value-centric intelligence · Adelaide, Australia</span>
+    <a href="#front-page">Back to top ↑</a>
+  </footer>
+
+  
+</body>
+</html>
