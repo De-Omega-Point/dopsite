@@ -52,6 +52,17 @@
     .human-agency-guide a:focus-visible {outline:2px solid #9af8d9;outline-offset:3px}
   </style>
 <style>.followup-band{margin-block:1.25rem 2rem}.followup-kicker{margin:0 0 .35rem;color:#6eefc4;font:800 .875rem/1.4 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}.followup-band .followup-card{display:block;min-height:0;max-width:70ch;padding:clamp(1rem,3vw,1.75rem);overflow-wrap:anywhere}.followup-card h3{margin:.4rem 0 .8rem;line-height:1.2;font-size:clamp(1.3rem,3vw,1.7rem)}.followup-card p{font-size:1rem;line-height:1.55;margin:.65rem 0}.followup-card .followup-date{font-size:.875rem}.followup-links{display:flex;gap:.25rem 1.15rem;flex-wrap:wrap;margin-top:.75rem}.followup-links a{display:inline-flex;align-items:center;min-height:44px;color:#9af8d9;text-decoration:underline;text-underline-offset:.2em}.followup-links a:focus-visible{outline:2px solid #9af8d9;outline-offset:3px}</style>
+  <style>
+    .threat-panel .threat-status { margin: 0 0 .65rem; color: #eef6fa; font-size: 1rem; }
+    .threat-panel .threat-status strong { border: 1px solid #617a89; border-radius: .35rem; margin-inline-start: .25rem; padding: .1em .45em; color: #eef6fa; }
+    .threat-panel p { color: #d1dee4; line-height: 1.5; }
+    .threat-reference { margin-top: .8rem; }
+    .threat-reference summary { color: #c8f4e5; cursor: pointer; line-height: 1.5; padding-block: .4rem; }
+    .threat-reference summary:focus-visible { outline: 2px solid #c8f4e5; outline-offset: 4px; }
+    .threat-reference .threat-list { margin-top: .65rem; }
+    .threat-reference .threat-list > div { grid-template-columns: 2.25rem minmax(0, 5rem) minmax(0, 1fr); padding-inline-end: .3rem; }
+    .threat-reference .threat-list span { overflow-wrap: anywhere; }
+  </style>
 </head>
 <body>
   <svg class="svg-library" aria-hidden="true">
@@ -232,17 +243,23 @@
   </article>
 </section>
 
-      <section class="intelligence-panels" aria-label="Threat level, focus areas and outlook">
-        <div class="intel-panel threat-panel">
-          <h2>Threat levels · no current rating</h2>
-          <div class="threat-list">
+      <section class="intelligence-panels" aria-label="Threat levels, focus areas and outlook">
+        <div class="intel-panel threat-panel" id="threat-levels" aria-labelledby="threat-levels-title">
+          <h2 id="threat-levels-title">Threat levels</h2>
+          <p class="threat-status">This edition: <strong data-bind="threat.currentLabel">Unscored</strong></p>
+          <p data-bind="threat.disclaimer">No overall threat rating has been assigned for this edition.</p>
+          <p>Unscored does not mean low risk. Evidence about individual cases does not tell us how widespread or severe AI risks are overall.</p>
+          <details class="threat-reference">
+            <summary>View the reference scale</summary>
+            <p>These are the reference definitions, not a finding about this edition.</p>
+            <div class="threat-list">
             <div data-tier="5"><b>5</b><strong>Critical</strong><span>Widespread, severe risk</span></div>
             <div data-tier="4"><b>4</b><strong>High</strong><span>Significant operational risk</span></div>
             <div data-tier="3"><b>3</b><strong>Moderate</strong><span>Emerging, verified pressure</span></div>
             <div data-tier="2"><b>2</b><strong>Low</strong><span>Limited risk</span></div>
-            <div data-tier="1"><b>1</b><strong>Minimal</strong><span>No immediate risk</span></div>
-          </div>
-          <p class="current-level">Current assessment: <strong data-bind="threat.currentLabel">Unscored</strong></p><p data-bind="threat.disclaimer">No overall threat rating has been assigned for this edition.</p>
+              <div data-tier="1"><b>1</b><strong>Minimal</strong><span>No immediate risk identified</span></div>
+            </div>
+          </details>
         </div>
 
         <div class="intel-panel focus-panel">
