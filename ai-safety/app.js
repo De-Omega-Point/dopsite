@@ -1,5 +1,41 @@
 import { renderPanels, renderSources, renderEditorial, renderReportSources } from "./panels.mjs";
+import { validateRegister } from "./threat-model.mjs";
+import { applyThreatAssessment, threatPresentation, selectRegisterUpdate } from "./threat-state.mjs";
+import { mountThreatPanel } from "./threat-panel.js";
 document.documentElement.classList.add("js");
+
+let threatRegister = null;
+let threatController = null;
+let threatFeedError = false;
+let reviewTimer;
+let freshnessKey = '';
+try {
+  const fallback = JSON.parse(document.querySelector('#threat-register')?.textContent || 'null');
+  if (fallback && validateRegister(fallback).length === 0) threatRegister = fallback;
+} catch { /* Retain readable static evidence when cached metadata is unavailable. */ }
+
+function updateThreatView() {
+  if (!threatRegister) return;
+  const options = { feedError: threatFeedError };
+  if (threatController) threatController.update(threatRegister, options);
+  else threatController = mountThreatPanel(threatRegister, options);
+  const { threat, metric, confidenceMetric } = threatPresentation(threatRegister, options);
+  for (const [prefix, value] of [['threat', threat], ['metrics.0', metric], ['metrics.4', confidenceMetric]]) {
+    for (const [key, text] of Object.entries(value)) {
+      document.querySelectorAll(`[data-bind="${prefix}.${key}"]`).forEach(node => { node.textContent = String(text ?? ''); });
+    }
+  }
+  freshnessKey = `${threatRegister.assessmentId}|${Date.now() > Date.parse(threatRegister.reviewDue)}|${threatFeedError}`;
+  window.clearTimeout(reviewTimer);
+  const untilReview = Date.parse(threatRegister.reviewDue) - Date.now();
+  if (Number.isFinite(untilReview) && untilReview >= 0) reviewTimer = window.setTimeout(updateThreatView, Math.min(untilReview + 10, 2147483647));
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !threatRegister) return;
+  const key = `${threatRegister.assessmentId}|${Date.now() > Date.parse(threatRegister.reviewDue)}|${threatFeedError}`;
+  if (key !== freshnessKey) updateThreatView();
+});
 
 const progress = document.querySelector("#readingProgress");
 
@@ -33,6 +69,7 @@ function latestScheduledEditionDate() {
 }
 
 function renderEdition(data) {
+  if (threatRegister) data = applyThreatAssessment(data, threatRegister, { feedError: threatFeedError });
   const editorial = document.querySelector("#editionEditorial");
   if (editorial) editorial.innerHTML = renderEditorial(data);
   document.querySelectorAll("[data-section-sources]").forEach(node => { node.innerHTML = renderReportSources(data, Number(node.dataset.sectionSources)); });
@@ -51,11 +88,6 @@ function renderEdition(data) {
     else node.removeAttribute("href");
   });
 
-  const currentTier = Number(data.threat && data.threat.currentTier);
-  document.querySelectorAll("[data-tier]").forEach(function (row) {
-    row.classList.toggle("current", Number(row.dataset.tier) === currentTier);
-  });
-
   document.documentElement.dataset.edition = String(data.edition && data.edition.number || "current");
   const publishedDate = String(data.edition && data.edition.publishedAt || "").slice(0, 10);
   document.querySelectorAll('time[data-bind="edition.displayDate"]').forEach(function (node) {
@@ -66,17 +98,34 @@ function renderEdition(data) {
 }
 
 async function loadEdition() {
-  try {
-    const response = await fetch("data/latest.json?v=" + Date.now(), { cache: "no-store" });
-    if (!response.ok) throw new Error("Edition feed unavailable");
-    const data = await response.json();
-    renderEdition(data);
-  } catch (error) {
+  const get = async path => {
+    const response = await fetch(path, { cache: 'no-cache', signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error('Published data unavailable');
+    return response.json();
+  };
+  const [edition, register] = await Promise.allSettled([get('data/latest.json'), get('data/incident-register.json')]);
+  let update = null;
+  if (register.status === 'fulfilled') {
+    try { update = selectRegisterUpdate(threatRegister, register.value); }
+    catch { /* Unexpected publication metadata must retain the snapshot and mark the update unavailable. */ }
+  }
+  if (update?.accepted) {
+    threatRegister = update.register;
+    threatFeedError = false;
+  } else {
+    threatFeedError = true;
+  }
+  if (edition.status === 'fulfilled') {
+    try { renderEdition(edition.value); }
+    catch { document.querySelector('#editionStatus')?.replaceChildren('Cached edition'); }
+  } else {
     const status = document.querySelector("#editionStatus");
     if (status) status.textContent = "Cached edition";
   }
+  updateThreatView();
 }
 
+updateThreatView();
 loadEdition();
 updateProgress();
 window.addEventListener("scroll", updateProgress, { passive: true });

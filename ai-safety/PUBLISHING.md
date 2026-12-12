@@ -5,8 +5,8 @@ This is the existing edition workflow, not a new schedule. The GitHub Actions pu
 ## Prepare one canonical edition
 
 1. Recover the previous verified edition and the approved versioned methodology. Preserve its JSON, static HTML and assets under a dated archive before replacement. Archived HTML must not use a base URL that redirects same-document fragments to the current edition. Use explicit relative asset paths and retain local fragments. Archived HTML must not fetch `data/latest.json` or run the current edition loader. Keep a rollback commit/reference.
-2. Review dated evidence, source independence, claim-to-source mapping, quotes, uncertainties and all required outputs. Do not invent missing news, indices, source links or incident ratings. If the numerical methodology is unavailable, use explicitly unscored qualitative assessments. Keep the five leading cards distinct from the pending six-tier taxonomy migration.
-3. Update `ai-safety/data/latest.json` as the canonical object. Include roboticsAssessment, humanAgencyTracker, source IDs, report sourceIds, voices/incidents, investigativeSummary and methodology disclosure. Record manifest status honestly for each destination. A recovery edition retains `scheduledFor` separately from its **actual** Australia/Adelaide publication date. Never backdate a missed publication. Confirm the final timestamp immediately before release.
+2. Review dated evidence, source independence, claim-to-source mapping, quotes, uncertainties and all required outputs. Do not invent missing news, indices, source links or incident ratings. Use the approved five-level response method documented in `THREAT-METHODOLOGY.md`. The separate persistent `data/incident-register.json` determines the response level, confidence and coverage; edition-only evidence cannot reset it. Other indices remain qualitative where no validated numerical method exists.
+3. Update `ai-safety/data/latest.json` as the canonical editorial object. Preserve the separately reviewed incident register and its assessment history. Include roboticsAssessment, humanAgencyTracker, source IDs, report sourceIds, voices/incidents, investigativeSummary and methodology disclosure. Record manifest status honestly for each destination. A recovery edition retains `scheduledFor` separately from its **actual** Australia/Adelaide publication date. Never backdate a missed publication. Confirm the final timestamp immediately before release.
 4. Update the supported HTML template when new fields/sections are required. Remove obsolete optional bindings rather than silently retaining previous text. Every field used by a binding must exist. Maintain logo, navigation, accessibility and historical assets. Current decorative art must not contain old scores or dates.
 
 ## Synchronise and validate
@@ -19,11 +19,11 @@ From repository root:
 
 Equivalent focused check: `npm run test:ai-safety`.
 
-The sync script updates bound static text, source row count, structured dates/headline, editorial sections, citations, robotics and agency panels. It does not verify sources, infer content, or fix arbitrary unbound template copy. Review the entire diff and all visible statements. Inspect primary metadata, styles, source imagery and archive links.
+The sync script validates the persistent incident register, preserves its assessment history, projects its derived threat/confidence fields into the editorial feed, and updates the matching static panel and cached register. It also updates bound static text, source row count, structured dates/headline, editorial sections, citations, robotics and agency panels. It does not verify sources, infer content, or fix arbitrary unbound template copy. Review the entire diff and all visible statements. Inspect primary metadata, styles, source imagery and archive links.
 
 Also run the repository's applicable full build/test/lint commands when the complete checkout and dependencies are available. Record separately any checks blocked by environment limitations. Do not relabel a partial focused pass as a full build pass.
 
-Use the supported browser tool to inspect desktop and mobile layouts, keyboard/focus paths, card anchors, source links, panels, absent active threat tier for unscored editions, image integrity, repeated rendering and the frozen archive. Test no-JavaScript fallback where supported. Do not claim accessibility conformance from unit tests alone.
+Use the supported browser tool to inspect desktop and mobile layouts, keyboard/focus paths, card anchors, source links, panels, matching active tier and explicit CURRENT/LAST VERIFIED state, including unavailable and overdue reviews, image integrity, repeated rendering and the frozen archive. Test no-JavaScript fallback where supported. Do not claim accessibility conformance from unit tests alone.
 
 ## Publish only through the existing authorised destinations
 
@@ -89,3 +89,9 @@ publish both destinations, retain each deployment result, and deliver any exact
 blocker. This bundle and receipt tooling reduce loss and false-success reporting,
 but do not prove that the next unattended research-to-publication run will succeed.
 Do not call the permanent repair complete until that actual scheduled run succeeds.
+
+## Persistent threat assessment
+
+The agreed public scale remains 1–5. `data/incident-register.json` is the evidence authority; `latest.json` carries derived compatibility fields, not an independent rating. Run `npm run test:threat` and `npm run test:ai-safety` after changes. The synchroniser uses the previous published history entry as the downgrade baseline, so removing a driver cannot silently lower the level. Supply genuine resolution/reassessment evidence and a downgrade review. No new reporting or source fetch automatically renews an assessment.
+
+The browser revalidates the saved assessment and editorial feed once per visit, while rendering cached evidence on failure. Local profiles, notes and action completion stay on the visitor’s device and cannot change the public assessment. Publish the entire `ai-safety/` directory to both existing destinations; the publication gate checks the register as well as the edition and HTML. A successful data download is distinct from evidence review.

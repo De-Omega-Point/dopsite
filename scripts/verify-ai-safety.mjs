@@ -8,6 +8,10 @@ import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { auditBindings } from "./ai-safety-html.mjs";
 import { renderPanels, renderEditorial, renderReportSources } from "../ai-safety/panels.mjs";
+import { validateRegister } from "../ai-safety/threat-model.mjs";
+import { renderThreatPanel } from "../ai-safety/threat-panel.mjs";
+import { threatPresentation } from "../ai-safety/threat-state.mjs";
+import { assessmentIdentity, createAssessmentSnapshot } from './threat-history.mjs';
 
 const mode = process.argv[2] || "local";
 const publicUrl = process.env.AI_SAFETY_PUBLIC_URL || "https://de-omega-point.com/ai-safety/";
@@ -15,6 +19,7 @@ const jsonPath = new URL("../ai-safety/data/latest.json", import.meta.url);
 const htmlPath = new URL("../ai-safety/index.html", import.meta.url);
 const local = JSON.parse(await readFile(jsonPath, "utf8"));
 const html = await readFile(htmlPath, "utf8");
+const register = JSON.parse(await readFile(new URL('../ai-safety/data/incident-register.json', import.meta.url), 'utf8'));
 
 function assert(ok, message) {
   if (!ok) throw new Error("AI Safety publication gate: " + message);
@@ -91,7 +96,25 @@ function checkEdition(data, where, html) {
   return { published, updated, edition: data.edition.number };
 }
 
+function checkThreatState(data, evidence, page, where) {
+  const errors = validateRegister(evidence);
+  assert(errors.length === 0, where + ' incident register: ' + errors.join('; '));
+  const expected = threatPresentation(evidence, { now: evidence.assessedAt });
+  assert(isDeepStrictEqual(data.threat, expected.threat), where + ' threat projection differs from the persistent register.');
+  assert(isDeepStrictEqual(data.metrics[0], expected.metric), where + ' Threat Index differs from the persistent assessment.');
+  assert(isDeepStrictEqual(data.metrics[4], expected.confidenceMetric), where + ' confidence differs from the persistent assessment.');
+  const panel = page.match(/<!-- THREAT:START -->([\s\S]*?)<!-- THREAT:END -->/);
+  assert(panel && panel[1] === renderThreatPanel(evidence, { now: evidence.assessedAt }), where + ' static threat panel differs from evidence.');
+  const embedded = page.match(/<script type="application\/json" id="threat-register">([\s\S]*?)<\/script>/);
+  assert(embedded && isDeepStrictEqual(JSON.parse(embedded[1]), evidence), where + ' cached assessment differs from the register.');
+  const snapshot = evidence.history?.at(-1);
+  assert(assessmentIdentity(evidence) === evidence.assessmentId, where + ' assessment identifier does not match the evidence.');
+  assert(isDeepStrictEqual(snapshot, createAssessmentSnapshot(evidence, evidence.history?.at(-2)?.tier ?? null)), where + ' assessment history differs from the current evidence and decision.');
+  assert(new Set(evidence.history.map(entry => entry.id)).size === evidence.history.length, where + ' duplicate assessment history identifiers.');
+}
+
 const baseline = checkEdition(local, "Repository", html);
+checkThreatState(local, register, html, 'Repository');
 console.log("Local AI Safety edition valid:", JSON.stringify(baseline));
 if (mode === "local") process.exit(0);
 assert(mode === "public", "Use local or public.");
@@ -109,10 +132,14 @@ const url = new URL(publicUrl);
 assert(url.protocol === "https:", "Public URL must use HTTPS.");
 const remoteFeed = new URL("data/latest.json?gate=" + Date.now(), url);
 const remoteHtml = new URL("?gate=" + Date.now(), url);
-const [feedResponse, pageResponse] = await Promise.all([get(remoteFeed), get(remoteHtml)]);
+const remoteRegister = new URL('data/incident-register.json?gate=' + Date.now(), url);
+const [feedResponse, pageResponse, registerResponse] = await Promise.all([get(remoteFeed), get(remoteHtml), get(remoteRegister)]);
 const remote = await feedResponse.json();
 const page = await pageResponse.text();
+const remoteEvidence = await registerResponse.json();
 checkEdition(remote, "Public", page);
+checkThreatState(remote, remoteEvidence, page, 'Public');
+assert(isDeepStrictEqual(remoteEvidence, register), 'Public incident register differs from the reviewed repository register.');
 assert(isDeepStrictEqual(remote, local), "Public JSON differs from the complete approved repository feed.");
 assert(remote.edition.publishedAt === local.edition.publishedAt, "Public JSON date differs from approved repository feed.");
 assert(remote.edition.number === local.edition.number, "Public JSON edition number differs from approved repository feed.");

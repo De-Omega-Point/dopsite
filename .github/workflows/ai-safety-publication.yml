@@ -13,8 +13,17 @@ on:
       - "scripts/prepare-ai-safety-release.mjs"
       - "scripts/ai-safety-html.mjs"
       - "scripts/sync-ai-safety.mjs"
+      - "scripts/*threat*.mjs"
+      - "tests/threat-*.test.mjs"
       - "tests/ai-safety-publication.test.mjs"
       - "tests/ai-safety-handoff.test.mjs"
+      - ".github/workflows/ai-safety-publication.yml"
+  pull_request:
+    paths:
+      - "ai-safety/**"
+      - "scripts/*threat*.mjs"
+      - "scripts/*ai-safety*.mjs"
+      - "tests/threat-*.test.mjs"
       - ".github/workflows/ai-safety-publication.yml"
   schedule:
     - cron: "30 23 * * 0,3"
@@ -25,6 +34,23 @@ permissions:
   issues: write
 
 jobs:
+  verify-threat-functionality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify incident rules, local interactions and feed failure handling
+        run: npm run test:threat
+      - name: Verify the saved assessment matches its evidence and report
+        run: node scripts/verify-ai-safety.mjs local
+
   verify-edition:
     if: github.ref == 'refs/heads/main'
     concurrency:
