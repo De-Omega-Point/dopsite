@@ -293,9 +293,9 @@ svg { display: block; }
   .metric-grid { grid-template-columns: 1fr; }
   .metric-card, .metric-card:last-child { grid-column: auto; min-height: 155px; }
   .metric-reading strong { font-size: 2.5rem; }
-  .lead-story { grid-template-columns: 1fr; }
-  .lead-copy { min-height: 410px; padding-inline: 1.25rem; }
-  .lead-copy h1 { font-size: 3.55rem; }
+  .lead-story { grid-template-columns: minmax(0, 1fr); }
+  .lead-copy { min-width: 0; min-height: 410px; padding-inline: 1.25rem; }
+  .lead-copy h1 { font-size: clamp(2.2rem, 8.8vw, 3.55rem); overflow-wrap: anywhere; }
   .lead-art { min-height: 390px; background-size: auto, auto, 315% auto; background-position: center, center, 62% 34.8%; }
   .outcome-rail { grid-template-columns: 1fr 1fr; }
   .story-grid { grid-template-columns: 1fr; }
@@ -307,8 +307,9 @@ svg { display: block; }
   .footer-values { display: none; }
   .footer-lockup .brand-emblem { width: 72px; }
   .footer-lockup strong { font-size: 1.35rem; }
-  .report-header { padding-inline: 1.25rem; }
-  .report-header h2 { font-size: 3.5rem; }
+  .report-header { padding-inline: 1.25rem; grid-template-columns: minmax(0, 1fr); }
+  .report-header > div { min-width: 0; }
+  .report-header h2 { font-size: clamp(2.2rem, 8.8vw, 3.5rem); overflow-wrap: anywhere; }
   .report-layout, .content-width { width: min(calc(100% - 2.5rem), 1120px); }
   .report-body > p, .report-section > p { font-size: 1.04rem; }
   .report-section h3 { font-size: 2.8rem; }

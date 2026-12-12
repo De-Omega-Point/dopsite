@@ -17,7 +17,9 @@
     "export:github-pages": "node scripts/export-github-pages.mjs",
     "test:assurance": "node --test tests/ai-assurance-static.test.mjs",
     "test:ai-safety": "node --test tests/ai-safety-publication.test.mjs && node scripts/verify-ai-safety.mjs local",
-    "sync:ai-safety": "node scripts/sync-ai-safety.mjs"
+    "sync:ai-safety": "node scripts/sync-ai-safety.mjs",
+    "test:threat": "node --test tests/threat-model.test.mjs tests/threat-panel.test.mjs tests/threat-integration.test.mjs tests/threat-signals.test.mjs",
+    "collect:threat-signals": "node scripts/collect-threat-signals.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

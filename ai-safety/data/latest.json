@@ -13,10 +13,10 @@
   },
   "metrics": [
     {
-      "label": "Overall Threat Index",
-      "value": "Not scored",
-      "trend": "NO GLOBAL ESTIMATE",
-      "note": "The selected evidence does not establish a global risk trend."
+      "label": "Threat Index",
+      "value": "3 / 5 · Moderate",
+      "trend": "SCOPED RESPONSE PRIORITY",
+      "note": "Monitored global AI incidents. Limited coverage. Response priority for reviewed evidence; not a probability of worldwide harm."
     },
     {
       "label": "Assurance Index",
@@ -37,10 +37,10 @@
       "note": "Check whether a person can correct a record or pause a machine in practice."
     },
     {
-      "label": "Evidence confidence",
-      "value": "Not scored",
-      "trend": "CASE-SPECIFIC",
-      "note": "Findings are limited to the cited cases and their sources."
+      "label": "Assessment confidence",
+      "value": "Moderate",
+      "trend": "EVIDENCE QUALITY",
+      "note": "Confidence describes the supporting evidence. Coverage and response priority are shown separately."
     }
   ],
   "lead": {
@@ -70,11 +70,18 @@
     }
   ],
   "threat": {
-    "currentTier": null,
-    "currentLabel": "Unscored",
-    "score": "Not scored",
-    "status": "methodology-unverified",
-    "disclaimer": "No overall threat rating has been assigned for this edition."
+    "currentTier": 3,
+    "currentLabel": "Moderate",
+    "score": "3 / 5",
+    "status": "reviewed-pilot",
+    "disclaimer": "Monitored global AI incidents. Limited coverage. Response priority for reviewed evidence; not a probability of worldwide harm.",
+    "assessmentId": "9e214b5b1fe55875",
+    "assessedAt": "2026-12-12T00:04:30Z",
+    "reviewDue": "2026-12-14T06:00:00+10:30",
+    "ruleVersion": "dop-threat-v1",
+    "scope": "Monitored global AI incidents",
+    "confidence": "moderate",
+    "coverage": "partial"
   },
   "outlook": {
     "label": "Follow one decision from record to remedy",
