@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101d1c">
+<meta name="description" content="De-Movement Press Control: local-first press-to-handstand workouts, progress measurements and recovery review.">
+<title>Press Control · De-Movement</title>
+<link rel="stylesheet" href="press-control.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to training</a>
+<header class="site-header">
+ <div class="wrap header-inner">
+  <a class="brand" href="../index.html" aria-label="De-Movement home"><span class="brand-icon">◉</span><span>DE-MOVEMENT<small>BY DE-OMEGA-POINT</small></span></a>
+  <nav class="utility-nav" aria-label="Main navigation"><a href="../dashboard.html">Overview</a><a href="../index.html">Home</a><a href="classic.html">Classic Press Lab</a></nav>
+ </div>
+</header>
+<main class="wrap" id="content">
+ <section class="hero">
+  <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> TRAINING SYSTEM / FOUNDATION</div>
+  <h1>Press Control<span class="accent">.</span></h1>
+  <p class="hero-lead">A stronger straight-leg press starts with measurable control. Train, record, recover and progress without rushing the handstand.</p>
+  <div class="hero-actions"><button type="button" class="primary" data-tab="today">Start today's session <span aria-hidden="true">↗</span></button><button type="button" class="soft" data-tab="progress">See my progress</button></div>
+  <p class="hero-note">Current reported level: wall-assisted only · No unsupported floats, kick-ups or full presses in this block.</p></div>
+  <div class="hero-art" aria-label="Press pathway: supported pike, compression, then eventual straight-leg press">
+   <div class="art-label">THE PRESS PATHWAY <span>01 / FOUNDATION</span></div>
+   <div class="path-tiles">
+    <div class="path-tile"><svg viewBox="0 0 120 105" role="img" aria-label="Supported pike shape"><path d="M15 89H108" class="ground"/><circle cx="65" cy="38" r="6"/><path d="M60 42L49 61 28 79 M49 61 L85 61 97 82 M28 79L24 89 M97 82L98 89" class="figure"/><path d="M22 89H106" class="guide"/></svg><span>SUPPORTED PIKE</span></div>
+    <div class="path-arrow">›</div>
+    <div class="path-tile"><svg viewBox="0 0 120 105" role="img" aria-label="Seated compression strength"><path d="M12 89H109" class="ground"/><circle cx="43" cy="37" r="7"/><path d="M43 45L43 70 29 89 M43 70L77 72 98 66 M43 54L27 72 24 85" class="figure"/><path d="M97 66L103 62" class="guide"/></svg><span>COMPRESSION</span></div>
+    <div class="path-arrow">›</div>
+    <div class="path-tile future"><svg viewBox="0 0 120 105" role="img" aria-label="Future straight-line handstand"><path d="M15 89H105" class="ground"/><circle cx="60" cy="20" r="6"/><path d="M60 26V52L51 68 46 87 M60 52L69 68 74 87 M60 37L49 15 M60 37L71 15" class="figure" transform="rotate(180 60 52)"/><path d="M45 89H75" class="guide"/></svg><span>FUTURE SKILL</span></div>
+   </div><p>Supported work builds the capacity needed for later assisted press progressions.</p>
+  </div>
+ </section>
+ <section aria-label="Training overview" class="metrics">
+  <div class="metric"><small>Sessions this week</small><strong id="metric-sessions">0 <span>/ 4</span></strong><em>Recorded, not scheduled</em></div>
+  <div class="metric"><small>Best wall hold</small><strong id="metric-hold">—</strong><em>Seconds · tested</em></div>
+  <div class="metric"><small>Best compression</small><strong id="metric-compression">—</strong><em>Reps · tested</em></div>
+  <div class="metric"><small>Recovery status</small><strong class="metric-status" id="metric-recovery">Unlogged</strong><em>Most recent workout</em></div>
+ </section>
+ <nav class="tabs" role="tablist" aria-label="Press Control areas">
+  <button type="button" class="selected" role="tab" id="tab-today" aria-selected="true" aria-controls="panel-today" data-tab="today"><span>◷</span> Today</button>
+  <button type="button" role="tab" id="tab-progress" aria-selected="false" aria-controls="panel-progress" data-tab="progress"><span>▥</span> Progress</button>
+  <button type="button" role="tab" id="tab-review" aria-selected="false" aria-controls="panel-review" data-tab="review"><span>✓</span> Weekly review</button>
+  <button type="button" role="tab" id="tab-guide" aria-selected="false" aria-controls="panel-guide" data-tab="guide"><span>◎</span> Exercise guide</button>
+ </nav>
+ <div id="panel-today" role="tabpanel" aria-labelledby="tab-today">
+  <div class="section-heading"><div><p class="kicker">THE WORKOUT</p><h2>Train with intent.</h2></div><div class="session-switch"><label for="day-select">Session</label><select id="day-select"></select></div></div>
+  <div id="today-content"></div>
+ </div>
+ <div id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+  <div class="section-heading"><div><p class="kicker">THE EVIDENCE</p><h2>Earn your progress.</h2></div><p>Only completed sessions appear in these charts. Unrecorded tests stay blank.</p></div>
+  <div id="progress-content"></div>
+ </div>
+ <div id="panel-review" role="tabpanel" aria-labelledby="tab-review" hidden>
+  <div class="section-heading"><div><p class="kicker">THE CHECKPOINT</p><h2>Review before advancing.</h2></div><p>Update next-morning recovery and review technique against comparable sessions.</p></div>
+  <div id="review-content"></div>
+ </div>
+ <div id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
+  <div class="section-heading"><div><p class="kicker">MOVEMENT ATLAS</p><h2>Every rep has a purpose.</h2></div><p>Setup, technique and easier alternatives for your foundation skills.</p></div>
+  <div id="guide-content"></div>
+ </div>
+ <aside class="footer-tools" aria-label="Timer and records">
+  <div class="timer-mini"><span>REST TIMER</span><output id="timer-display" aria-live="off">01:30</output><button type="button" id="timer-toggle" class="soft">Start</button><button type="button" id="timer-reset" class="icon-button" aria-label="Reset timer">↺</button><label for="timer-length" class="sr-only">Timer duration</label><select id="timer-length"><option value="60">1 min</option><option value="90" selected>90 sec</option><option value="120">2 min</option><option value="180">3 min</option></select></div>
+  <div class="data-tools"><span id="save-status" role="status" aria-live="polite">Local-first · device storage</span><button type="button" id="export-json" class="text-button">Export backup ↓</button><label class="import-label" for="import-json">Import backup ↑</label><input id="import-json" type="file" accept=".json,application/json" hidden></div>
+ </aside>
+ <footer class="footer"><span>DE-MOVEMENT · Human agency first</span><span>Records remain in this browser unless you export them. Training advice is not medical diagnosis.</span></footer>
+</main>
+<script src="press-control.js" defer></script>
+</body>
+</html>

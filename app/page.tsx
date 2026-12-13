@@ -41,7 +41,7 @@ export default function Home() {
               AI Safety <span className="nav-live">Live</span>
             </a>
           </span>
-          <a href="/de4humanity/">De4Humanity</a>
+          <a href="/de4humanity/">De4Humanity</a><a href="/de-movement/">De-Movement</a>
           <a href="/bridging-light/">Bridging-Light</a>
           <a href="/lightbridge/">BL-Game</a>
           <a href="#mission">Mission</a>
@@ -51,7 +51,7 @@ export default function Home() {
         </nav>
         <div className="header-actions">
           <span className="mobile-intelligence-links">
-            <a className="mobile-safety-link" href="/de4humanity/">De4Humanity</a>
+            <a className="mobile-safety-link" href="/de4humanity/">De4Humanity</a><a className="mobile-safety-link" href="/de-movement/">De-Movement</a>
             <a className="mobile-safety-link" href="/bridging-light/">Bridging-Light</a>
             <a className="mobile-safety-link" href="/lightbridge/">BL-Game</a>
             <a className="mobile-safety-link" href={AI_SAFETY_URL}>
