@@ -33,7 +33,7 @@ function draw() {
   bar.value = step + 1;
   $("h1").textContent = title;
   $("#intro").textContent = [
-    "What would make a difference to your day? Allow about five minutes. This form is for adults. Complete this on your device, then send a copy to Sammie using your email app. You can discuss health details privately instead. Nothing is sent automatically. Refreshing clears your answers.",
+    "What would make a difference to your day? Allow about five minutes. This form is for adults. Complete this on your device, then submit directly to Sammie through Google Apps Script. You can discuss health details privately instead. Nothing is sent automatically. Refreshing clears your answers.",
     "This is for planning only. We’ll review safety together before exercise. Choose “Discuss privately” to keep details offline. Please leave out medication names and medical records.",
     "Tell us about your usual day. You don’t need to try any movements now.",
     "A typical week is enough. There’s no fitness test here.",
@@ -82,7 +82,7 @@ function draw() {
   if (step === 6)
     box.insertAdjacentHTML(
       "beforeend",
-      '<label class="option"><input name="consent" type="checkbox" required>I’m 18 or older and agree that Sammie at De-Movement can use the information I choose to email, including health details, to plan my sessions. Email carries privacy risks. I can discuss sensitive details privately instead. I can contact my coach to request access, correction or deletion.</label>',
+      '<label class="option"><input name="consent" type="checkbox" required>I’m 18 or older and agree that Sammie at De-Movement can use the answers I submit through Google Apps Script by email, including health details, to plan my sessions. Email carries privacy risks. I can discuss sensitive details privately instead. I can contact my coach to request access, correction or deletion.</label>',
     );
   back.hidden = !step;
   next.textContent = step === 6 ? "Review form" : "Continue";
@@ -116,8 +116,9 @@ form.onsubmit = (e) => {
     $("#error").textContent = "Please go back and check your answers.";
     return;
   }
+  const id = crypto.randomUUID();
   const summary = formatIntake(
-    crypto.randomUUID().slice(0, 8).toUpperCase(),
+    id.slice(0, 8).toUpperCase(),
     answers,
   );
   const paper = $("#paper");
@@ -131,39 +132,37 @@ form.onsubmit = (e) => {
   $("h1").textContent = "Ready to share?";
   $("#intro").textContent =
     "Your answers are still on this device. Review them below before sending. Nothing has been emailed yet.";
-  $("#address").textContent = recipient
-    ? "Send to Sammie at " + recipient
-    : "The To field will be blank. Use the address from Sammie’s invitation or reply directly to that email.";
-  $("#compose").hidden = false;
-  $("#compose").href =
-      "mailto:" + recipient + "?subject=" + encodeURIComponent(summary.subject);
-  $("#result").textContent = "";
-  $("#copy").onclick = async () => {
+  const send = $("#send"), result = $("#result");
+  send.disabled = false;
+  $("#edit").disabled = false;
+  result.textContent = "";
+  send.onclick = async () => {
+    if (send.disabled) return;
+    send.disabled = $("#edit").disabled = $("#clear").disabled = true;
+    result.textContent = "Submitting…";
     try {
-      if (!navigator.clipboard?.write || !window.ClipboardItem) throw Error();
-      await navigator.clipboard.write([
-        new ClipboardItem({
-          "text/plain": new Blob([summary.text], { type: "text/plain" }),
-          "text/html": new Blob([table.outerHTML], { type: "text/html" }),
-        }),
-      ]);
-      $("#result").textContent =
-        "Copied. Paste into your email and check the formatting before sending.";
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint)) throw Error();
+      const response = await fetch(endpoint, {
+        method: "POST", credentials: "omit", cache: "no-store",
+        referrerPolicy: "no-referrer", signal: AbortSignal.timeout(30000),
+        body: JSON.stringify({answers,id})
+      });
+      if (!response.ok || (await response.json()).ok !== true) throw Error();
+      result.textContent = "Submitted for email delivery. Reference " + id.slice(0,8).toUpperCase();
+      $("#intro").textContent = result.textContent;
+      $("h1").textContent = "Thank you";
     } catch {
-      try {
-        await navigator.clipboard.writeText(summary.text);
-        $("#result").textContent =
-          "Copied as plain text. Paste it into your email or attach a PDF to keep the layout.";
-      } catch {
-        $("#result").textContent =
-          "Copy unavailable. Use Print or save PDF, then attach the saved file to your email.";
-      }
+      result.textContent = "Submission could not be confirmed. Your answers are still here. Retry or contact Sammie.";
+      send.disabled = $("#edit").disabled = false;
+    } finally {
+      $("#clear").disabled = false;
+      result.focus();
     }
   };
   $("#edit").onclick = () => {
     $("#review").hidden = true;
     paper.replaceChildren();
-    $("#copy").onclick = null;
+    send.onclick = null;
     draw();
   };
   $("#print").onclick = () => window.print();
@@ -181,20 +180,6 @@ form.onsubmit = (e) => {
   $("h1").focus();
   window.scrollTo(0, 0);
 };
-let recipient = "";
-const candidate = new URLSearchParams(location.hash.slice(1)).get("to");
-if (candidate && candidate.length < 120) {
-  const digest = await crypto.subtle.digest(
-    "SHA-256",
-    new TextEncoder().encode(candidate),
-  );
-  const hex = Array.from(new Uint8Array(digest), (v) =>
-    v.toString(16).padStart(2, "0"),
-  ).join("");
-  if (
-    hex === "ec373ff1ead0fe6791c05e6286df7efcb0770d57a58bc9e550f33eac0ad10888"
-  )
-    recipient = candidate;
-}
+const endpoint = "";
 if (location.hash) history.replaceState(null, "", location.pathname);
 draw();

@@ -98,8 +98,8 @@
         white-space: normal;
       }
       #paper { margin: 20px 0; }
-      #copy, #compose { width: 100%; min-height: 48px; white-space: normal; }
-      #copy { scroll-margin-top: 32vh; }
+      #send { width: 100%; min-height: 48px; white-space: normal; }
+      #send { scroll-margin-top: 32vh; }
       #address {
         overflow-wrap: anywhere;
       }
@@ -171,24 +171,12 @@
           </nav>
         </form>
         <div id="review" hidden>
-          <button type="button" class="btn" onclick="document.getElementById('copy').focus()">Jump to submission ↓</button>
+          <button type="button" class="btn" onclick="document.getElementById('send').focus()">Jump to submission ↓</button>
           <div id="paper"></div>
-          <h2>Submit by email</h2>
-          <p id="address"></p>
-          <div class="tools">
-            <button class="btn primary" id="copy">
-              1 · Copy formatted form
-            </button>
-            <a class="btn" id="compose" hidden>2 · Submit via email ↗</a>
-          </div>
-          <p role="status" id="result"></p>
-          <p>
-            Copy the form first. Submit opens your email app. Paste the form,
-            check the recipient and tap <strong>Send</strong> to finish.
-            If your app loses the formatting, save a PDF and attach it instead.
-            Only use a private device. Clear the clipboard and remove saved
-            copies when finished.
-          </p>
+          <h2>Send to Sammie</h2>
+          <p>Submit sends your answers through Google Apps Script to Sammie’s coaching inbox. Email can retain a copy. You can edit your answers or discuss sensitive details privately.</p>
+          <button class="btn primary" type="button" id="send">Submit questionnaire</button>
+          <p role="status" id="result" tabindex="-1"></p>
           <div class="tools">
             <button class="btn" id="edit">Edit answers</button>
             <button class="btn" id="print">Print or save PDF</button>
@@ -204,6 +192,6 @@
       </p>
     </main>
 
-    <script type="module" src="intake.js?v=2"></script>
+    <script type="module" src="intake.js?v=3"></script>
   </body>
 </html>
