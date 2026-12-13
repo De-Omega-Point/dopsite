@@ -24,5 +24,14 @@ test('Static export matches the public app and local routes resolve',()=>{
   for(const [,path] of html.matchAll(/(?:href|src)="([^"/#:]+[^":]*)"/g)){
     assert.ok(existsSync(join('de-movement',path)),path);
   }
-  assert.ok(!existsSync('de-movement/intake.html'));
+  assert.ok(existsSync('de-movement/intake.html'));
+});
+
+test('Intake is reachable and keeps responses out of addresses and storage',()=>{
+ const load=name=>readFileSync('de-movement/'+name,'utf8');
+ for(const file of ['index.html','market-ready.js'])assert.match(load(file),/href="intake.html"/);
+ const script=load('intake.js');
+ assert.doesNotMatch(script,/localStorage|sessionStorage|fetch\(|&body=|@de-omega-point\.com/);
+ assert.match(script,/clipboard.write/);
+ assert.match(script,/window.print/);
 });

@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <title>Your movement plan · De-Movement</title>
+    <link rel="stylesheet" href="platform.css" />
+    <style>
+      .shell {
+        max-width: 700px;
+        padding: 26px 18px;
+      }
+      h1 {
+        font-size: clamp(32px, 6vw, 46px);
+        letter-spacing: -0.045em;
+        margin: 12px 0 22px;
+      }
+      p,
+      small {
+        color: #bdc9c1;
+      }
+      fieldset {
+        border: 0;
+        margin: 0 0 24px;
+        padding: 0;
+        min-width: 0;
+      }
+      legend {
+        padding: 0;
+        margin-bottom: 10px;
+        font-weight: 650;
+      }
+      label.option {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 13px;
+        background: var(--panel2);
+        cursor: pointer;
+      }
+      .option:has(:checked) {
+        border-color: var(--lime);
+        background: #213019;
+      }
+      input[type="checkbox"],
+      input[type="radio"] {
+        width: 19px;
+        height: 19px;
+        accent-color: var(--lime);
+        flex: none;
+      }
+      .options {
+        display: grid;
+        gap: 8px;
+        grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      }
+      progress {
+        display: block;
+        width: 100%;
+        height: 8px;
+        accent-color: var(--lime);
+        margin: 10px 0 20px;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      #error {
+        color: #ffae9f;
+      }
+      button[hidden],
+      [hidden] {
+        display: none !important;
+      }
+
+      #paper {
+        color: #16211b;
+        background: #fff;
+        overflow-wrap: anywhere;
+      }
+      #paper small {
+        color: #fff;
+      }
+      #paper h1 {
+        font-size: 24px;
+      }
+      #review .tools {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      #review a.btn {
+        white-space: normal;
+      }
+      #address {
+        overflow-wrap: anywhere;
+      }
+      #paper tr {
+        break-inside: avoid;
+      }
+      @media print {
+        body,
+        .shell,
+        .card {
+          background: white !important;
+          color: black !important;
+          box-shadow: none !important;
+          border: none !important;
+          max-width: none !important;
+          padding: 0 !important;
+          margin: 0 !important;
+        }
+        .shell > :not(.card),
+        .card > :not(#review),
+        #review > :not(#paper) {
+          display: none !important;
+        }
+        #paper * {
+          color: #111 !important;
+          font-size: 10pt !important;
+          background: white !important;
+        }
+        #paper td {
+          padding: 6pt !important;
+        }
+      }
+      #paper table {
+        min-width: 0 !important;
+        table-layout: fixed;
+        width: 100% !important;
+      }
+      #paper td {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="brandbar">
+        <a href="./" class="brand">
+          <i></i><span><b>DE-MOVEMENT</b><small>Personal coaching</small></span>
+        </a>
+        <small id="count"></small>
+      </div>
+      <progress
+        value="1"
+        max="7"
+        aria-label="Intake progress"
+        hidden
+      ></progress>
+      <section class="card">
+        <h1 tabindex="-1">Your movement plan</h1>
+        <p id="intro">
+          Enable JavaScript to complete this questionnaire on your device.
+        </p>
+        <form autocomplete="off" hidden>
+          <div id="questions"></div>
+          <p id="error" role="alert"></p>
+          <nav>
+            <button type="button" class="btn" id="back">Back</button
+            ><button type="submit" class="btn primary">Continue</button>
+          </nav>
+        </form>
+        <div id="review" hidden>
+          <p id="address"></p>
+          <div class="tools">
+            <button class="btn primary" id="copy">
+              1 · Copy formatted form
+            </button>
+            <a class="btn" id="compose" hidden>2 · Open email</a>
+          </div>
+          <p role="status" id="result"></p>
+          <p>
+            Paste the form into your email, check the recipient and press Send.
+            If your app loses the formatting, save a PDF and attach it instead.
+            Only use a private device. Clear the clipboard and remove saved
+            copies when finished.
+          </p>
+          <div class="tools">
+            <button class="btn" id="edit">Edit answers</button>
+            <button class="btn" id="print">Print or save PDF</button>
+            <button class="btn" id="clear">Clear form</button>
+          </div>
+          <hr />
+          <div id="paper"></div>
+        </div>
+      </section>
+      <p>
+        <a href="privacy.html" target="_blank" rel="noopener noreferrer"
+          >Privacy notice ↗</a
+        >
+      </p>
+    </main>
+
+    <script type="module" src="intake.js"></script>
+  </body>
+</html>
