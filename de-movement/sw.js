@@ -1,4 +1,4 @@
-const VERSION='demovement-v0.9.0-intake-20261213';
+const VERSION='demovement-v0.9.0-intake-20261213-v2';
 const CORE=[
   './','./index.html','./styles.css','./engine.js','./movements.js','./composer.js','./runner.js',
   './paths.js','./passport.js','./flow.js','./training-data.js','./training-intelligence.js',

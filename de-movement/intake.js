@@ -133,10 +133,9 @@ form.onsubmit = (e) => {
     "Your answers are still on this device. Review them below before sending. Nothing has been emailed yet.";
   $("#address").textContent = recipient
     ? "Send to Sammie at " + recipient
-    : "Reply to Sammie’s original invitation using your email app. Confirm the address with Sammie if you’re unsure.";
-  $("#compose").hidden = !recipient;
-  if (recipient)
-    $("#compose").href =
+    : "The To field will be blank. Use the address from Sammie’s invitation or reply directly to that email.";
+  $("#compose").hidden = false;
+  $("#compose").href =
       "mailto:" + recipient + "?subject=" + encodeURIComponent(summary.subject);
   $("#result").textContent = "";
   $("#copy").onclick = async () => {

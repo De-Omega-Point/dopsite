@@ -97,6 +97,9 @@
       #review a.btn {
         white-space: normal;
       }
+      #paper { margin: 20px 0; }
+      #copy, #compose { width: 100%; min-height: 48px; white-space: normal; }
+      #copy { scroll-margin-top: 32vh; }
       #address {
         overflow-wrap: anywhere;
       }
@@ -168,16 +171,20 @@
           </nav>
         </form>
         <div id="review" hidden>
+          <button type="button" class="btn" onclick="document.getElementById('copy').focus()">Jump to submission ↓</button>
+          <div id="paper"></div>
+          <h2>Submit by email</h2>
           <p id="address"></p>
           <div class="tools">
             <button class="btn primary" id="copy">
               1 · Copy formatted form
             </button>
-            <a class="btn" id="compose" hidden>2 · Open email</a>
+            <a class="btn" id="compose" hidden>2 · Submit via email ↗</a>
           </div>
           <p role="status" id="result"></p>
           <p>
-            Paste the form into your email, check the recipient and press Send.
+            Copy the form first. Submit opens your email app. Paste the form,
+            check the recipient and tap <strong>Send</strong> to finish.
             If your app loses the formatting, save a PDF and attach it instead.
             Only use a private device. Clear the clipboard and remove saved
             copies when finished.
@@ -187,8 +194,7 @@
             <button class="btn" id="print">Print or save PDF</button>
             <button class="btn" id="clear">Clear form</button>
           </div>
-          <hr />
-          <div id="paper"></div>
+
         </div>
       </section>
       <p>
@@ -198,6 +204,6 @@
       </p>
     </main>
 
-    <script type="module" src="intake.js"></script>
+    <script type="module" src="intake.js?v=2"></script>
   </body>
 </html>
