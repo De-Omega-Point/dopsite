@@ -1,4 +1,4 @@
-const VERSION='demovement-v0.9.0-intake-20261213-v2';
+const VERSION='demovement-v0.9.1-bones-20261217';
 const CORE=[
   './','./index.html','./styles.css','./engine.js','./movements.js','./composer.js','./runner.js',
   './paths.js','./passport.js','./flow.js','./training-data.js','./training-intelligence.js',
@@ -6,7 +6,7 @@ const CORE=[
   './manifest.webmanifest','./app-icon.svg','./account.html','./account.js','./platform.css',
   './coach.html','./coach.js','./administrator.html','./administrator.js','./invite.html','./invite.js',
   './intake.html','./intake.js','./questions.js','./email.js','./handstand/','./privacy.html','./terms.html','./yoga/','./knee-yoga/',
-  './dashboard.html','./press-lab/','./press-lab/index.html','./press-lab/press-control.css','./press-lab/press-control.js','./press-lab/classic.html'
+  './dashboard.html','./bones-of-steel/','./bones-of-steel/index.html','./press-lab/','./press-lab/index.html','./press-lab/press-control.css','./press-lab/press-control.js','./press-lab/classic.html'
 ];
 
 self.addEventListener('install',event=>{
