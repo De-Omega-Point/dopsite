@@ -14,6 +14,8 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <main class="page" id="member-entry" aria-labelledby="member-title"><p class="eyebrow">MEMBERS</p><h1 id="member-title">Your De-Movement training</h1><p id="member-status" role="status">Checking your sign-in…</p><p><a href="account.html">Member sign in</a> · <a href="community.html">Try Community Training</a></p><noscript><p>Enable JavaScript to sign in. Community routines can still be read without it.</p></noscript></main>
+  <div id="member-workspace" hidden>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="company-links" style="flex-wrap:wrap;column-gap:10px"><a href="./">← De-Movement Home</a><a href="intake.html?preview=1">View the Form</a><a href="/apps/">App portal</a></div>
   <header class="topbar">
@@ -264,6 +266,7 @@
     <span>Move with intent. Build capability.</span>
   </footer>
 
+  </div>
   <script src="engine.js"></script>
   <script src="movements.js"></script>
   <script src="composer.js"></script>
@@ -277,7 +280,6 @@
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="supabase-adapter.js"></script>
-  <script src="app.js"></script>
-  <script src="market-ready.js?v=hero-20261217"></script>
+  <script src="member-entry.js" defer></script>
 </body>
 </html>
