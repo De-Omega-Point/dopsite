@@ -7,6 +7,7 @@ let step=0, answers={}, busy=false, uncertain=false;
 const googleAction = "https://script.google.com/macros/s/AKfycbyFYraii1vWi616t8rs3W1UlPdvJRX3GnZlXqCMc3Ih_Ibr-_Sn6C0c0Sr3JAck75vg-Q/exec";
 const invite = new URLSearchParams(location.hash.slice(1)).get('invite') ?? '';
 const inviteWellFormed = /^[a-f0-9]{32}$/.test(invite);
+const preview = !inviteWellFormed && new URLSearchParams(location.search).get('preview') === '1';
 const descriptions = [
   "This form is for adults. Choose your training preferences. Speak with your coach privately about health or safety before starting training.",
   "A typical week is enough. There’s no fitness test.",
@@ -21,7 +22,7 @@ function draw(){
   $("#count").textContent="Step "+(step+1)+" of 4";
   progress.value=step+1;
   const [title,questions]=sections[step];
-  heading.textContent=step===0?"Build Your De-Movement Plan":title;intro.textContent=descriptions[step];
+  heading.textContent=step===0?"Build Your De-Movement Plan":title;intro.textContent=preview && step===0?"Take a look at the training questions. Use your coach’s invitation link to send your answers.":descriptions[step];
   const box=$("#questions");box.replaceChildren();$("#error").textContent="";
   for(const {k,label,choices,multiple} of questions){
     const field=document.createElement("fieldset"),legend=document.createElement("legend"),group=document.createElement("div");
@@ -58,12 +59,14 @@ form.onsubmit=e=>{
  }
  form.hidden=true;review.hidden=false;progress.value=4;
  $("#count").textContent="Step 4 of 4";heading.textContent="Review your answers";
- intro.textContent="Submit sends only the selections shown below through Google to De-Movement’s Gmail inbox.";
+ final.hidden=preview;$("#preview-notice").hidden=$("#preview-edit").hidden=!preview;
+ intro.textContent=preview?"Review your selections. Nothing has been sent.":"Submit sends only the selections shown below through Google to De-Movement’s Gmail inbox.";
  $("#result").textContent="";heading.focus();
 };
+$("#preview-edit").onclick=()=>draw();
 $("#edit").onclick=()=>{if(!busy&&!uncertain)draw();};
 final.onsubmit=async e=>{
- e.preventDefault(); if(busy||uncertain||!final.checkValidity()||!valid(answers))return;
+ e.preventDefault(); if(preview||busy||uncertain||!final.checkValidity()||!valid(answers))return;
  busy=submit.disabled=$("#edit").disabled=true;
  submit.textContent="Submitting…";$("#result").textContent="";
  if(!inviteWellFormed || !googleAction || !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(googleAction)){
@@ -79,7 +82,7 @@ final.onsubmit=async e=>{
  HTMLFormElement.prototype.submit.call(final);
 };
 if(location.hash)history.replaceState(null,"",location.pathname+location.search);
-if(inviteWellFormed && googleAction) {
+if((inviteWellFormed && googleAction) || preview) {
  draw();
 } else {
  heading.textContent="Build Your De-Movement Plan";

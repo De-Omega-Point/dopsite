@@ -1,11 +1,11 @@
-const VERSION='demovement-v0.9.1-invite-submit-20261217';
+const VERSION='demovement-v0.9.2-coaching-cta-20261217';
 const CORE=[
   './','./index.html','./styles.css','./engine.js','./movements.js','./composer.js','./runner.js',
   './paths.js','./passport.js','./flow.js','./training-data.js','./training-intelligence.js',
   './assistant-engine.js','./config.js','./supabase-adapter.js','./app.js','./market-ready.js',
   './manifest.webmanifest','./app-icon.svg','./account.html','./account.js','./platform.css',
   './coach.html','./coach.js','./administrator.html','./administrator.js','./invite.html','./invite.js',
-  './intake.html','./intake-direct.js?v=prefs-20261217','./preferences.js?v=prefs-20261217','./handstand/','./privacy.html','./terms.html','./yoga/','./knee-yoga/',
+  './intake.html','./intake.html?preview=1','./intake-direct.js?v=cta-20261217','./preferences.js?v=prefs-20261217','./handstand/','./privacy.html','./terms.html','./yoga/','./knee-yoga/',
   './dashboard.html','./bones-of-steel/','./bones-of-steel/index.html','./press-lab/','./press-lab/index.html','./press-lab/press-control.css','./press-lab/press-control.js','./press-lab/classic.html'
 ];
 
