@@ -1,6 +1,5 @@
 (()=>{'use strict';
 const BUILD='0.9.0';
-const ONBOARD_KEY='demovement.onboarding.v1';
 const FEEDBACK_KEY='demovement.feedback.v1';
 const B=window.DeMovementBackend||null;
 let installPrompt=null;
@@ -42,26 +41,6 @@ window.addEventListener('beforeinstallprompt',e=>{
   };
 });
 
-function onboarding(){
-  if(localStorage.getItem(ONBOARD_KEY)==='done')return;
-  const dlg=document.createElement('dialog');dlg.className='launch-dialog';
-  dlg.innerHTML=`<div class="launch-shell">
-    <p class="eyebrow">WELCOME TO DE-MOVEMENT</p><h2>Choose how you move.</h2>
-    <p class="launch-lead">De-Movement is local-first. Your core training tools, Passport, Flow Lab and evidence assistant are designed to work on this device without requiring a cloud account.</p>
-    <div class="launch-grid">
-      <article><span>01</span><b>Start local</b><p>Choose a movement intention and train immediately.</p></article>
-      <article><span>02</span><b>Build capability</b><p>Passport tracks what you choose to Practise, Ready and Master.</p></article>
-      <article><span>03</span><b>Connect only when useful</b><p>An account adds sync and coaching. It is not the ignition key.</p></article>
-    </div>
-    <div class="launch-actions"><button type="button" class="launch-primary" data-start>Start locally</button><a href="intake.html">Build Your De-Movement Plan</a><a href="account.html">Connect an account</a></div>
-    <small>Build ${BUILD} · Human-controlled progression · Not a substitute for medical care.</small>
-  </div>`;
-  document.body.appendChild(dlg);
-  const done=()=>{localStorage.setItem(ONBOARD_KEY,'done');dlg.close();dlg.remove()};
-  dlg.querySelector('[data-start]').onclick=done;
-  dlg.addEventListener('cancel',e=>{e.preventDefault();done()});
-  dlg.showModal();
-}
 
 function feedbackList(){
   try{return JSON.parse(localStorage.getItem(FEEDBACK_KEY)||'[]')}catch{return []}
@@ -118,5 +97,4 @@ if(footer&&!document.querySelector('.market-links')){
   footer.appendChild(links);
 }
 document.querySelector('#pilot-feedback')?.addEventListener('click',openFeedback);
-window.addEventListener('load',onboarding);
 })();
