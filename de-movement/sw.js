@@ -1,4 +1,4 @@
-const VERSION='demovement-v0.9.1-bones-20261217';
+const VERSION='demovement-v0.9.1-plan-label-20261217';
 const CORE=[
   './','./index.html','./styles.css','./engine.js','./movements.js','./composer.js','./runner.js',
   './paths.js','./passport.js','./flow.js','./training-data.js','./training-intelligence.js',
