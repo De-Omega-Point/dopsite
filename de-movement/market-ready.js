@@ -53,7 +53,7 @@ function onboarding(){
       <article><span>02</span><b>Build capability</b><p>Passport tracks what you choose to Practise, Ready and Master.</p></article>
       <article><span>03</span><b>Connect only when useful</b><p>An account adds sync and coaching. It is not the ignition key.</p></article>
     </div>
-    <div class="launch-actions"><button type="button" class="launch-primary" data-start>Start locally</button><a href="intake.html">Client intake</a><a href="account.html">Connect an account</a></div>
+    <div class="launch-actions"><button type="button" class="launch-primary" data-start>Start locally</button><a href="intake.html">Build Your De-Movement Plan</a><a href="account.html">Connect an account</a></div>
     <small>Build ${BUILD} · Human-controlled progression · Not a substitute for medical care.</small>
   </div>`;
   document.body.appendChild(dlg);
