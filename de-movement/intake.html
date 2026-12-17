@@ -153,7 +153,7 @@
       </div>
       <progress
         value="1"
-        max="7"
+        max="4"
         aria-label="Intake progress"
         hidden
       ></progress>
@@ -171,39 +171,26 @@
           </nav>
         </form>
         <div id="review" hidden>
-          <button type="button" class="btn" onclick="document.getElementById('copy').focus()">Jump to submission ↓</button>
           <div id="paper"></div>
-          <h2>Submit by email</h2>
-          <p id="address"></p>
-          <div class="tools">
-            <button class="btn primary" id="copy">
-              1 · Copy formatted form
-            </button>
-            <a class="btn" id="compose" hidden>2 · Submit via email ↗</a>
-          </div>
-          <p role="status" id="result"></p>
-          <p>
-            Copy the form first. Submit opens your email app. Paste the form,
-            check the recipient and tap <strong>Send</strong> to finish.
-            If your app loses the formatting, save a PDF and attach it instead.
-            Only use a private device. Clear the clipboard and remove saved
-            copies when finished.
-          </p>
-          <div class="tools">
-            <button class="btn" id="edit">Edit answers</button>
-            <button class="btn" id="print">Print or save PDF</button>
-            <button class="btn" id="clear">Clear form</button>
-          </div>
+          <form id="submit-intake">
+            <label class="option"><input type="checkbox" required> I’m 18 or older and agree that Submit sends these training preferences through Google to De-Movement’s Gmail inbox for planning my sessions.</label>
+            <p id="result" role="status"></p>
+            <div class="tools">
+              <button class="btn" type="button" id="edit">Edit answers</button>
+              <button class="btn primary" type="submit">Submit</button>
+            </div>
+          </form>
 
         </div>
       </section>
+      <p>This form only asks for training preferences. It doesn’t collect health details, names or contact details. The site doesn’t keep a database copy. When you select Submit, Google processes your selected answers and delivers them to De-Movement’s Gmail inbox for session planning. For anything sensitive, speak to your coach privately.</p>
       <p>
         <a href="privacy.html" target="_blank" rel="noopener noreferrer"
-          >Privacy notice ↗</a
+          >De-Movement privacy notice ↗</a
         >
       </p>
     </main>
 
-    <script type="module" src="intake.js?v=2"></script>
+    <script type="module" src="intake-direct.js?v=prefs-20261217"></script>
   </body>
 </html>
