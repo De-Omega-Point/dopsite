@@ -7,15 +7,7 @@ let step=0, answers={}, busy=false, uncertain=false;
 const googleAction = "https://script.google.com/macros/s/AKfycbyFYraii1vWi616t8rs3W1UlPdvJRX3GnZlXqCMc3Ih_Ibr-_Sn6C0c0Sr3JAck75vg-Q/exec";
 const invite = new URLSearchParams(location.hash.slice(1)).get('invite') ?? '';
 const inviteWellFormed = /^[a-f0-9]{32}$/.test(invite);
-const embedded = window.parent !== window && new URLSearchParams(location.search).get('embed') === 'landing-20261217';
-const preview = embedded && !inviteWellFormed;
-if (embedded) {
- document.documentElement.dataset.embedded = '';
- const shell = document.querySelector('.shell');
- const reportSize = () => parent.postMessage({deMovementFormHeight: Math.ceil(shell.getBoundingClientRect().height) + 8},location.origin);
- new ResizeObserver(reportSize).observe(shell);
- window.addEventListener('load',reportSize,{once:true});
-}
+const preview = !inviteWellFormed && new URLSearchParams(location.search).get('preview') === '1';
 const descriptions = [
   "This form is for adults. Choose your training preferences. Speak with your coach privately about health or safety before starting training.",
   "A typical week is enough. There’s no fitness test.",
@@ -25,12 +17,12 @@ function read(){
   const data = new FormData(form);
   for(const {k,multiple} of sections[step][1]) answers[k]=multiple?data.getAll(k):data.get(k);
 }
-function draw({focus = true} = {}){
+function draw(){
   review.hidden=true;progress.hidden=form.hidden=false;
   $("#count").textContent="Step "+(step+1)+" of 4";
   progress.value=step+1;
   const [title,questions]=sections[step];
-  heading.textContent=step===0?"Build Your De-Movement Plan":title;intro.textContent=preview && step===0?"Try the training preferences form. To send answers, use the invitation link from your coach.":descriptions[step];
+  heading.textContent=step===0?"Build Your De-Movement Plan":title;intro.textContent=preview && step===0?"Take a look at the training questions. Use your coach’s invitation link to send your answers.":descriptions[step];
   const box=$("#questions");box.replaceChildren();$("#error").textContent="";
   for(const {k,label,choices,multiple} of questions){
     const field=document.createElement("fieldset"),legend=document.createElement("legend"),group=document.createElement("div");
@@ -44,7 +36,7 @@ function draw({focus = true} = {}){
     field.append(legend,group);box.append(field);
   }
   $("#back").hidden=step===0;next.textContent=step===2?"Review answers":"Continue";
-  if(focus) heading.focus();
+  heading.focus();
 }
 form.onchange=()=>{
  read();
@@ -86,12 +78,12 @@ final.onsubmit=async e=>{
  const payload=document.createElement("input");
  payload.type="hidden";payload.name="payload";
  payload.value=JSON.stringify({answers,consent:true,invite});
- final.append(payload);final.method="POST";final.action=googleAction;final.target=embedded?"_top":"_self";
+ final.append(payload);final.method="POST";final.action=googleAction;final.target="_self";
  HTMLFormElement.prototype.submit.call(final);
 };
 if(location.hash)history.replaceState(null,"",location.pathname+location.search);
 if((inviteWellFormed && googleAction) || preview) {
- draw({focus:!embedded});
+ draw();
 } else {
  heading.textContent="Build Your De-Movement Plan";
  intro.textContent=googleAction?"Use the invitation link from your coach to start. No account is needed.":"This test form is not connected for live sending.";
