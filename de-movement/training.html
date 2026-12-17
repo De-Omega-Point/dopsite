@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="description" content="De-Movement — choose how you move. Calisthenics, locomotion, soft acrobatics, mobility and flow.">
+  <meta name="color-scheme" content="dark">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="De-Movement">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="app-icon.svg" type="image/svg+xml">
+  <title>De-Movement · Training Tools</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="company-links" style="flex-wrap:wrap;column-gap:10px"><a href="./">← De-Movement Home</a><a href="intake.html?preview=1">View the Form</a><a href="/apps/">App portal</a></div>
+  <header class="topbar">
+    <a class="brand" href="#" data-view-target="choose" aria-label="De-Movement home">
+      <span class="brand-dot"></span>
+      <span><b>DE-MOVEMENT</b><small>A De-Omega-Point movement system</small></span>
+    </a>
+    <nav class="view-nav" aria-label="Product views">
+      <button type="button" class="active" data-view-target="choose">Choose</button>
+      <button type="button" data-view-target="training">Today</button>
+      <a class="dashboard-link" href="dashboard.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid #70e6d2;border-radius:12px;color:#c5fff2;text-decoration:none;font-weight:800">📊 Dashboard</a>
+      <a class="press-lab-link" href="press-lab/" aria-label="Open Press Lab twelve-week strength and handstand tracker">⚡ Press Lab</a>
+      <a class="press-lab-link" href="handstand/" aria-label="Open Handstand Mastery personalised programme">🤸 Handstand</a>
+      <a class="press-lab-link" href="yoga/" aria-label="Open morning and bedtime yoga routines">☀️🌙 Yoga</a>
+      <a class="press-lab-link" href="knee-yoga/" aria-label="Open Knees of Steel guided knee yoga: morning, strength and evening">🦵 Knee Yoga</a>
+      <a class="press-lab-link" href="bones-of-steel/" aria-label="Open Bones of Steel skeletal longevity programme">Bones of Steel</a>
+      <button type="button" data-view-target="assistant">Assistant</button>
+      <button type="button" data-view-target="library">Movement Library</button>
+      <button type="button" data-view-target="passport">Movement Passport</button>
+      <button type="button" data-view-target="flow">Flow Lab</button>
+    </nav>
+    <a class="account-link" id="cloud-account-link" href="account.html">Guest · Account</a>
+    <span class="phase-chip">PHASE 9 · PILOT READY</span>
+  </header>
+
+  <main class="page" id="main-content">
+    <div id="choose-view">
+      <section class="intro">
+        <div class="movement-spotlight"><div><p class="eyebrow">FEATURED TRAINING PATHWAY · 12 WEEKS</p><h2>Press-to-Handstand Lab</h2><p>Gym machines + free weights + compression + hand balancing. Track every workout, rest between sets and see your progression.</p><a class="spotlight-cta" href="press-lab/">Open your 12-week tracker →</a></div><div class="spotlight-steps" aria-label="Training process"><span>01 · Learn</span><span>02 · Train</span><span>03 · Track</span><span>04 · Progress</span></div></div>
+        <div class="movement-spotlight"><div><p class="eyebrow">CORE PROGRAMME · SKELETAL LONGEVITY</p><h2>Bones of Steel</h2><p>Progressive strength, balance and readiness-led impact training for skeletal health.</p><a class="spotlight-cta" href="bones-of-steel/">Open Bones of Steel</a></div></div>
+        <p class="eyebrow">CHOOSE HOW YOU MOVE</p>
+        <h1>Your training starts with an intention, not an exercise list.</h1>
+        <p class="lead">Pick the movement quality you want today. Then choose whether to keep it pure or blend in another movement language.</p>
+      </section>
+
+      <section class="builder" aria-labelledby="choose-title">
+        <div class="builder-main">
+          <div class="step-head">
+            <span>01</span>
+            <div><p class="eyebrow">PRIMARY CHOICE</p><h2 id="choose-title">What do you want to train?</h2></div>
+          </div>
+          <div id="primary-grid" class="choice-grid"></div>
+
+          <div class="step-head compact">
+            <span>02</span>
+            <div><p class="eyebrow">OPTIONAL BLEND</p><h2>Add another movement language.</h2></div>
+          </div>
+          <div id="blend-grid" class="blend-grid"></div>
+
+          <div class="step-head compact">
+            <span>03</span>
+            <div><p class="eyebrow">SESSION SHAPE</p><h2>How should today feel?</h2></div>
+          </div>
+          <div class="session-controls">
+            <fieldset>
+              <legend>Time</legend>
+              <div class="segmented" id="duration-control">
+                <button type="button" data-duration="25">25 min</button>
+                <button type="button" data-duration="40" class="selected">40 min</button>
+                <button type="button" data-duration="55">55 min</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Energy</legend>
+              <div class="segmented" id="energy-control">
+                <button type="button" data-energy="gentle">Gentle</button>
+                <button type="button" data-energy="steady" class="selected">Steady</button>
+                <button type="button" data-energy="charged">Charged</button>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+
+        <aside class="session-card" aria-live="polite">
+          <div class="session-card-top"><span class="live-dot"></span><span>YOUR SESSION</span></div>
+          <div id="session-icon" class="session-icon">◒</div>
+          <p id="session-kicker" class="eyebrow">CONTROL</p>
+          <h2 id="session-title">Control</h2>
+          <p id="session-promise" class="promise"></p>
+          <div class="objective"><span>OBJECTIVE</span><p id="session-objective"></p></div>
+          <div class="goals"><span>SUCCESS TODAY</span><ul id="session-goals"></ul></div>
+          <button id="build-session" class="cta" type="button">Build this session <span>→</span></button>
+        </aside>
+      </section>
+
+      <section id="session-plan" class="plan" hidden>
+        <div class="plan-head">
+          <div><p class="eyebrow">SESSION MAP</p><h2 id="plan-title">Control</h2></div>
+          <button type="button" id="edit-choices" class="ghost">Change choices</button>
+        </div>
+        <div id="block-list" class="block-list"></div>
+        <div class="start-strip">
+          <div><b id="plan-objective"></b><small id="plan-summary">Your choices are now translated into an executable movement session.</small></div>
+          <div class="plan-actions"><button type="button" class="library-jump" data-view-target="library">Explore movements</button><button type="button" id="start-guided" class="start-guided">Start guided session →</button></div>
+        </div>
+      </section>
+
+      <section id="guided-session" class="guided-session" hidden>
+        <div id="runner-card"></div>
+      </section>
+    </div>
+
+    <section id="training-view" class="training-view" hidden>
+      <header class="training-hero">
+        <div>
+          <p class="eyebrow">MY TRAINING</p>
+          <h1>Train the person, not the calendar.</h1>
+          <p class="lead">Your goals, today’s readiness and recent training exposure shape a transparent recommendation. Nothing here changes your Movement Passport automatically.</p>
+        </div>
+        <div class="training-principle"><b>Explainable by design</b><span>Every recommendation shows the signals that influenced it. You can accept it, change it or ignore it.</span></div>
+      </header>
+
+      <section aria-labelledby="knee-yoga-feature" style="margin:22px 0;padding:22px;border:1px solid #6a9967;border-radius:20px;background:linear-gradient(115deg,#193a2b,#10251e);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px">
+        <div style="flex:1 1 280px"><p class="eyebrow">GUIDED MOBILITY · 12-WEEK COMPANION</p><h2 id="knee-yoga-feature" style="margin:0 0 8px">🦵 Knees of Steel Yoga</h2><p style="margin:0;color:#d5e9db">Morning activation, strength-flow isometrics and evening recovery. Visual cues, timer, checklists and local progress.</p></div>
+        <a href="knee-yoga/" style="min-height:48px;display:inline-flex;align-items:center;justify-content:center;background:#b8ff56;color:#0b1c12;border-radius:13px;padding:12px 20px;font-weight:850;text-decoration:none">Start Knee Yoga →</a>
+      </section>
+      <div class="training-layout">
+        <section class="training-panel">
+          <div class="training-panel-head"><div><p class="eyebrow">PROFILE</p><h2>What are you building?</h2></div><span>Choose up to 3 goals</span></div>
+          <div id="goal-choices" class="goal-choices"></div>
+          <div class="training-fields">
+            <label>Training days / week<select id="profile-days"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+            <label>Preferred session<select id="profile-minutes"><option value="25">25 minutes</option><option value="40" selected>40 minutes</option><option value="55">55 minutes</option></select></label>
+          </div>
+          <div class="training-panel-head compact"><div><p class="eyebrow">STYLE</p><h3>Movement languages you want more of</h3></div></div>
+          <div id="style-choices" class="style-choices"></div>
+          <button type="button" id="save-profile" class="training-save">Save training profile</button>
+        </section>
+
+        <section class="training-panel">
+          <div class="training-panel-head"><div><p class="eyebrow">TODAY</p><h2>Readiness check-in</h2></div><span id="readiness-time">Not checked today</span></div>
+          <div id="readiness-controls" class="readiness-controls"></div>
+          <label class="review-check"><input type="checkbox" id="readiness-review"><span><b>Something needs review today</b><small>Use this for a new concern, pain, injury, or anything that makes hard training feel inappropriate.</small></span></label>
+          <label class="readiness-note">Optional note<textarea id="readiness-note" maxlength="500" placeholder="Only add what is useful for your own training decision."></textarea></label>
+          <button type="button" id="save-readiness" class="training-save">Save today’s check-in</button>
+        </section>
+      </div>
+
+      <section id="coach-assignment-panel" class="coach-assignment-panel" hidden></section>
+      <section class="recommendation-panel" id="recommendation-panel"></section>
+
+      <section class="training-insights">
+        <div class="training-panel">
+          <div class="training-panel-head"><div><p class="eyebrow">7-DAY EXPOSURE</p><h2>Movement balance</h2></div></div>
+          <div id="exposure-bars" class="exposure-bars"></div>
+        </div>
+        <div class="training-panel">
+          <div class="training-panel-head"><div><p class="eyebrow">RECENT HISTORY</p><h2>What you actually did</h2></div><button type="button" id="clear-history" class="history-clear">Clear local history</button></div>
+          <div id="training-history" class="training-history"></div>
+        </div>
+      </section>
+    </section>
+
+    <section id="assistant-view" class="assistant-view" hidden>
+      <header class="assistant-hero">
+        <div>
+          <p class="eyebrow">DE-MOVEMENT ASSISTANT</p>
+          <h1>Ask the evidence.</h1>
+          <p class="lead">The Assistant explains your recommendation, Passport and next movement options from your own De-Movement data. It does not auto-progress skills or make medical decisions.</p>
+        </div>
+        <div class="assistant-principle"><b>Evidence-bound</b><span>Every answer is generated from your profile, readiness, history, Passport and current session. No invisible scoring, no automatic action.</span></div>
+      </header>
+
+      <section class="assistant-shell">
+        <div class="assistant-prompts">
+          <button type="button" data-assistant-question="Why this session?">Why this session?</button>
+          <button type="button" data-assistant-question="What should I work on next?">What should I work on next?</button>
+          <button type="button" data-assistant-question="Give me an easier option.">Give me an easier option</button>
+          <button type="button" data-assistant-question="Explain my Handstand pathway.">Explain Handstand</button>
+          <button type="button" data-assistant-question="Show my Passport progress.">Passport progress</button>
+        </div>
+        <form id="assistant-form" class="assistant-form">
+          <label for="assistant-question">Ask De-Movement</label>
+          <div><input id="assistant-question" maxlength="220" autocomplete="off" placeholder="Why is this being recommended today?"><button type="submit">Ask →</button></div>
+        </form>
+        <div id="assistant-answer" class="assistant-answer"></div>
+      </section>
+    </section>
+
+    <section id="library-view" class="library-view" hidden>
+      <header class="library-hero">
+        <p class="eyebrow">MOVEMENT LIBRARY</p>
+        <h1>See the pathway, not just the exercise.</h1>
+        <p class="lead">Every movement shows the objective, a simple visual sequence, technique cues and where it sits between an easier option and the next progression.</p>
+      </header>
+      <div id="domain-filters" class="filter-row"></div>
+      <div id="movement-grid" class="movement-grid"></div>
+    </section>
+
+    <section id="passport-view" class="passport-view" hidden>
+      <header class="passport-hero">
+        <div>
+          <p class="eyebrow">MOVEMENT PASSPORT</p>
+          <h1>Track what your body can actually do.</h1>
+          <p class="lead">Your Passport maps capability across calisthenics, locomotion, soft acrobatics and usable range. Nothing unlocks itself. You choose when a skill is practising, ready or mastered.</p>
+        </div>
+        <div class="passport-note"><b>Human-controlled progression</b><span>Readiness criteria guide the decision. They do not replace coaching judgement or medical clearance.</span></div>
+      </header>
+      <div id="passport-summary" class="passport-summary"></div>
+      <div id="passport-paths" class="passport-paths"></div>
+    </section>
+
+    <section id="flow-view" class="flow-view" hidden>
+      <header class="flow-hero">
+        <div>
+          <p class="eyebrow">FLOW LAB</p>
+          <h1>Connect what you can do.</h1>
+          <p class="lead">Build a sequence from your available movement vocabulary. De-Movement coaches the transitions as carefully as the movements themselves.</p>
+        </div>
+        <div class="flow-principle"><b>Passport-aware</b><span>Locked skills do not appear in the Flow palette. As capability expands, the laboratory expands with it.</span></div>
+      </header>
+
+      <div class="flow-layout">
+        <section class="flow-palette-panel">
+          <div class="flow-panel-head"><div><p class="eyebrow">YOUR VOCABULARY</p><h2>Available movements</h2></div><span id="flow-eligible-count"></span></div>
+          <div id="flow-family-filters" class="filter-row"></div>
+          <div id="flow-palette" class="flow-palette"></div>
+        </section>
+
+        <section class="flow-builder-panel">
+          <div class="flow-panel-head"><div><p class="eyebrow">SEQUENCE</p><h2>Build your flow</h2></div><div class="flow-head-actions"><button type="button" id="starter-flow">Starter flow</button><button type="button" id="clear-flow">Clear</button></div></div>
+          <div class="flow-settings">
+            <fieldset><legend>Rounds</legend><div id="flow-rounds" class="segmented"><button type="button" data-rounds="2">2</button><button type="button" data-rounds="3" class="selected">3</button><button type="button" data-rounds="4">4</button></div></fieldset>
+            <fieldset><legend>Rhythm</legend><div id="flow-rhythm" class="segmented"><button type="button" data-rhythm="learn">Learn</button><button type="button" data-rhythm="smooth" class="selected">Smooth</button><button type="button" data-rhythm="express">Express</button></div></fieldset>
+          </div>
+          <div id="flow-sequence" class="flow-sequence"></div>
+          <div id="flow-analysis" class="flow-analysis"></div>
+          <div id="flow-transitions" class="flow-transitions"></div>
+          <button type="button" id="start-flow" class="flow-start">Start guided flow →</button>
+        </section>
+      </div>
+
+      <section id="flow-player" class="flow-player" hidden>
+        <div id="flow-runner-card"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="movement-dialog" class="movement-dialog" aria-label="Movement detail">
+    <div id="movement-dialog-content"></div>
+  </dialog>
+  <dialog id="passport-dialog" class="movement-dialog passport-dialog" aria-label="Movement Passport node">
+    <div id="passport-dialog-content"></div>
+  </dialog>
+
+  <footer>
+    <span>De-Movement · De-Omega-Point</span>
+    <span>Move with intent. Build capability.</span>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="movements.js"></script>
+  <script src="composer.js"></script>
+  <script src="runner.js"></script>
+  <script src="paths.js"></script>
+  <script src="passport.js"></script>
+  <script src="flow.js"></script>
+  <script src="training-data.js"></script>
+  <script src="training-intelligence.js"></script>
+  <script src="assistant-engine.js"></script>
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-adapter.js"></script>
+  <script src="app.js"></script>
+  <script src="market-ready.js?v=hero-20261217"></script>
+</body>
+</html>
