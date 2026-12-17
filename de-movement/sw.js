@@ -1,8 +1,8 @@
-const VERSION='demovement-v0.9.2-coaching-cta-20261217';
+const VERSION='demovement-v0.9.3-hero-first-20261217';
 const CORE=[
-  './','./index.html','./styles.css','./engine.js','./movements.js','./composer.js','./runner.js',
+  './','./index.html','./training.html','./styles.css','./engine.js','./movements.js','./composer.js','./runner.js',
   './paths.js','./passport.js','./flow.js','./training-data.js','./training-intelligence.js',
-  './assistant-engine.js','./config.js','./supabase-adapter.js','./app.js','./market-ready.js',
+  './assistant-engine.js','./config.js','./supabase-adapter.js','./app.js','./market-ready.js?v=hero-20261217',
   './manifest.webmanifest','./app-icon.svg','./account.html','./account.js','./platform.css',
   './coach.html','./coach.js','./administrator.html','./administrator.js','./invite.html','./invite.js',
   './intake.html','./intake.html?preview=1','./intake-direct.js?v=cta-20261217','./preferences.js?v=prefs-20261217','./handstand/','./privacy.html','./terms.html','./yoga/','./knee-yoga/',
