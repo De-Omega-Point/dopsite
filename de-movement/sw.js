@@ -1,4 +1,4 @@
-const VERSION='demovement-yoga-mastery-20261219';
+const VERSION='demovement-yoga-mastery-20261220-r1';
 const CORE=[
   './','./index.html','./styles.css','./engine.js','./movements.js','./composer.js','./runner.js',
   './paths.js','./passport.js','./flow.js','./training-data.js','./training-intelligence.js',
@@ -12,8 +12,15 @@ const CORE=[
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(VERSION);
-    await Promise.allSettled(CORE.map(url=>cache.add(new Request(url,{cache:'reload'}))));
-    self.skipWaiting();
+    const required=['./yoga-mastery/','./yoga-week.js'];
+    await Promise.all(required.map(async path=>{
+      const response=await fetch(new Request(path,{cache:'reload'}));
+      const marker=path.endsWith('.js')?'root.dmYogaWeek':'id="drawing"';
+      if(!response.ok || !(await response.clone().text()).includes(marker)) throw Error('Incomplete yoga cache');
+      await cache.put(path,response);
+    }));
+    await Promise.allSettled(CORE.filter(x=>!required.includes(x)).map(url=>cache.add(new Request(url,{cache:'reload'}))));
+    await self.skipWaiting();
   })());
 });
 
@@ -32,14 +39,23 @@ self.addEventListener('fetch',event=>{
 
   if(url.origin===location.origin){
     if(!url.href.startsWith(self.registration.scope))return;
+    const yoga=new URL('yoga-mastery/',self.registration.scope);
+    const isYoga=[yoga.pathname,yoga.pathname+'index.html',yoga.pathname.slice(0,-1)].includes(url.pathname);
+    if(req.mode==='navigate' && url.pathname===yoga.pathname.slice(0,-1)){
+      yoga.search=url.search;
+      event.respondWith(Response.redirect(yoga.href));
+      return;
+    }
     if(req.mode==='navigate'){
       event.respondWith((async()=>{
         try{
           const fresh=await fetch(req);
+          if(isYoga && !fresh.ok) throw Error('Yoga unavailable');
           const cache=await caches.open(VERSION);
-          cache.put(req,fresh.clone());
+          if(fresh.ok && !isYoga) cache.put(req,fresh.clone()).catch(()=>{});
           return fresh;
         }catch{
+          if(isYoga) return (await (await caches.open(VERSION)).match(yoga.href)) || Response.error();
           return (await caches.match(req))||(await caches.match('./index.html'));
         }
       })());
