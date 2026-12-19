@@ -1,0 +1,15 @@
+name: Yoga Safari simulator
+on:
+  push:
+    branches: [qa-yoga-ios-20261220]
+permissions:
+  contents: read
+jobs:
+  safari:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 yoga-ios.py
