@@ -215,6 +215,11 @@ function renderTraining(){
  state.readiness=D.normaliseReadiness(state.readiness);
  const rec=I.recommendation({profile:state.profile,readiness:state.readiness,history:state.history});
  const week=I.weekly(state.history);
+ const yogaLink=$('#yoga-progress');
+ if(yogaLink && week.yoga){
+  yogaLink.textContent='Yoga · Week of '+week.yoga.week+' · '+week.yoga.count+'/20 exercises →';
+  yogaLink.href='yoga-mastery/'+(state.readiness.review?'?review=1':'');
+ }
  const maxExp=Math.max(1,...Object.values(week.exposure));
 
  $('#goal-choices').innerHTML=D.GOALS.map(g=>`<button type="button" data-goal="${g}" class="${state.profile.goalPaths.includes(g)?'selected':''}">${esc(goalLabels[g])}</button>`).join('');
