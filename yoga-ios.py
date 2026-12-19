@@ -38,7 +38,7 @@ function openYoga(query){return new Promise(r=>{f.onload=r;f.src='/de-movement/y
  get('ready').value='ok';get('ready').dispatchEvent(new Event('change'));
  get('steps').children[1].click();check(get('drawing').querySelector('svg'),'illustration');
  get('start').click();await wait(1400);get('start').click();check(get('clock').textContent!=='00:40'&&get('start').textContent==='Resume','clock');
- get('reset').click();get('done').click();
+ get('reset').click();check(get('clock').textContent==='00:40','reset');get('rest').click();check(get('phase').textContent==='Rest','rest');get('done').click();
  await report('offline');
  await openYoga('?review=1');
  check(get('ready').value==='rest'&&get('start').disabled,'review');
