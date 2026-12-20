@@ -86,6 +86,7 @@ function recommendation(input={}){
 function weekly(history,now=Date.now()){
  const list=recent(history,7,now),exp=exposure(history,7,now);
  return {
+  yoga:globalThis.dmYogaWeek?.(now),
   sessions:list.length,
   minutes:list.reduce((n,x)=>n+x.durationMinutes,0),
   effort:list.length?Math.round(list.reduce((n,x)=>n+x.effort,0)/list.length*10)/10:0,

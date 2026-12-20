@@ -176,7 +176,7 @@ if(location.protocol!=='file:'){
   await navigator.serviceWorker.register('../sw.js',{scope:'../'});
   await navigator.serviceWorker.ready;
   const keys=await caches.keys();
-  const key=keys.find(k=>k==='demovement-yoga-mastery-20261220-r1');
+  const key=keys.find(k=>k==='demovement-yoga-hero-rc1');
   if(!key)throw Error();
   const cache=await caches.open(key);
   for(const path of ['./','../yoga-week.js'])if(!await cache.match(new URL(path,location.href).href))throw Error();

@@ -30,7 +30,7 @@ function bindLocal(){
 }
 
 if(B.mode!=='supabase'){
- root.innerHTML=message('Cloud accounts are not configured. De-Movement continues to work locally on this device.')+'<div class="auth-actions"><a class="btn primary" href="index.html">Continue locally</a></div>'+localControls();
+ root.innerHTML=message('Cloud accounts are not configured. De-Movement continues to work locally on this device.')+'<div class="auth-actions"><a class="btn primary" href="community.html">Try Community Training</a></div>'+localControls();
  bindLocal();return;
 }
 const next=new URLSearchParams(location.search).get('next');
@@ -43,7 +43,7 @@ if(!sess){
 }
 const me=await B.me();
 if(!me){root.innerHTML=message('Your authenticated account exists, but the De-Movement profile is unavailable.','warn')+localControls();bindLocal();return}
-const route=B.routeForRole(me.role),suspended=me.account_status==='suspended';
+const route=me.role==='mover'?'training.html':B.routeForRole(me.role),suspended=me.account_status==='suspended';
 root.innerHTML=`
  <div class="mini-grid"><div class="mini"><span>ROLE</span><b>${esc(me.role)}</b></div><div class="mini"><span>STATUS</span><b>${esc(me.account_status)}</b></div><div class="mini"><span>EMAIL</span><b>${esc(me.email||sess.user.email)}</b></div></div>
  ${suspended?message('This connected account is suspended. Cloud training data and role tools are unavailable until an Administrator reactivates it.','bad'):''}

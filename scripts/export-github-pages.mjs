@@ -1,3 +1,4 @@
+import { exportMovement } from "./movement-export.mjs";
 import { spawn } from "node:child_process";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -81,7 +82,7 @@ server.stderr.on("data", (chunk) => { serverLog += chunk; });
 try {
   await waitForServer();
   await cp(path.join(projectRoot, "public", "lightbridge"), path.join(projectRoot, "lightbridge"), { recursive: true });
-  await cp(path.join(projectRoot, "public", "de-movement"), path.join(projectRoot, "de-movement"), { recursive: true });
+  await exportMovement(projectRoot);
   await cp(path.join(projectRoot, "public", "apps"), path.join(projectRoot, "apps"), { recursive: true });
   await exportRoute("/", path.join(projectRoot, "index.html"));
   await exportRoute("/de4humanity", path.join(projectRoot, "de4humanity", "index.html"));
