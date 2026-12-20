@@ -1,0 +1,216 @@
+<!doctype html><html lang="en-AU"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yoga &amp; Flexibility Mastery · De-Movement</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091d20;color:#f1fcf7;font:16px/1.45 system-ui;--lime:#c6f578;--soft:#abd2cb}main{max-width:960px;margin:auto;padding:18px}a,small,label{color:var(--soft)}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:7px}header,b,label{font-size:12px;letter-spacing:1px;text-transform:uppercase}h1,h2,p{margin:8px 0}h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px}h2{letter-spacing:-.6px}button,select,textarea{font:inherit;color:inherit;background:#1a3739;border:1px solid #40605f;border-radius:13px;padding:10px;min-height:46px;cursor:pointer}button{font-weight:650;flex:1}button:hover{border-color:var(--lime)}button[aria-pressed=true],.go{background:var(--lime);color:#112827}button:disabled{opacity:.5}nav button{font-size:14px;padding:7px 2px}progress{width:100%;accent-color:var(--lime);height:10px}section,details{padding:16px;border:1px solid #345152;border-radius:21px;background:#10292c;margin-top:14px}summary{cursor:pointer;font-weight:650}select,textarea{width:100%}article>section,select{min-width:0;max-width:100%}article{display:grid;grid-template-columns:1.12fr 1fr;gap:14px}svg{width:100%;display:block;border-radius:16px;background:#e2f1e8;margin:10px 0}#steps button{font-size:14px;padding:6px}#clock{font:600 46px ui-monospace,monospace;color:var(--lime)}#cue{min-height:3em}#status{color:#ffc890}#done{width:100%;margin-top:12px}#dose{color:var(--soft)}.mix{display:flex;gap:3px;margin:12px 0}.mix i{height:8px;border-radius:5px}#style{color:#92e0ce}textarea{resize:vertical}footer{margin:20px 0} @media(max-width:710px){article{display:block}main{padding:12px}section{padding:13px}svg{max-height:205px}h2{font-size:21px}header{font-size:10px}}
+</style>
+<main>
+<noscript>Open this page in Safari with JavaScript enabled to use the demonstrations and timers.</noscript>
+<header><a id="back" href="../">← De-Movement</a><span>Core programme / 01</span></header>
+<small id="offline" role="status"></small><h1>Yoga &amp; Flexibility Mastery</h1>
+<div class="row"><small id="week"></small><b id="count"></b></div>
+<p id="zoneAdvice"></p><progress max="20" value="0"></progress>
+<nav id="days" aria-label="Training days"></nav>
+<details><summary>How to fit the four blocks into your week</summary>
+<div class="mix"><i style="flex:7;background:#c6f578"></i><i style="flex:4;background:#91dcff"></i><i style="flex:3;background:#dcbfff"></i><i style="flex:6;background:#ffbb85"></i></div>
+35% Iyengar-inspired alignment · 20% Vinyasa flow · 15% Yin · 30% active compression
+<p>Each block replaces five minutes of accessories or cooldown after warming up. Allow extra setup time. Rest on the other days or walk. Move sessions around shifts, keeping roughly 48 hours between challenging lifts. Never double up. Skip duplicate compression work.</p>
+<p>Use a mat, stable wall, folded towel and firm cushions at home or the gym. Aim for easy stretches and 2–3 good reps left on lifts. Avoid forcing range. Stop for pain, tingling, weakness or dizziness and seek assessment. Rest if ill or too sleepy. For chest pain, collapse, severe unexpected breathlessness or sudden neurological symptoms call 000 in Australia.</p></details>
+<p id="status" role="status"></p>
+<label for="ready">Before starting · check how you feel</label>
+<select id="ready"><option value="">Choose readiness…</option><option value="ok">Warmed up, comfortable and recovered</option><option value="light">Low energy · gentle half-time, skip lifts</option><option value="rest">Pain, illness or review needed · rest</option></select>
+<article><section>
+<div class="row"><b id="style"></b><small id="position"></small></div>
+<h2 id="name"></h2>
+<div id="visualZone"></div><div id="drawing"></div>
+<nav id="steps" aria-label="Demonstration steps"></nav>
+<p id="cue" aria-live="polite"></p>
+<button id="play">▶ Play steps</button>
+</section><section>
+<label for="moves" id="block"></label><select id="moves"></select>
+<p id="dose"></p>
+<small>Choose a colour before starting and whenever your control changes.</small><div id="zones"></div>
+<div id="timerZone"></div>
+<div class="row"><strong id="clock"></strong><b id="phase" role="status"></b></div>
+<div class="row"><button id="start" class="go">Start</button><button id="reset">Restart</button><button id="rest">Recovery</button></div>
+<label for="afterZone">After the exercise · how did it feel?</label>
+<select id="afterZone"><option value="">Choose before marking complete…</option><option value="0">Blue · easy</option><option value="1">Green · controlled</option><option value="2">Orange · strained</option><option value="3">Red · symptoms</option></select>
+<button id="done">Mark complete</button>
+<p id="tip"></p><small id="scale"></small>
+</section></article>
+<details><summary>My session log &amp; four-week review</summary>
+<p>Record actual support, reps or time, effort, symptoms and one form cue. Next morning, add your response. Compare the same seated reach and independent heel lifts on each side weekly.</p>
+<textarea rows="4" aria-label="Session notes" placeholder="Date · support · range · reps · effort · next morning"></textarea>
+<p><button id="save">Save on this device</button> <button id="history">Show 4 weeks</button></p><div id="past"></div>
+<p>After two controlled sessions with normal next mornings, increase just one variable slightly. If reach improves but heels stay down, keep the range and practise assisted lifts. Reduce if worse next morning. Seek assessment for recurring symptoms.</p></details>
+<footer><small>Personal progress stays in this browser on this device. Shared device? Avoid private notes. Clearing site data removes logs. Keep the screen awake for cues.</small></footer>
+</main>
+<script src="../yoga-week.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const lifts=side=>['Active compression',side+' heel lift',20,'Up to 4 slow lifts on the '+side.toLowerCase()+'. Stop early if control fades.','Sit tall on a folded towel, hands beside hips.','Exhale and float the '+side.toLowerCase()+' heel slightly. Keep the other heel down.','Lower quietly as you inhale. Pause and repeat.','Train active pike strength. Avoid swinging or leaning back.','Bend the working knee or just lighten the heel. Later pause for 1 second.'];
+const poses={
+ L:lifts('Left'),R:lifts('Right'),
+ f:['Vinyasa','Standing reach',40,'Flow through 4 slow breaths.','Stand with feet hip-width and knees soft.','Inhale, sweep your arms forward and overhead within reach.','Exhale and lower your arms slowly. Repeat.','Build overhead control. Keep ribs over hips without arching.','Reach to shoulder height. Later extend a little higher.'],
+ m:['Iyengar-inspired','Mountain pose',30,'Settle into the middle position and breathe normally.','Stand near a wall with your arms loose.','Spread the toes and gently lengthen through the crown.','Release the shoulders and return to relaxed standing.','Practise balance and posture. Avoid locking knees.','Use fingertip support. Later reduce support.'],
+ w:['Iyengar-inspired','Wall hinge',30,'Hold the middle position for up to 30 seconds.','Face a wall about one arm’s length away. Raise hands to chest height.','Place palms lightly on the wall. Exhale, soften knees and send hips back.','Inhale and bring hips forward to stand before releasing hands.','Explore shoulder range. Keep weight on feet and avoid sinking the chest.','Stand closer or rest forearms on the wall. Later hinge slightly deeper.'],
+ h:['Iyengar-inspired','Seated pike hinge',30,'Make 3 small, slow hinges.','Sit tall on a folded towel, legs forward, knees soft.','Exhale and tip forward from the hips. Slide hands towards shins.','Inhale and return upright with a long spine.','Explore hamstring range. Avoid pulling on toes or rounding to reach.','Bend knees more. Later ease them straighter.'],
+ y:['Yin','Supported seated fold',40,'Rest gently on firm cushions. Breathe freely.','Sit with soft knees and stack cushions across your thighs.','Exhale, hinge slightly and rest forearms on the cushions.','Press lightly through your hands to sit up slowly.','Relax the back of the legs. Keep the neck long and avoid forcing depth.','Raise the cushions. Later remove a thin layer if comfortable.'],
+ b:['Yin','Supported butterfly',40,'Stay upright for 4–5 soft breaths.','Sit tall with feet together, knees bent and cushions beside each thigh.','Let knees open onto the cushions. Exhale and soften the hips.','Use hands under thighs to guide knees together.','Explore inner-thigh range. Never push the knees down.','Move feet away or raise supports. Later lower supports slightly.']
+};
+// Joint coordinates for setup, effort and return. All views are from the side except butterfly.
+function figure(id,step){
+ const mid=step===1, seated='hLRy'.includes(id), fold=mid&&'hy'.includes(id), lift=mid&&'LR'.includes(id);
+ let s='<svg viewBox="0 0 340 210" role="img" aria-label="'+poses[id][4+step]+'"><path d="M25 187H315" stroke="#94b6a6" stroke-width="2"/>';
+ const line=(pts,c='#12444b',w=10)=>s+='<polyline points="'+pts+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>';
+ const circle=(x,y,r=6,c='#d47342')=>s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+ const pad=(x,y,w,h)=>s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="7" fill="#95c6af"/>';
+ const body=(hip,neck,x,y)=>{line(hip+' '+neck,'#116f70',20);circle(x,y,13,'#143b46')};
+ if(id==='b'){
+  pad(72,153,58,33);pad(210,153,58,33);
+  body('170,159','170,91',170,66);
+  line(mid?'170,164 97,146 169,179 243,146 170,164':'170,164 143,113 169,179 197,113 170,164');
+  line(mid?'130,141 148,94 192,94 210,141':'138,125 148,94 192,94 202,125','#318e83',8);
+  circle(mid?97:143,mid?146:113);circle(mid?243:197,mid?146:113);
+ }else if(seated){
+  pad(73,174,60,12);line('100,166 183,158 263,180 266,159','#729891');
+  line(lift?'100,166 180,147 259,129 256,110':'100,166 180,162 259,179 264,160');
+  if(id==='y')pad(138,119,80,34);
+  body('100,164',fold?'142,105':'100,92',fold?155:100,fold?85:70);
+  line(id==='y'?(fold?'142,105 160,115 205,115':'100,92 132,109 170,112'):id==='h'?(fold?'142,105 168,124 197,153':'100,92 119,124 148,153'):'100,92 88,132 89,174','#318e83',8);
+  circle(lift?259:259,lift?129:179);
+ }else{
+  const wall=id==='w',lean=wall&&mid;
+  if(wall)line('234,24 234,185','#95b5ad',5);
+  line(lean?'121,118 162,141 160,180 180,180':'160,110 162,145 160,180 180,180');
+  body(lean?'121,118':'160,110',lean?'172,95':'160,63',lean?188:160,lean?80:42);
+  line(wall?(lean?'172,95 200,81 230,69':'160,63 195,66 230,69'):id==='f'&&mid?'160,63 170,36 181,10':mid?'160,63 172,92 181,121':'160,63 165,92 165,123','#318e83',8);
+  circle(lean?121:160,lean?118:110);
+ }
+ return s+'<text x="14" y="20" font-size="11" fill="#12444b">'+(id==='b'?'FRONT':'SIDE')+' / 0'+(step+1)+'</text></svg>';
+}
+const plan=dmYogaWeek(),blocks=plan.blocks;
+let block=blocks.find(b=>b.offset===plan.day)||blocks.find(b=>b.offset>plan.day)||blocks[0],id,step,animation,timer,end,remaining,phase;
+const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const light=()=>$('ready').value==='light';
+let zone=0,checked=false;
+const paintZone=dmZone.panel($('zones'),z=>setZone(z,false));
+function showZone(){
+ paintZone(zone);
+ $('timerZone').innerHTML=$('visualZone').innerHTML=dmZone.badge(zone);
+ $('play').disabled=zone>=2;
+ $('afterZone').disabled=!checked||zone===3;
+}
+function setZone(z,after){
+ if(zone===3)return;
+ zone=z;
+ if(!after){checked=true;$('afterZone').value=''}
+ if(z>=2){if(timer)remaining=Math.max(1,end-Date.now());halt();stopDemo();if(z===3){$('reset').disabled=true;remaining=0;phase='Stopped';$('ready').value='rest';$('ready').disabled=true}}
+ const zones=block.log.zones??={};
+ const record=zones[id]??={};
+ if(after)record.after=z;
+ else if(record.before==null)record.before=z;
+ record.peak=Math.max(record.peak||0,z);
+ persist();showZone();progress();paint();
+}
+$('afterZone').onchange=()=>{if($('afterZone').value!=='')setZone(Number($('afterZone').value),true);else progress()};
+const allowed=()=>checked&&zone<2&&($('ready').value==='ok'||(light()&&!'LR'.includes(id)));
+function persist(){
+ try{localStorage.setItem(block.key,JSON.stringify(block.log));$('status').textContent='Saved on this device.'}
+ catch{$('status').textContent='Storage unavailable. Progress lasts only until you close this page.'}
+}
+function progress(){
+ let total=0;
+ $('days').replaceChildren();
+ blocks.forEach(b=>{
+  const n=[...b.ids].filter(k=>b.log[k]===true).length;total+=n;
+  const el=document.createElement('button');el.innerHTML=names[b.offset]+'<br>'+n+'/5';
+  el.setAttribute('aria-pressed',block===b);el.onclick=()=>selectBlock(b);$('days').append(el);
+ });
+ document.querySelector('progress').value=total;$('count').textContent=total+' / 20 done';
+ $('done').textContent=block.log[id]?'✓ Completed · undo':'Mark complete';
+ $('done').disabled=(!allowed()||!$('afterZone').value||Number($('afterZone').value)>=2)&&!block.log[id];
+ $('zoneAdvice').textContent=dmYogaWeek().zoneAdvice;
+ $('moves').innerHTML=[...block.ids].map(k=>'<option value="'+k+'">'+(block.log[k]?'✓ ':'')+poses[k][1]+'</option>').join('');
+ $('moves').value=id;
+}
+function selectBlock(b){
+ block=b;$('block').textContent=names[b.offset]+' · '+b.title+' / 5 min';
+ document.querySelector('textarea').value=b.log.note||'';$('past').replaceChildren();
+ selectMove([...b.ids].find(k=>!b.log[k])||b.ids[0]);
+}
+function stopDemo(){clearInterval(animation);animation=null;$('play').textContent='▶ Play steps'}
+function draw(n){
+ step=n;$('drawing').innerHTML=figure(id,n);$('cue').textContent=poses[id][4+n];
+ [...$('steps').children].forEach((e,i)=>e.setAttribute('aria-pressed',i===n));
+}
+function selectMove(k){
+ stopDemo();id=k;const p=poses[k];
+ $('style').textContent=p[0];$('name').textContent=p[1];$('tip').textContent=p[7];$('scale').textContent=p[8];
+ $('position').textContent=1+block.ids.indexOf(k)+' of 5';
+ $('dose').textContent=light()?('LR'.includes(k)?'Skip this lift today.':'Use half the usual time and easy range.') :p[3]+' Then rest '+(60-p[2])+' s.';
+ if(zone<2)zone=0;
+ checked=false;$('afterZone').value='';showZone();
+ draw(0);progress();reset();
+}
+function halt(){clearInterval(timer);timer=null}
+function paint(){
+ const sec=Math.ceil(remaining/1000);
+ $('clock').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+ $('phase').textContent=phase;$('start').textContent=timer?'Pause':'Start';
+ $('start').disabled=$('rest').disabled=!allowed();
+}
+function reset(){halt();if(zone===3){paint();return}phase='Work';remaining=poses[id][2]*(light()?500:1000);paint()}
+function tick(){
+ remaining=Math.max(0,end-Date.now());
+ if(!remaining&&phase==='Work'){phase='Recovery';end+=(60-poses[id][2])*1000;remaining=Math.max(0,end-Date.now());stopDemo();draw(2)}
+ if(!remaining){halt();phase='Finished'}
+ paint();
+}
+function run(){if(!allowed())return;end=Date.now()+remaining;timer=setInterval(tick,150);paint()}
+$('start').onclick=()=>{
+ if(timer){tick();halt();paint();if(remaining)$('start').textContent='Resume';return}
+ if(!remaining)reset();run()
+};
+$('reset').onclick=()=>{stopDemo();draw(0);reset()};
+$('rest').onclick=()=>{halt();stopDemo();draw(2);phase='Recovery';remaining=(60-poses[id][2])*1000;run()};
+$('moves').onchange=e=>selectMove(e.target.value);
+$('done').onclick=()=>{
+ const undo=block.log[id];block.log[id]=!undo;persist();progress();
+ if(!undo){const next=[...block.ids].find(k=>!block.log[k]&&(!light()||!'LR'.includes(k)));if(next)selectMove(next);else{reset();stopDemo()}}
+};
+$('play').onclick=()=>{
+ if(animation)return stopDemo();
+ draw(0);$('play').textContent='Ⅱ Pause steps';animation=setInterval(()=>{if(step===2)stopDemo();else draw(step+1)},3000)
+};
+['1 Set up','2 Move','3 Return'].forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{stopDemo();draw(i)};$('steps').append(b)});
+$('ready').onchange=()=>{selectMove(id);$('status').textContent=allowed()?'Stop if it hurts. Stay within comfortable range.':'Preview only. Rest or skip this movement.'};
+$('save').onclick=()=>{block.log.note=document.querySelector('textarea').value;persist();$('save').textContent=$('status').textContent};
+document.querySelector('textarea').oninput=()=>{$('save').textContent='Save on this device'};
+$('history').onclick=()=>{
+ $('past').replaceChildren();
+ for(let i=0;i<4;i++){
+  const w=dmYogaWeek(Date.parse(plan.week+'T02:00:00Z')-i*604800000);
+  const p=document.createElement('p');p.textContent=w.week+' · '+w.count+'/20 · '+w.blocks.map(b=>b.log.note?names[b.offset]+' '+b.log.note:'').filter(Boolean).join(' • ');$('past').append(p)
+ }
+};
+$('week').textContent='Week of '+plan.week+' · Adelaide';
+if(location.protocol==='file:')$('back').hidden=true;
+if(location.search.includes('review=1')){$('ready').value='rest';$('status').textContent='Readiness review flagged. Rest until resolved.'}
+selectBlock(block);
+if(location.protocol!=='file:'){
+ const offline=$('offline');
+ offline.textContent='Preparing offline access…';
+ (async()=>{
+  if(!('serviceWorker' in navigator))throw Error();
+  await navigator.serviceWorker.register('../sw.js',{scope:'../'});
+  await navigator.serviceWorker.ready;
+  const keys=await caches.keys();
+  const key=keys.find(k=>k==='demovement-yoga-mastery-20261220-r3');
+  if(!key)throw Error();
+  const cache=await caches.open(key);
+  for(const path of ['./','../yoga-week.js'])if(!await cache.match(new URL(path,location.href).href))throw Error();
+  offline.textContent='Offline ready';
+ })().catch(()=>{offline.textContent='Offline access unconfirmed · reopen online to retry'});
+}
+window.addEventListener('pageshow',e=>{if(e.persisted && dmYogaWeek().week!==plan.week) location.reload()});
+</script></html>
