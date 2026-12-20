@@ -7,7 +7,7 @@
 <header><a id="back" href="../">← De-Movement</a><span>Core programme / 01</span></header>
 <small id="offline" role="status"></small><h1>Yoga &amp; Flexibility Mastery</h1>
 <div class="row"><small id="week"></small><b id="count"></b></div>
-<progress max="20" value="0"></progress>
+<p id="zoneAdvice"></p><progress max="20" value="0"></progress>
 <nav id="days" aria-label="Training days"></nav>
 <details><summary>How to fit the four blocks into your week</summary>
 <div class="mix"><i style="flex:7;background:#c6f578"></i><i style="flex:4;background:#91dcff"></i><i style="flex:3;background:#dcbfff"></i><i style="flex:6;background:#ffbb85"></i></div>
@@ -20,15 +20,19 @@
 <article><section>
 <div class="row"><b id="style"></b><small id="position"></small></div>
 <h2 id="name"></h2>
-<div id="drawing"></div>
+<div id="visualZone"></div><div id="drawing"></div>
 <nav id="steps" aria-label="Demonstration steps"></nav>
 <p id="cue" aria-live="polite"></p>
 <button id="play">▶ Play steps</button>
 </section><section>
 <label for="moves" id="block"></label><select id="moves"></select>
 <p id="dose"></p>
+<small>Choose a colour before starting and whenever your control changes.</small><div id="zones"></div>
+<div id="timerZone"></div>
 <div class="row"><strong id="clock"></strong><b id="phase" role="status"></b></div>
 <div class="row"><button id="start" class="go">Start</button><button id="reset">Reset</button><button id="rest">Rest</button></div>
+<label for="afterZone">After the exercise · how did it feel?</label>
+<select id="afterZone"><option value="">Choose before marking complete…</option><option value="0">Blue · easy</option><option value="1">Green · controlled</option><option value="2">Orange · strained</option><option value="3">Red · symptoms</option></select>
 <button id="done">Mark complete</button>
 <p id="tip"></p><small id="scale"></small>
 </section></article>
@@ -87,7 +91,28 @@ const plan=dmYogaWeek(),blocks=plan.blocks;
 let block=blocks.find(b=>b.offset===plan.day)||blocks.find(b=>b.offset>plan.day)||blocks[0],id,step,animation,timer,end,remaining,phase;
 const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const light=()=>$('ready').value==='light';
-const allowed=()=>$('ready').value==='ok'||(light()&&!'LR'.includes(id));
+let zone=0,checked=false;
+const paintZone=dmZone.panel($('zones'),z=>setZone(z,false));
+function showZone(){
+ paintZone(zone);
+ $('timerZone').innerHTML=$('visualZone').innerHTML=dmZone.badge(zone);
+ $('play').disabled=zone>=2;
+ $('afterZone').disabled=!checked||zone===3;
+}
+function setZone(z,after){
+ if(zone===3)return;
+ zone=z;
+ if(!after){checked=true;$('afterZone').value=''}
+ if(z>=2){if(timer)remaining=Math.max(1,end-Date.now());halt();stopDemo();if(z===3){$('reset').disabled=true;remaining=0;phase='Stopped';$('ready').value='rest';$('ready').disabled=true}}
+ const zones=block.log.zones??={};
+ const record=zones[id]??={};
+ if(after)record.after=z;
+ else if(record.before==null)record.before=z;
+ record.peak=Math.max(record.peak||0,z);
+ persist();showZone();progress();paint();
+}
+$('afterZone').onchange=()=>{if($('afterZone').value!=='')setZone(Number($('afterZone').value),true);else progress()};
+const allowed=()=>checked&&zone<2&&($('ready').value==='ok'||(light()&&!'LR'.includes(id)));
 function persist(){
  try{localStorage.setItem(block.key,JSON.stringify(block.log));$('status').textContent='Saved on this device.'}
  catch{$('status').textContent='Storage unavailable. Progress lasts only until you close this page.'}
@@ -102,7 +127,8 @@ function progress(){
  });
  document.querySelector('progress').value=total;$('count').textContent=total+' / 20 done';
  $('done').textContent=block.log[id]?'✓ Completed · undo':'Mark complete';
- $('done').disabled=!allowed()&&!block.log[id];
+ $('done').disabled=(!allowed()||!$('afterZone').value||Number($('afterZone').value)>=2)&&!block.log[id];
+ $('zoneAdvice').textContent=dmYogaWeek().zoneAdvice;
  $('moves').innerHTML=[...block.ids].map(k=>'<option value="'+k+'">'+(block.log[k]?'✓ ':'')+poses[k][1]+'</option>').join('');
  $('moves').value=id;
 }
@@ -121,6 +147,8 @@ function selectMove(k){
  $('style').textContent=p[0];$('name').textContent=p[1];$('tip').textContent=p[7];$('scale').textContent=p[8];
  $('position').textContent=1+block.ids.indexOf(k)+' of 5';
  $('dose').textContent=light()?('LR'.includes(k)?'Skip this lift today.':'Use half the usual time and easy range.') :p[3]+' Then rest '+(60-p[2])+' s.';
+ if(zone<2)zone=0;
+ checked=false;$('afterZone').value='';showZone();
  draw(0);progress();reset();
 }
 function halt(){clearInterval(timer);timer=null}
@@ -130,14 +158,14 @@ function paint(){
  $('phase').textContent=phase;$('start').textContent=timer?'Pause':remaining?'Start':'Restart';
  $('start').disabled=$('rest').disabled=!allowed();
 }
-function reset(){halt();phase='Work';remaining=poses[id][2]*(light()?500:1000);paint()}
+function reset(){halt();if(zone===3){paint();return}phase='Work';remaining=poses[id][2]*(light()?500:1000);paint()}
 function tick(){
  remaining=Math.max(0,end-Date.now());
  if(!remaining&&phase==='Work'){phase='Rest';end+=(60-poses[id][2])*1000;remaining=Math.max(0,end-Date.now());stopDemo();draw(2)}
  if(!remaining){halt();phase='Finished'}
  paint();
 }
-function run(){end=Date.now()+remaining;timer=setInterval(tick,150);paint()}
+function run(){if(!allowed())return;end=Date.now()+remaining;timer=setInterval(tick,150);paint()}
 $('start').onclick=()=>{
  if(timer){tick();halt();paint();if(remaining)$('start').textContent='Resume';return}
  if(!remaining)reset();run()
@@ -176,7 +204,7 @@ if(location.protocol!=='file:'){
   await navigator.serviceWorker.register('../sw.js',{scope:'../'});
   await navigator.serviceWorker.ready;
   const keys=await caches.keys();
-  const key=keys.find(k=>k==='demovement-yoga-mastery-20261220-r1');
+  const key=keys.find(k=>k==='demovement-yoga-mastery-20261220-r2');
   if(!key)throw Error();
   const cache=await caches.open(key);
   for(const path of ['./','../yoga-week.js'])if(!await cache.match(new URL(path,location.href).href))throw Error();

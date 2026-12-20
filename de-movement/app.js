@@ -212,6 +212,7 @@ function exposureWidth(value,max){
 }
 function renderYogaProgress(yoga){
  if(!yoga)return;
+ $('#zone-week').textContent='Winning Zone · '+yoga.zoneAdvice;
  const target='yoga-mastery/'+(state.readiness.review?'?review=1':'');
  document.querySelectorAll('a[href^="yoga-mastery/"]').forEach(link=>link.href=target);
  const link=$('#yoga-progress');
@@ -520,6 +521,50 @@ $('#flow-rhythm').onclick=e=>{const b=e.target.closest('[data-rhythm]');if(!b)re
 $('#starter-flow').onclick=()=>{flowPersist({...state.flow,sequence:F.starter(state.passport)});renderFlow()};
 $('#clear-flow').onclick=()=>{flowPersist({...state.flow,sequence:[]});$('#flow-player').hidden=true;stopFlowTicker();state.flowRunner=null;renderFlow()};
 
+const zones={core:0,flow:0},zonePaint={},zoneKeys={};
+function resetZoneForMove(mode,key){
+ if(zoneKeys[mode]!==key && zones[mode]<2){
+  zones[mode]=0;zonePaint[mode](0);
+ }
+ zoneKeys[mode]=key;
+}
+for(const mode of ['core','flow']){
+ zonePaint[mode]=dmZone.panel($('#'+mode+'-zone'),z=>{
+  zones[mode]=z;
+  if(z>=2){
+   try{
+    const key='dm-yfm-1:'+dmYogaWeek().week+':'+mode;
+    localStorage.setItem(key,String(Math.max(z,Number(localStorage.getItem(key))||0)));
+    refreshYogaProgress();
+   }catch{}
+  }
+  if(z===3){
+   stopTicker();stopFlowTicker();state.flowRunner?.pause();
+   for(const m of ['core','flow']){zones[m]=3;zonePaint[m](3)}
+   if(state.runner)renderRunner();
+   if(state.flowRunner)renderFlowRunner();
+   return;
+  }
+  if(mode==='flow'){
+   if(z>=2){state.flowRunner?.pause();stopFlowTicker()}
+   renderFlowRunner();
+  }else{
+   if(z>=2)stopTicker();
+   renderRunner();
+  }
+ });
+}
+function zoneGuard(root,mode){
+ const z=zones[mode];
+ if(z<2)return false;
+ for(const b of root.querySelectorAll('button')){
+  if(!['movement-info','flow-stop'].includes(b.id))b.disabled=true;
+ }
+ if(z===3){
+  root.innerHTML='<p role="alert">Session stopped. Rest and review symptoms before returning.</p>';
+ }
+ return true;
+}
 function stopFlowTicker(){if(state.flowTick){clearInterval(state.flowTick);state.flowTick=null}}
 function ensureFlowTicker(){
   stopFlowTicker();
@@ -546,11 +591,12 @@ function renderFlowRunner(){
     return;
   }
   const step=snap.current;
+  resetZoneForMove('flow',[step.type,step.movementId,step.round].join('/'));
   let body='';
   if(step.type==='move'){
     const m=L.get(step.movementId);
     body=`<div class="flow-runner-main" style="--flow:${domainColours[m.domain]||'#b8ff56'}">
-      <div class="flow-runner-visual">${visualStrip(m)}</div>
+      <div class="flow-runner-visual">${dmZone.badge(zones.flow)}${visualStrip(m)}</div>
       <div class="flow-runner-copy"><p class="eyebrow">ROUND ${step.round} · MOVE</p><h2>${esc(m.name)}</h2><p>${esc(m.objective)}</p><div class="runner-cues"><b>Keep</b>${m.cues.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
     </div>`;
   }else if(step.type==='transition'){
@@ -562,18 +608,18 @@ function renderFlowRunner(){
   root.innerHTML=`<div class="flow-player-shell">
     <div class="flow-player-top"><span>${esc(state.flowPlan.rhythmInfo.label)} rhythm</span><span>${Math.min(step.round,state.flowPlan.rounds)} / ${state.flowPlan.rounds} rounds</span></div>
     ${body}
-    <div class="flow-clock"><div><small>${step.type==='move'?'MOVE':step.type==='transition'?'CONNECT':'RECOVER'}</small><strong>${mmss(snap.remaining)}</strong></div><div class="flow-clock-actions"><button type="button" id="flow-pause">${snap.running?'Pause':'Resume'}</button><button type="button" id="flow-next">Next →</button></div></div>
+    ${dmZone.badge(zones.flow)}<div class="flow-clock"><div><small>${step.type==='move'?'MOVE':step.type==='transition'?'CONNECT':'RECOVER'}</small><strong>${mmss(snap.remaining)}</strong></div><div class="flow-clock-actions"><button type="button" id="flow-pause">${snap.running?'Pause':'Resume'}</button><button type="button" id="flow-next">Next →</button></div></div>
     <div class="runner-progress"><span style="width:${snap.progress}%"></span></div>
     <div class="flow-player-foot"><span>${snap.progress}% through the flow timeline</span><button type="button" id="flow-stop">End flow</button></div>
   </div>`;
   $('#flow-pause').onclick=()=>{snap.running?state.flowRunner.pause():state.flowRunner.start();renderFlowRunner()};
   $('#flow-next').onclick=()=>{state.flowRunner.next();renderFlowRunner()};
   $('#flow-stop').onclick=()=>{state.flowRunner.pause();stopFlowTicker();$('#flow-player').hidden=true;renderFlow()};
-  ensureFlowTicker();
+  if(!zoneGuard(root,'flow'))ensureFlowTicker();
 }
 function startFlowPlayer(){
   const plan=F.compose(state.flow,state.passport);if(!plan.valid)return;
-  state.flowPlan=plan;stopFlowTicker();state.flowSaved=false;state.flowRunner=new F.FlowRunner(plan);state.flowRunner.start();
+  zoneKeys.flow=null;state.flowPlan=plan;stopFlowTicker();state.flowSaved=false;state.flowRunner=new F.FlowRunner(plan);if(zones.flow<2)state.flowRunner.start();
   $('#flow-player').hidden=false;renderFlowRunner();
   $('#flow-player').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
@@ -662,6 +708,7 @@ function renderRunner(){
    return;
  }
  const cur=snap.current,m=L.get(cur.id),timed=['hold','time'].includes(cur.protocol.kind);
+ resetZoneForMove('core',cur.id);
  const isRest=snap.phase==='rest';
  const working=snap.phase==='work';
  let control='';
@@ -677,10 +724,10 @@ function renderRunner(){
  root.innerHTML=`<div class="runner-shell" style="--domain:${domainColours[m.domain]||'#b8ff56'}">
    <div class="runner-top"><span>${esc(cur.blockLabel)}</span><span>Set ${cur.currentSet} / ${cur.totalSets}</span></div>
    <div class="runner-grid">
-     <div class="runner-visual">${visualStrip(m)}</div>
+     <div class="runner-visual">${dmZone.badge(zones.core)}${visualStrip(m)}</div>
      <div class="runner-copy"><p class="eyebrow">${esc(L.DOMAINS[m.domain].label)} · ${esc(m.level)}</p><h2>${esc(cur.variation)}</h2><p>${esc(cur.objective)}</p><div class="runner-cues"><b>Remember</b>${cur.cues.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>
    </div>
-   <div class="runner-controls">${control}</div>
+   ${dmZone.badge(zones.core)}<div class="runner-controls">${control}</div>
    <div class="runner-progress"><span style="width:${Math.round((snap.completedSets/Math.max(1,state.plan.totalSets))*100)}%"></span></div>
    <div class="runner-foot"><span>${snap.completedSets} / ${state.plan.totalSets} sets complete</span><button type="button" id="movement-info">Movement details</button></div>
  </div>`;
@@ -689,11 +736,11 @@ function renderRunner(){
  const start=$('#start-timed');if(start)start.onclick=()=>{state.runner.start();renderRunner()};
  const done=$('#finish-timed');if(done)done.onclick=()=>{state.runner.completeSet();renderRunner()};
  const reps=$('#complete-reps');if(reps)reps.onclick=()=>{state.runner.completeSet();renderRunner()};
- ensureTicker();
+ if(!zoneGuard(root,'core'))ensureTicker();
 }
 $('#start-guided').onclick=()=>{
  if(!state.plan){state.plan=C.compose(state);renderPlan(state.plan)}
- stopTicker();state.sessionSaved=false;state.runner=new R.Runner(state.plan);
+ zoneKeys.core=null;stopTicker();state.sessionSaved=false;state.runner=new R.Runner(state.plan);
  $('#guided-session').hidden=false;renderRunner();
  $('#guided-session').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 };
