@@ -1,4 +1,4 @@
-const VERSION='demovement-yoga-mastery-20261220-r2';
+const VERSION='demovement-yoga-mastery-20261220-r3';
 const CORE=[
   './','./index.html','./styles.css','./engine.js','./movements.js','./composer.js','./runner.js',
   './paths.js','./passport.js','./flow.js','./training-data.js','./training-intelligence.js',
