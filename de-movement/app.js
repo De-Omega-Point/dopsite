@@ -210,16 +210,27 @@ function movementDomains(ids){
 function exposureWidth(value,max){
  return Math.round((Math.max(0,value)/Math.max(1,max))*100);
 }
+function renderYogaProgress(yoga){
+ if(!yoga)return;
+ const target='yoga-mastery/'+(state.readiness.review?'?review=1':'');
+ document.querySelectorAll('a[href^="yoga-mastery/"]').forEach(link=>link.href=target);
+ const link=$('#yoga-progress');
+ const today=yoga.blocks.find(b=>b.offset===yoga.day);
+ if(link)link.textContent='Yoga · Week of '+yoga.week+' · '+yoga.count+'/20 exercises · '+
+  (state.readiness.review?'Review readiness':today?today.title+' today ('+today.count+'/5)':'Recovery day')+' →';
+}
+function refreshYogaProgress(){renderYogaProgress(globalThis.dmYogaWeek?.())}
+window.addEventListener('pageshow',refreshYogaProgress);
+window.addEventListener('storage',event=>{
+ if(!event.key||event.key.startsWith('dm-yfm-1:'))refreshYogaProgress();
+});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshYogaProgress()});
 function renderTraining(){
  state.profile=D.normaliseProfile(state.profile);
  state.readiness=D.normaliseReadiness(state.readiness);
  const rec=I.recommendation({profile:state.profile,readiness:state.readiness,history:state.history});
  const week=I.weekly(state.history);
- const yogaLink=$('#yoga-progress');
- if(yogaLink && week.yoga){
-  yogaLink.textContent='Yoga · Week of '+week.yoga.week+' · '+week.yoga.count+'/20 exercises →';
-  yogaLink.href='yoga-mastery/'+(state.readiness.review?'?review=1':'');
- }
+ renderYogaProgress(week.yoga);
  const maxExp=Math.max(1,...Object.values(week.exposure));
 
  $('#goal-choices').innerHTML=D.GOALS.map(g=>`<button type="button" data-goal="${g}" class="${state.profile.goalPaths.includes(g)?'selected':''}">${esc(goalLabels[g])}</button>`).join('');
