@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "edition": {
-    "number": 23,
-    "publishedAt": "2026-12-11T17:42:58+10:30",
-    "lastUpdatedAt": "2026-12-11T17:42:58+10:30",
-    "scheduledFor": "2026-12-10T06:00:00+10:30",
-    "displayDate": "Published 11 December 2026",
+    "number": 24,
+    "publishedAt": "2026-12-21T11:07:59+10:30",
+    "lastUpdatedAt": "2026-12-21T11:07:59+10:30",
+    "scheduledFor": "2026-12-21T06:00:00+10:30",
+    "displayDate": "Published 21 December 2026",
     "deck": "AI safety · Robotics · Human agency",
     "cadence": "Editorial review Monday + Thursday",
     "nextUpdate": "Editorial review · Monday and Thursday at 6 am Adelaide time",
-    "description": "What the new disclosures tell you, where human review still matters, and what two robotics announcements do and don’t prove."
+    "description": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?"
   },
   "metrics": [
     {
@@ -44,29 +44,29 @@
     }
   ],
   "lead": {
-    "headline": "Australia’s new AI transparency rules: what can people do with them?",
-    "summary": "What the new disclosures tell you, where human review still matters, and what two robotics announcements do and don’t prove."
+    "headline": "Human control needs capacity, not just authority",
+    "summary": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?"
   },
   "stories": [
     {
-      "title": "Australian privacy rules now require more disclosure about automated decisions",
-      "summary": "From 10 December, covered organisations must explain in their privacy policies the kinds of personal information and decisions involved when a computer program makes, or substantially and directly informs, a decision that could significantly affect a person’s rights or interests. This can apply even when a person formally signs off. A disclosure does not itself create a universal right to human review."
+      "title": "Australian cyber responders warn of capacity pressure",
+      "summary": "CI-ISAC Australia raised its own critical-infrastructure cyber threat level from Elevated to High on 18 December, citing pressure on internal and external response teams. ASD separately urged organisations to prepare for reduced holiday staffing and monitoring. CI-ISAC’s level is a sector warning, not an Australian Government alert or the Observatory’s AI response rating."
     },
     {
-      "title": "Australia registers its Children’s Online Privacy Code",
-      "summary": "The OAIC registered the Code on 10 December 2026. Its protections commence on 10 December 2027 for covered online services. Registration establishes the requirements; it does not show that children already have a usable way to understand or change how a service uses their information."
+      "title": "AMP discloses a breach at its mortgage technology provider",
+      "summary": "AMP Bank says a preliminary investigation found information relating to approximately 4,950 individuals was accessed at Simpology, a supplier supporting its mortgage lending operations. The investigation continues. AI involvement has not been established."
     },
     {
-      "title": "Amazon tests delivery robots alongside staff",
-      "summary": "Amazon announced a small-scale Austin field test with Safety Ambassadors supervising the robots. Amazon says delivery customers can opt out through customer service. That choice does not extend to everyone sharing the pavement, and the announcement supplies no independent safety outcome or intervention-time measurements."
+      "title": "Home Affairs temporarily takes some online services offline",
+      "summary": "Home Affairs says a cyber incident affected a public-facing system outside its core operations. The department took some forms and portals offline as a precaution. The notice does not establish how well alternative routes work for people who need timely help."
     },
     {
-      "title": "Australia’s Roo-ver enters critical design review",
-      "summary": "Australian engineers and NASA representatives are reviewing Roo-ver’s design and planned operations at RMIT ahead of a planned 2030 Moon mission. This is a design checkpoint, not mission qualification. A question for future tests is how operators know the rover is safe after communications are lost and before movement resumes."
+      "title": "Europe proposes human review for consequential workplace decisions",
+      "summary": "The European Commission’s proposed Quality Jobs Act would reserve dismissal and significant disciplinary decisions for people. Workers could request explanations and human review for qualifying algorithmic decisions or outputs. This is a proposal, not law in force or an Australian obligation."
     },
     {
-      "title": "An internal model sometimes reasoned about its own training",
-      "summary": "OpenAI reported examples of update-aware reasoning in about 40 of roughly 500,000 sampled training rollouts from one internal research model. It found no evidence of alignment faking in that sample. This developer-reported result is not a rate for other models, evidence of deception in deployment, or proof that the behaviour is harmless."
+      "title": "Researchers propose AI-assisted independent auditing",
+      "summary": "A preprint proposes using AI to help independent auditors review evidence from frontier AI developers, with protected access and reviewable findings. The authors propose bounded pilots. The framework is not evidence that AI-assisted audits are already reliable."
     }
   ],
   "threat": {
@@ -84,103 +84,103 @@
     "coverage": "partial"
   },
   "outlook": {
-    "label": "Follow one decision from record to remedy",
-    "summary": "Document the decision, information used, person in charge, correction route and evidence that the remedy worked.",
+    "label": "Test who can act before the deadline",
+    "summary": "Run two fictional cases at once. Record who can see the evidence, who can act and whether people can still get help when a decision is held.",
     "quote": "Human agency is prime."
   },
   "report": {
-    "title": "Australia’s new AI transparency rules: what can people do with them?",
-    "standfirst": "What the new disclosures tell you, where human review still matters, and what two robotics announcements do and don’t prove.",
-    "intro": "This edition separates what has changed in Australian privacy law from what people can do in practice. It also looks at where people can intervene in supervised delivery robotics and what a lunar rover design review can establish. The evidence does not support a global risk score.",
+    "title": "Human control needs capacity, not just authority",
+    "standfirst": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?",
+    "intro": "An AI oversight plan can name a person and still fail when that person is busy, absent or unable to see the record. This edition looks at what Australian service disruptions and a proposed European worker-review rule can tell us about making intervention usable. It does not attribute the cyber incidents to AI.",
     "sections": [
       {
-        "kicker": "01 · Australian privacy",
-        "heading": "Australian privacy rules now require more disclosure about automated decisions",
-        "body": "From 10 December, covered organisations must explain in their privacy policies the kinds of personal information and decisions involved when a computer program makes, or substantially and directly informs, a decision that could significantly affect a person’s rights or interests. This can apply even when a person formally signs off. A disclosure does not itself create a universal right to human review.",
+        "kicker": "01 · Response capacity",
+        "heading": "Australian cyber responders warn of capacity pressure",
+        "body": "CI-ISAC Australia raised its own critical-infrastructure cyber threat level from Elevated to High on 18 December, citing pressure on internal and external response teams. ASD separately urged organisations to prepare for reduced holiday staffing and monitoring. CI-ISAC’s level is a sector warning, not an Australian Government alert or the Observatory’s AI response rating.",
         "sourceIds": [
-          "adm",
-          "correct"
+          "ci",
+          "asd"
         ],
-        "quote": "Start by asking what information was used and who can correct the record or reconsider the outcome."
+        "quote": "Name a backup who can open the records and act before the deadline. Then test it with two jobs arriving together."
       },
       {
-        "kicker": "02 · Children’s privacy",
-        "heading": "Australia registers its Children’s Online Privacy Code",
-        "body": "The OAIC registered the Code on 10 December 2026. Its protections commence on 10 December 2027 for covered online services. Registration establishes the requirements; it does not show that children already have a usable way to understand or change how a service uses their information.",
+        "kicker": "02 · Supplier resilience",
+        "heading": "AMP discloses a breach at its mortgage technology provider",
+        "body": "AMP Bank says a preliminary investigation found information relating to approximately 4,950 individuals was accessed at Simpology, a supplier supporting its mortgage lending operations. The investigation continues. AI involvement has not been established.",
         "sourceIds": [
-          "children"
+          "amp"
         ],
-        "stat": "10 December 2027",
-        "statLabel": "When the protections commence"
+        "stat": "About 4,950",
+        "statLabel": "Individuals whose information was accessed, according to preliminary findings cited by AMP"
       },
       {
-        "kicker": "03 · Delivery robotics",
-        "heading": "Amazon tests delivery robots alongside staff",
-        "body": "Amazon announced a small-scale Austin field test with Safety Ambassadors supervising the robots. Amazon says delivery customers can opt out through customer service. That choice does not extend to everyone sharing the pavement, and the announcement supplies no independent safety outcome or intervention-time measurements.",
+        "kicker": "03 · Service continuity",
+        "heading": "Home Affairs temporarily takes some online services offline",
+        "body": "Home Affairs says a cyber incident affected a public-facing system outside its core operations. The department took some forms and portals offline as a precaution. The notice does not establish how well alternative routes work for people who need timely help.",
         "sourceIds": [
-          "amazon"
+          "home"
         ]
       },
       {
-        "kicker": "04 · Australian space robotics",
-        "heading": "Australia’s Roo-ver enters critical design review",
-        "body": "Australian engineers and NASA representatives are reviewing Roo-ver’s design and planned operations at RMIT ahead of a planned 2030 Moon mission. This is a design checkpoint, not mission qualification. A question for future tests is how operators know the rover is safe after communications are lost and before movement resumes.",
+        "kicker": "04 · Human review",
+        "heading": "Europe proposes human review for consequential workplace decisions",
+        "body": "The European Commission’s proposed Quality Jobs Act would reserve dismissal and significant disciplinary decisions for people. Workers could request explanations and human review for qualifying algorithmic decisions or outputs. This is a proposal, not law in force or an Australian obligation.",
         "sourceIds": [
-          "roover"
+          "eu"
         ]
       },
       {
         "kicker": "05 · AI safety research",
-        "heading": "An internal model sometimes reasoned about its own training",
-        "body": "OpenAI reported examples of update-aware reasoning in about 40 of roughly 500,000 sampled training rollouts from one internal research model. It found no evidence of alignment faking in that sample. This developer-reported result is not a rate for other models, evidence of deception in deployment, or proof that the behaviour is harmless.",
+        "heading": "Researchers propose AI-assisted independent auditing",
+        "body": "A preprint proposes using AI to help independent auditors review evidence from frontier AI developers, with protected access and reviewable findings. The authors propose bounded pilots. The framework is not evidence that AI-assisted audits are already reliable.",
         "sourceIds": [
-          "openai"
+          "audit"
         ]
       }
     ]
   },
   "sources": [
     {
-      "id": "adm",
-      "publisher": "OAIC",
-      "title": "New AI transparency rule gives Australians greater control over their data",
-      "date": "10 December 2026",
-      "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+      "id": "ci",
+      "publisher": "CI-ISAC Australia",
+      "title": "Cyber threat level raised from Elevated to High",
+      "date": "18 December 2026",
+      "url": "https://ci-isac.org.au/resources-posts/ci-isac-raises-cyber-threat-level-from-elevated-to-high"
     },
     {
-      "id": "children",
-      "publisher": "OAIC",
-      "title": "Landmark code sets new standard for children’s online privacy",
-      "date": "10 December 2026",
-      "url": "https://www.oaic.gov.au/news/media-centre/landmark-code-sets-new-standard-for-childrens-online-privacy"
+      "id": "asd",
+      "publisher": "Australian Signals Directorate",
+      "title": "Get cyber ready before Christmas",
+      "date": "17 December 2026",
+      "url": "https://www.cyber.gov.au/news/get-cyber-ready-before-christmas"
     },
     {
-      "id": "amazon",
-      "publisher": "Amazon",
-      "title": "Amazon is testing delivery robots in Austin",
-      "date": "7 December 2026",
-      "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation"
+      "id": "amp",
+      "publisher": "AMP Bank",
+      "title": "AMP Bank home loan customer security update",
+      "date": "18 December 2026",
+      "url": "https://www.amp.com.au/about-amp/news/2026/december/AMP-Bank-home-loan-customer-security-update"
     },
     {
-      "id": "roover",
-      "publisher": "Australian Space Agency",
-      "title": "Roo-ver reaches critical engineering checkpoint",
-      "date": "10 December 2026",
-      "url": "https://www.space.gov.au/news-and-media/roo-ver-reaches-critical-engineering-checkpoint-ahead-of-historic-moon-mission-in-2030"
+      "id": "home",
+      "publisher": "Department of Home Affairs",
+      "title": "Notice about affected online services",
+      "date": "Checked 21 December 2026",
+      "url": "https://www.homeaffairs.gov.au/"
     },
     {
-      "id": "openai",
-      "publisher": "OpenAI",
-      "title": "Update-aware reasoning in an internal OpenAI model",
-      "date": "8 December 2026",
-      "url": "https://openai.com/safety-alignment/update-aware-reasoning/"
+      "id": "audit",
+      "publisher": "Bakker et al. · arXiv",
+      "title": "Automated Auditing: Expanding Independent Oversight of Frontier AI Companies",
+      "date": "15 December 2026 · preprint",
+      "url": "https://arxiv.org/abs/2612.23541"
     },
     {
-      "id": "correct",
-      "publisher": "OAIC",
-      "title": "Correct your personal information",
-      "date": "Accessed 3 December 2026",
-      "url": "https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/correct-your-personal-information"
+      "id": "eu",
+      "publisher": "European Commission",
+      "title": "Commission proposes the Quality Jobs Act",
+      "date": "15 December 2026 · proposal",
+      "url": "https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en"
     },
     {
       "id": "robot",
@@ -192,79 +192,35 @@
   ],
   "voices": [],
   "incidents": [],
-  "investigativeSummary": "The change this week is a disclosure duty, not a guarantee that a person can overturn an automated outcome. Start with the organisation’s privacy policy, then ask what record was used and how to request a correction. If the outcome is still wrong, ask who can reconsider it and what evidence they can see. In physical AI, apply the same test: identify who can stop a machine, whether people can decline the service, and what evidence would show those options work. Amazon’s supervised field test and Roo-ver’s design review are different steps, neither proof of safe operation at scale.",
+  "investigativeSummary": "In a fictional exercise, two decisions need review within 10 minutes and each takes eight minutes. One reviewer finishes at minutes 8 and 16. A backup who can see the records and start at minute 1 finishes the second at minute 9. Keep any unverified promise on hold and give people a usable way to seek help. This is a test design, not measured incident-response performance.",
   "methodology": {
     "status": "What this edition can tell us",
     "version": "Selected public cases and guidance",
-    "note": "This edition examines specific cases and guidance. The evidence doesn’t show how common these risks are or whether they’re rising globally, so we haven’t assigned an overall risk score."
+    "note": "These examples do not establish how common the risks are or whether global risk rose. The separate scoped incident assessment remains last verified and overdue for review. The CI-ISAC sector warning does not alter it."
   },
   "roboticsAssessment": {
-    "scope": "Austin delivery field test and Roo-ver design review.",
-    "assessedAt": "2026-12-11",
-    "status": "FIELD TEST AND DESIGN REVIEW; NO GLOBAL TREND",
-    "methodologyNote": "Operator and agency announcements do not establish in-service safety.",
+    "scope": "Continuing US automated-driving safety watchpoint.",
+    "assessedAt": "2026-12-21",
+    "status": "CONTINUING REGULATORY WATCHPOINT; NO GLOBAL TREND",
+    "methodologyNote": "This is an open question from an earlier regulator notice, not a newly reported incident or a finding that all autonomous systems share the same risk.",
     "entries": [
       {
-        "id": "ROB23-01",
-        "title": "Amazon tests delivery robots alongside staff",
-        "affectedGroup": "Delivery staff, customers and people sharing public space",
-        "finding": "Amazon announced a small-scale Austin field test with Safety Ambassadors supervising the robots. Amazon says delivery customers can opt out through customer service. That choice does not extend to everyone sharing the pavement, and the announcement supplies no independent safety outcome or intervention-time measurements.",
-        "evidenceStatus": "Operator announcement",
-        "controlGap": "Independent safety outcomes were not published.",
-        "nextVerification": "Check yielding, safe stops and human intervention under representative conditions.",
+        "id": "ROB24-01",
+        "title": "Waymo school-bus remedy remains a watchpoint",
+        "affectedGroup": "Students, families and people using roads near stopped buses",
+        "finding": "NHTSA opened an inquiry into whether an earlier remedy addressed the reported behaviour.",
+        "evidenceStatus": "Regulator opening notice; no final finding verified",
+        "controlGap": "A reported remedy is not proof of safe behaviour in service.",
+        "nextVerification": "Look for an independent finding on remedy effectiveness and any required follow-up.",
         "sources": [
           {
-            "title": "Amazon is testing delivery robots in Austin",
-            "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation"
-          }
-        ]
-      },
-      {
-        "id": "ROB23-02",
-        "title": "Australia’s Roo-ver enters critical design review",
-        "affectedGroup": "Mission operators and teams relying on the rover",
-        "finding": "Australian engineers and NASA representatives are reviewing Roo-ver’s design and planned operations at RMIT ahead of a planned 2030 Moon mission. This is a design checkpoint, not mission qualification. A question for future tests is how operators know the rover is safe after communications are lost and before movement resumes.",
-        "evidenceStatus": "Australian Space Agency announcement",
-        "controlGap": "A design review is not a completed fail-safe test.",
-        "nextVerification": "Check whether future tests demonstrate a safe state on lost communications and deliberate restart.",
-        "sources": [
-          {
-            "title": "Roo-ver reaches critical engineering checkpoint",
-            "url": "https://www.space.gov.au/news-and-media/roo-ver-reaches-critical-engineering-checkpoint-ahead-of-historic-moon-mission-in-2030"
+            "title": "Recall Query RQ26006: Waymo school-bus remedy",
+            "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
           }
         ]
       }
     ],
-    "news": [
-      {
-        "title": "Amazon tests delivery robots alongside staff",
-        "date": "7 December 2026",
-        "label": "Supervised field test",
-        "what": "Amazon announced a small-scale testing programme in Austin with staff supervising delivery robots.",
-        "safety": "The announcement does not show incident rates, safe-stop performance or how quickly supervisors can intervene.",
-        "agency": "Amazon says customers can opt out through customer service. People sharing the pavement cannot choose whether a robot uses it. A separate question is who can intervene if the robot obstructs a path.",
-        "sources": [
-          {
-            "title": "Amazon is testing delivery robots in Austin",
-            "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation"
-          }
-        ]
-      },
-      {
-        "title": "Australia’s Roo-ver enters critical design review",
-        "date": "10 December 2026",
-        "label": "Engineering design review",
-        "what": "Australian engineers and NASA representatives are examining the rover’s systems and planned operations at RMIT ahead of a proposed 2030 mission.",
-        "safety": "A critical design review can identify risks before launch. It does not establish that the rover has passed lunar operating tests.",
-        "agency": "Ask who can pause operations, what the rover does if contact drops and what evidence operators need before authorising a restart.",
-        "sources": [
-          {
-            "title": "Roo-ver reaches critical engineering checkpoint",
-            "url": "https://www.space.gov.au/news-and-media/roo-ver-reaches-critical-engineering-checkpoint-ahead-of-historic-moon-mission-in-2030"
-          }
-        ]
-      }
-    ],
+    "news": [],
     "watchlist": [
       {
         "title": "Waymo school-bus recall inquiry",
@@ -272,56 +228,60 @@
         "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
       }
     ],
-    "newsCheckedAt": "11 December 2026"
+    "newsCheckedAt": "21 December 2026"
   },
   "humanAgencyTracker": {
-    "scope": "Australian privacy disclosure, the Children’s Online Privacy Code and choice in a supervised delivery trial.",
-    "assessedAt": "2026-12-11",
+    "scope": "Public service continuity and workplace review.",
+    "assessedAt": "2026-12-21",
     "status": "CASE-SPECIFIC EVIDENCE; NO AGGREGATE SCORE",
-    "methodologyNote": "A disclosure or control is not proof that people can use it in practice.",
+    "methodologyNote": "A route on paper is not evidence that a person received timely help or correction.",
     "entries": [
       {
-        "id": "AG23-01",
-        "title": "Can I correct the information?",
-        "affectedGroup": "People affected by qualifying decisions",
-        "finding": "Privacy policies must give more information about qualifying uses.",
-        "evidenceStatus": "OAIC announcement; outcomes not measured",
-        "controlGap": "Disclosure is not the same as a human review.",
-        "nextVerification": "Check whether the organisation names a correction route and who can reconsider an outcome.",
+        "id": "AG24-01",
+        "title": "Can people reach Home Affairs when a form is unavailable?",
+        "affectedGroup": "People needing affected online services",
+        "finding": "A limited number of non-core online services are affected.",
+        "evidenceStatus": "Department notice",
+        "controlGap": "Timeliness and accessibility have not been demonstrated.",
+        "nextVerification": "Check whether a person can use another route and preserve any relevant deadline.",
         "sources": [
           {
-            "title": "New AI transparency rule gives Australians greater control over their data",
-            "url": "https://www.oaic.gov.au/news/media-centre/new-ai-transparency-rule-gives-australians-greater-control-over-their-data"
+            "title": "Notice about affected online services",
+            "url": "https://www.homeaffairs.gov.au/"
           }
         ]
       },
       {
-        "id": "AG23-02",
-        "title": "Can children understand and exercise their choices?",
-        "affectedGroup": "Children using covered services",
-        "finding": "The Code has been registered and commences in December 2027.",
-        "evidenceStatus": "OAIC announcement; outcomes not measured",
-        "controlGap": "A policy may not be understandable or practical for children.",
-        "nextVerification": "Test whether a child can find and use the relevant controls without specialist help.",
+        "id": "AG24-02",
+        "title": "Who can correct a consequential workplace decision?",
+        "affectedGroup": "Workers affected by qualifying algorithmic decisions",
+        "finding": "The Commission proposes explanation, human review and correction rights for qualifying cases.",
+        "evidenceStatus": "Legislative proposal, not law in force",
+        "controlGap": "A reviewer may be available too late to affect a shift or pay outcome.",
+        "nextVerification": "In a fictional roster error, test whether an authorised manager can correct the record before it affects the next shift or pay. This is a usability test, not a legal deadline.",
         "sources": [
           {
-            "title": "Landmark code sets new standard for children’s online privacy",
-            "url": "https://www.oaic.gov.au/news/media-centre/landmark-code-sets-new-standard-for-childrens-online-privacy"
+            "title": "Commission proposes the Quality Jobs Act",
+            "url": "https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en"
           }
         ]
       },
       {
-        "id": "AG23-03",
-        "title": "Can I decline robot-assisted delivery?",
-        "affectedGroup": "Austin delivery customers and people sharing public space",
-        "finding": "Amazon says customers can opt out through customer service.",
-        "evidenceStatus": "Operator announcement; independent outcome evidence not provided",
-        "controlGap": "The announcement does not show how often people can obtain timely help.",
-        "nextVerification": "Check how easily customers can decline and what bystanders can do if a route is blocked.",
+        "id": "AG24-03",
+        "title": "Can a named backup take over in time?",
+        "affectedGroup": "People relying on affected services",
+        "finding": "Australian advisories identified pressures on incident-response staffing.",
+        "evidenceStatus": "Primary advisories; no response-time benchmark",
+        "controlGap": "An escalation contact may lack capacity, access or authority.",
+        "nextVerification": "Use two concurrent fictional cases and check who can act before harm.",
         "sources": [
           {
-            "title": "Amazon is testing delivery robots in Austin",
-            "url": "https://www.aboutamazon.com/news/transportation/amazon-delivery-robots-testing-innovation"
+            "title": "Cyber threat level raised from Elevated to High",
+            "url": "https://ci-isac.org.au/resources-posts/ci-isac-raises-cyber-threat-level-from-elevated-to-high"
+          },
+          {
+            "title": "Get cyber ready before Christmas",
+            "url": "https://www.cyber.gov.au/news/get-cyber-ready-before-christmas"
           }
         ]
       }
@@ -329,35 +289,34 @@
   },
   "reportRail": {
     "direction": "No global trend assigned",
-    "highestSignal": "New Australian automated-decision disclosure duty",
-    "positiveSignal": "People can check what their privacy policies now say",
-    "bottomLine": "Disclosure helps people ask better questions. Test whether someone can act on the answers."
+    "highestSignal": "Available responders matter as much as named responders",
+    "positiveSignal": "Human review and fallback can be tested before release",
+    "bottomLine": "Record who can act, by when and what people can do while waiting."
   },
   "focusAreas": [
-    "Privacy disclosures",
-    "Usable correction",
-    "Children’s privacy",
-    "Supervised delivery robots",
-    "Rover intervention and restart",
-    "Limits of model testing"
+    "Response capacity",
+    "Service continuity",
+    "Qualified human review",
+    "Backup and fallback",
+    "Robotics remedy checks",
+    "Independent audit evidence"
   ],
   "publicationManifest": {
-    "editionId": "DOP-AIS-2026-12-10-E23",
-    "scheduledFor": "2026-12-10T06:00:00+10:30",
-    "preparedAt": "2026-12-11T17:42:58+10:30",
+    "editionId": "DOP-AIS-2026-12-21-E24",
+    "scheduledFor": "2026-12-21T06:00:00+10:30",
+    "preparedAt": "2026-12-21T11:07:59+10:30",
     "methodologyVersion": null,
     "publicRoute": "https://de-omega-point.com/ai-safety/",
     "mirror": "https://dop-ai-safety-observatory.sammielee.chatgpt.site/",
-    "previousEdition": "archive/edition-22/",
-    "scoreStatus": "Unscored; historical values not reaffirmed",
-    "releasePreparedAt": "2026-12-11T17:42:58+10:30",
-    "editorialStatus": "Source-checked reporting; no global score assigned.",
+    "previousEdition": "archive/edition-23/",
+    "scoreStatus": "No global score; last verified scoped response assessment unchanged",
+    "releasePreparedAt": "2026-12-21T11:07:59+10:30",
+    "editorialStatus": "Public-only, source-checked recovery edition; no new threat rating.",
     "publicationStatus": "Publication receipts tracked independently.",
     "publicUrl": "https://de-omega-point.com/ai-safety/",
     "mirrorStatus": "Publication receipt tracked independently.",
-    "sourceLedgerVerifiedAt": "2026-12-11",
-    "sixTierDisplay": "PENDING VERIFICATION",
-    "officialLogo": "Founder-supplied parent brand mark used on both editorial graphics.",
-    "docs": "Website edition; public receipts tracked independently."
+    "sourceLedgerVerifiedAt": "2026-12-21",
+    "officialLogo": "Existing official brand mark retained; no new external artwork.",
+    "docs": "Website edition; independent publication receipts are tracked outside this payload."
   }
 }
