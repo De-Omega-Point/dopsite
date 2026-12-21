@@ -1,0 +1,291 @@
+{
+  "schemaVersion": 1,
+  "ruleVersion": "dop-threat-v1",
+  "methodologyStatus": "Pilot; ordinal response levels, not a calibrated probability model",
+  "scope": {
+    "id": "monitored-global-ai-incidents",
+    "label": "Monitored global AI incidents",
+    "description": "A limited, evidence-linked watch of AI-enabled cyber misuse and physical AI safety. This is not a measurement of all worldwide AI harm or a finding about any visitor's own systems."
+  },
+  "assessedAt": "2026-12-12T00:04:30Z",
+  "reviewDue": "2026-12-14T06:00:00+10:30",
+  "reviewDueNote": "Review checkpoint aligned with the existing Monday edition. This timestamp does not create or prove an unattended research or publishing job.",
+  "coverage": {
+    "status": "partial",
+    "lastCheckedAt": "2026-12-12T00:04:30Z",
+    "expectedSources": 5,
+    "checkedSources": 2,
+    "note": "Two primary-source families were checked during this research session. Three listed discovery/enrichment sources are not connected. These counts describe this register's source list, not the proportion of global incidents detected. No unattended feed ingestion is operating."
+  },
+  "provenance": {
+    "preparationMode": "Assistant source review during this session",
+    "humanReviewStatus": "No named human approval recorded",
+    "retrievedAt": "2026-12-12T00:04:30Z",
+    "datePolicy": "Source publication dates use date-only ISO values when no time is given. firstSeenAt is entry into this register; lastVerifiedAt is this source check. Neither is an incident occurrence date.",
+    "countingNote": "Two monitored records: one reported campaign pattern and one regulator inquiry. This is not a count of two independently confirmed incidents or a global incident-frequency estimate."
+  },
+  "feeds": [
+    {
+      "id": "acsc",
+      "name": "ASD's Australian Cyber Security Centre",
+      "url": "https://www.cyber.gov.au/alerts-and-advisories",
+      "mode": "manual-review",
+      "status": "manually-reviewed",
+      "integrationStatus": "not-connected",
+      "lastCheckedAt": "2026-12-12T00:04:30Z",
+      "lastSuccessfulCheckAt": "2026-12-12T00:04:30Z",
+      "checkedSourceIds": [
+        "acsc-ai-ost-2026-12-03"
+      ],
+      "note": "The cited advisory and alerts listing were opened in this session. This is a source check, not continuous incident monitoring or confirmation that every listed advisory was assessed."
+    },
+    {
+      "id": "nhtsa",
+      "name": "US National Highway Traffic Safety Administration",
+      "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf",
+      "mode": "manual-review",
+      "status": "manually-reviewed",
+      "integrationStatus": "not-connected",
+      "lastCheckedAt": "2026-12-12T00:04:30Z",
+      "lastSuccessfulCheckAt": "2026-12-12T00:04:30Z",
+      "checkedSourceIds": [
+        "nhtsa-rq26006-open-resume"
+      ],
+      "note": "The inquiry-opening document was checked. A current closure or final finding has not been verified."
+    },
+    {
+      "id": "aiid",
+      "name": "AI Incident Database",
+      "url": "https://incidentdatabase.ai/research/snapshots/",
+      "mode": "not-connected",
+      "status": "not-connected",
+      "integrationStatus": "not-connected",
+      "lastCheckedAt": null,
+      "lastSuccessfulCheckAt": null,
+      "checkedSourceIds": [],
+      "upstreamCadence": "Weekly snapshots",
+      "note": "A proposed discovery source. No snapshot has been ingested into this register; no completeness claim is made."
+    },
+    {
+      "id": "oecd-aim",
+      "name": "OECD AI Incidents and Hazards Monitor",
+      "url": "https://oecd.ai/en/incidents-methodology",
+      "mode": "not-connected",
+      "status": "not-connected",
+      "integrationStatus": "not-connected",
+      "lastCheckedAt": null,
+      "lastSuccessfulCheckAt": null,
+      "checkedSourceIds": [],
+      "note": "A proposed discovery source. No supported ingestion interface or unattended connection has been established for this site."
+    },
+    {
+      "id": "cisa-kev",
+      "name": "CISA Known Exploited Vulnerabilities",
+      "url": "https://github.com/cisagov/kev-data",
+      "mode": "not-connected",
+      "status": "not-connected",
+      "integrationStatus": "not-connected",
+      "lastCheckedAt": null,
+      "lastSuccessfulCheckAt": null,
+      "checkedSourceIds": [],
+      "note": "A proposed vulnerability enrichment source. No catalogue has been imported or matched against an asset inventory."
+    }
+  ],
+  "incidents": [
+    {
+      "id": "acsc-ai-ost-pattern-2026-12-03",
+      "recordType": "advisory",
+      "title": "ASD reports AI-enabled cyber intrusions",
+      "summary": "ASD reports AI-enabled intrusions affecting Australian organisations, including rapid compromise and supplier pathways. This establishes a reported operational pattern; it does not measure global prevalence or demonstrate a compromise of De-Omega-Point.",
+      "domain": "AI-enabled cyber misuse",
+      "tags": [
+        "cyber",
+        "AI agents",
+        "organisations",
+        "software teams",
+        "Australia",
+        "identity",
+        "suppliers"
+      ],
+      "useCaseTags": [
+        "business operations",
+        "AI development",
+        "cloud administration",
+        "supplier management"
+      ],
+      "tools": [],
+      "firstSeenAt": "2026-12-12T00:04:30Z",
+      "reportedAt": "2026-12-03",
+      "occurrenceDateStatus": "Individual occurrence dates are not disclosed in the cited account",
+      "lastVerifiedAt": "2026-12-12T00:04:30Z",
+      "reviewDue": "2026-12-14T06:00:00+10:30",
+      "status": "monitoring",
+      "statusReason": "An observed pattern under review; this does not assert that the unnamed victims remain compromised.",
+      "evidenceStatus": "verified",
+      "confidence": "moderate",
+      "confidenceReason": "Primary agency attribution is verified. Public case details and completeness are limited; the local response classification is an editorial inference.",
+      "severity": "material",
+      "breadth": "multiple-organisations",
+      "operationalRelevance": "confirmed",
+      "relevanceBasis": "Confirmed relevance to this AI-misuse watch. Exposure of a visitor's own systems remains unassessed.",
+      "action": "Check exposure, protect administrative access and rehearse containment with a tested recovery path.",
+      "known": [
+        "ASD attributes observed intrusions to AI-enabled offensive tools.",
+        "The advisory is directed at organisational cyber defence."
+      ],
+      "unknown": [
+        "Individual incident dates and independently inspectable case records.",
+        "Whether the reported victims have fully recovered.",
+        "De-Omega-Point's actual exposure and control effectiveness."
+      ],
+      "actions": [
+        {
+          "id": "acsc-check-exposure",
+          "title": "Check which systems and suppliers are exposed",
+          "ownerRole": "System owner or IT provider",
+          "verification": "Record the in-scope systems, responsible owners and evidence supporting each exposure decision.",
+          "status": "suggested",
+          "appliesWhen": "You operate internet-accessible services or depend on external technology suppliers."
+        },
+        {
+          "id": "acsc-protect-access",
+          "title": "Review privileged access and phishing-resistant MFA",
+          "ownerRole": "Identity or platform administrator",
+          "verification": "Attach a dated access review and verify the relevant administrator sign-in controls without exposing credentials.",
+          "status": "suggested",
+          "appliesWhen": "You administer organisational accounts, cloud systems or agent integrations."
+        },
+        {
+          "id": "acsc-rehearse-recovery",
+          "title": "Rehearse containment and recovery",
+          "ownerRole": "Incident response lead or business owner",
+          "verification": "Document a bounded rehearsal, who can authorise containment and evidence that the recovery path works.",
+          "status": "suggested",
+          "appliesWhen": "A compromised service could interrupt operations or expose sensitive records."
+        }
+      ],
+      "intervention": "A named operator should have authority to pause affected automation under a rehearsed incident procedure.",
+      "fallback": "Identify a manual operating route and test the restore process before relying on it.",
+      "correction": "Record disputed evidence or changed exposure as a new revision. A task tick alone does not lower the published threat level.",
+      "sources": [
+        {
+          "id": "acsc-ai-ost-2026-12-03",
+          "url": "https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools",
+          "title": "Recent experiences of AI-enabled offensive security tools",
+          "publisher": "ASD's Australian Cyber Security Centre",
+          "publishedAt": "2026-12-03",
+          "sourceReviewedAt": "2026-12-03",
+          "retrievedAt": "2026-12-12T00:04:30Z",
+          "lineageId": "asds-acsc-ai-ost-advisory-2026-12-03",
+          "sourceType": "primary-agency-advisory",
+          "supports": [
+            "reported AI-enabled intrusion pattern",
+            "organisational defensive response"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nhtsa-waymo-rq26006",
+      "recordType": "hazard",
+      "title": "Waymo school-bus remedy inquiry",
+      "summary": "NHTSA opened a recall query into the adequacy of a Waymo software remedy after reports of vehicles passing stopped school buses. The opening document establishes an inquiry, not a final causal finding.",
+      "domain": "Robotics and physical AI",
+      "tags": [
+        "robotics",
+        "physical AI",
+        "autonomous vehicles",
+        "transport",
+        "schools",
+        "United States"
+      ],
+      "useCaseTags": [
+        "robotics operations",
+        "public-space autonomy",
+        "transport safety"
+      ],
+      "tools": [
+        "Waymo 5th Generation ADS"
+      ],
+      "firstSeenAt": "2026-12-12T00:04:30Z",
+      "reportedAt": "2026-11-06",
+      "inquiryOpenedAt": "2026-11-06",
+      "occurrenceDateStatus": "This is an inquiry date, not the dates of all reported events",
+      "lastVerifiedAt": "2026-12-12T00:04:30Z",
+      "reviewDue": "2026-12-14T06:00:00+10:30",
+      "status": "monitoring",
+      "statusReason": "The opening record remains a watchpoint; current investigation outcome has not been verified.",
+      "evidenceStatus": "uncertain",
+      "confidence": "moderate",
+      "confidenceReason": "High confidence that the inquiry was opened; current remedy effectiveness and the broader implication remain unresolved here.",
+      "severity": "severe",
+      "severityBasis": "Potential physical-safety consequence requiring review; this is not a claim of severe harm having occurred in this record.",
+      "breadth": "isolated",
+      "operationalRelevance": "potential",
+      "urgent": true,
+      "action": "If relevant to your fleet or safety work, check the current regulator record and obtain evidence that the remedy handles the affected scenario.",
+      "known": [
+        "The recall query was opened on 6 November 2026.",
+        "Its subject is the effectiveness of recall 25E084's remedy."
+      ],
+      "unknown": [
+        "A current closure or final causal finding.",
+        "Whether later changes resolve the reported behaviour.",
+        "Applicability to other vehicles, robots or operating environments."
+      ],
+      "actions": [
+        {
+          "id": "nhtsa-check-remedy-evidence",
+          "title": "Check the regulator outcome and remedy evidence",
+          "ownerRole": "Fleet safety lead or robotics assurance reviewer",
+          "verification": "Link the latest official finding and applicable scenario-test evidence; record unresolved gaps before accepting the remedy.",
+          "status": "suggested",
+          "appliesWhen": "Your work involves the affected system or assessment of public-space autonomy."
+        }
+      ],
+      "intervention": "Ask who can halt the affected operation and what triggers intervention.",
+      "fallback": "Define a safe alternative for the affected use case before resuming it.",
+      "correction": "Update this record when a dated official finding or correction is verified; preserve the earlier assessment and its uncertainty.",
+      "sources": [
+        {
+          "id": "nhtsa-rq26006-open-resume",
+          "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf",
+          "title": "Recall Query RQ26006: opening resume",
+          "publisher": "NHTSA Office of Defects Investigation",
+          "publishedAt": "2026-11-06",
+          "publicationDateBasis": "Date opened on the official document; a separate web-posting time is not supplied",
+          "retrievedAt": "2026-12-12T00:04:30Z",
+          "lineageId": "nhtsa-rq26006",
+          "sourceType": "primary-regulator-record",
+          "supports": [
+            "inquiry opening",
+            "reported post-remedy concern"
+          ]
+        }
+      ]
+    }
+  ],
+  "excludedFromIncidentCount": [
+    "Regulatory changes without a separately evidenced incident",
+    "Product launches and design reviews without evidenced harm or a documented hazard",
+    "Duplicate reporting of an existing event or an upstream incident database record",
+    "Vulnerability scores without an evidenced incident or an applicable documented hazard"
+  ],
+  "assessmentId": "9e214b5b1fe55875",
+  "history": [
+    {
+      "id": "9e214b5b1fe55875",
+      "assessedAt": "2026-12-12T00:04:30Z",
+      "previousTier": null,
+      "tier": 3,
+      "label": "Moderate",
+      "confidence": "moderate",
+      "coverage": "partial",
+      "ruleVersion": "dop-threat-v1",
+      "reason": "Verified material pressure within the monitored scope.",
+      "driverIds": [
+        "acsc-ai-ost-pattern-2026-12-03"
+      ]
+    }
+  ]
+}
