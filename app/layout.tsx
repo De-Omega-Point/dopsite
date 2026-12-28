@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "De-Omega-Point | Engineering Humanity Forward",
-  description: "Human-value centric intelligence and space technologies engineered for humanity's future.",
+  title: "De-Omega-Point | Homepage Audits, Apps & AI Safety",
+  description: "Get a free headline rewrite or an A$99 homepage audit for your small business. Explore De-Omega-Point apps and AI safety research.",
   other: {
     "codex-preview": "development",
   },

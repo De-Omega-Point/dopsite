@@ -65,18 +65,12 @@ export default function Home() {
         <div className="hero-backdrop" aria-hidden="true" />
         <div className="hero-grid" aria-hidden="true" />
         <div className="hero-copy">
-          <p className="eyebrow"><span /> Technology company + digital product platform</p>
-          <h1 id="hero-title">
-            Ideas for the future.<br />
-            Tools for <em>right now.</em>
-          </h1>
+          <p className="eyebrow"><span /> Adelaide · Digital products and services</p>
+          <h1 id="hero-title">Homepage audits <br/>for <em>small business.</em></h1>
           <p className="hero-intro">
-            We build local-first apps, publish AI safety analysis and explore how light and matter could shape future technologies. One principle guides our work: technology should serve people and keep them in control.
+            We help small businesses explain what they sell. Get a free homepage headline rewrite or an A$99 review with three practical fixes. Explore our apps, AI safety research and space projects below.
           </p>
-          <div className="hero-actions">
-            <a className="button primary" href="https://de-omega-point.com/apps/">Explore apps &amp; products <span aria-hidden="true">↓</span></a>
-            <a className="text-link" href="#mission">Discover the company <span aria-hidden="true">↗</span></a>
-          </div>
+          <div className="hero-actions"><a className="button primary" href="/ai-visibility/">Get a free rewrite ↗</a> <a className="text-link" href="https://de-omega-point.com/apps/">Explore apps ↗</a></div>
         </div>
         <div className="hero-status" aria-label="Company focus">
           <span>Adelaide, Earth</span>
@@ -162,37 +156,37 @@ export default function Home() {
         <div className="commerce-copy">
           <div className="commerce-label">
             <span className="commerce-signal" aria-hidden="true" />
-            <strong>AI COMMERCE / AUSTRALIAN SMBS</strong>
-            <span>Free diagnostic</span>
+            <strong>SMALL BUSINESS</strong>
+            <span>Free headline rewrite</span>
           </div>
-          <h2 id="visibility-title">Will AI recommend <em>your business</em>—or quietly send buyers elsewhere?</h2>
-          <p className="commerce-lede">See whether your website gives AI systems enough evidence to understand, trust and recommend you when customers are ready to buy.</p>
-          <ul className="commerce-benefits" aria-label="What the free AI commerce check includes">
-            <li><span>01</span>Live website signals</li>
-            <li><span>02</span>Competitor readiness</li>
-            <li><span>03</span>Ranked action plan</li>
+          <h2 id="visibility-title">Can a visitor tell <em>what you sell?</em></h2>
+          <p className="commerce-lede">Send your homepage for a free headline rewrite. For A$99, we also compare an AI summary with your offer and send a written review of one page by email. <a href="/ai-visibility/sample/"><u>Read a sample report</u></a>.</p>
+          <ul className="commerce-benefits" aria-label="What the A$99 review includes">
+            <li><span>01</span>AI summary check</li>
+            <li><span>02</span>Three priority fixes</li>
+            <li><span>03</span>New button copy</li>
           </ul>
           <div className="commerce-actions">
-            <p>Free · About 20 seconds · No login</p>
+            <a className="button primary" href="/ai-visibility/#request">View A$99 audit ↗</a><a className="text-link" href="/ai-visibility/#check">Free self-check ↓</a>
           </div>
         </div>
 
-        <div className="commerce-console" aria-label="The diagnostic checks four AI commerce readiness areas">
+        <div className="commerce-console" aria-label="Four questions to ask about your homepage">
           <div className="commerce-console-head">
-            <span>AI readiness scan</span>
-            <strong><i aria-hidden="true" /> Live signals</strong>
+            <span>Homepage checklist</span>
+            <strong><i aria-hidden="true" /> Self-check</strong>
           </div>
           <div className="commerce-orbit" aria-hidden="true">
             <span>4</span>
-            <small>core signals</small>
+            <small>questions</small>
           </div>
           <ol className="commerce-scan-list">
-            <li><span>01</span><div><strong>Understanding</strong><small>Who you are and what you sell</small></div><b>Scan</b></li>
-            <li><span>02</span><div><strong>Trust</strong><small>Evidence that supports your claims</small></div><b>Scan</b></li>
-            <li><span>03</span><div><strong>Commerce</strong><small>Products, pricing and local relevance</small></div><b>Scan</b></li>
-            <li><span>04</span><div><strong>Conversion</strong><small>A clear path from answer to action</small></div><b>Scan</b></li>
+            <li><span>01</span><div><strong>Service</strong><small>Does your headline name the service?</small></div></li>
+            <li><span>02</span><div><strong>Audience</strong><small>Who do you help and where?</small></div></li>
+            <li><span>03</span><div><strong>Proof</strong><small>Can visitors see an example?</small></div></li>
+            <li><span>04</span><div><strong>Enquiry</strong><small>Is it clear how to get in touch?</small></div></li>
           </ol>
-          <div className="commerce-console-foot"><span>Public website signals only</span><strong>Measured, not guessed</strong></div>
+          <div className="commerce-console-foot"><span>Free self-check</span><strong>No sign-up</strong></div>
         </div>
       </section>
 

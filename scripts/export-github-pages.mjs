@@ -90,7 +90,7 @@ try {
   await writeFile(path.join(projectRoot, ".nojekyll"), "");
 
   const homepage = await readFile(path.join(projectRoot, "index.html"), "utf8");
-  if (!homepage.includes("De-Omega-Point | Engineering Humanity Forward")) {
+  if (!homepage.includes("De-Omega-Point | Homepage Audits, Apps")) {
     throw new Error("The exported homepage is not the De-Omega-Point site.");
   }
   if (homepage.includes("/dopsite/assets/")) {

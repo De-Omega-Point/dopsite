@@ -17,7 +17,7 @@ header,footer{padding:24px 0;font-size:14px;flex-wrap:wrap}
 header{border-bottom:1px solid var(--edge)}
 header a{font-weight:650;text-decoration:none;color:white}
 a,summary{color:var(--mint);text-underline-offset:4px;overflow-wrap:anywhere}
-section{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:center;padding:clamp(40px,7vw,92px) 0;border-bottom:1px solid var(--edge)}
+section[hidden]{display:none}section{display:grid;grid-template-columns:1.2fr 1fr;gap:7%;align-items:center;padding:clamp(40px,7vw,92px) 0;border-bottom:1px solid var(--edge)}
 h1,h2,h3,p{margin:0 0 20px}
 h1,h2{letter-spacing:-.05em;line-height:1.07;text-wrap:balance}
 h1{font-size:clamp(40px,5vw,68px)}
@@ -34,6 +34,10 @@ input{width:21px;height:21px;flex:none;accent-color:var(--mint)}
 output{display:block;margin-top:15px;color:var(--mint);font-weight:600}
 li{margin:12px 0}ul{padding-left:20px}summary{cursor:pointer;padding:12px 0}
 @media(max-width:780px){section{grid-template-columns:1fr;gap:32px}header{font-size:13px}}
+#draft label{display:block;border:0;padding:6px 0}
+#draft input,select,textarea{display:block;font:inherit;font-size:16px;padding:10px;width:100%;height:auto;background:#080f1b;color:white;border:1px solid #567281;border-radius:6px}
+textarea{resize:vertical}button{border:0;font:inherit;cursor:pointer}
+section>*{min-width:0}a:focus-visible,button:focus-visible{outline:3px solid white;outline-offset:4px}
 </style>
 </head>
 <body>
@@ -43,9 +47,9 @@ li{margin:12px 0}ul{padding-left:20px}summary{cursor:pointer;padding:12px 0}
 <div><p class="k">AI visibility · Homepage audit</p>
 <h1>Can customers tell <span>what you do?</span></h1>
 <p>Send us your homepage. We’ll rewrite your headline for free so visitors can see what you offer and who you help. You’ll also get a short explanation of what changed.</p>
-<a class="cta" href="mailto:deomegapoint@gmail.com?subject=Free%20headline%20rewrite&amp;body=Website%3A%20%0D%0AMain%20service%3A%20%0D%0AIdeal%20customer%3A%20">Get my free rewrite ↗</a>
-<small>One per business. No card or purchase required.<br>Email your link and ideal customer to <a href="mailto:deomegapoint@gmail.com">deomegapoint@gmail.com</a>.</small></div>
-<article><p class="k">Free self-check</p><h3>Tick what you can find on your homepage.</h3>
+<a class="cta" href="mailto:deomegapoint@gmail.com?subject=Free%20headline%20rewrite&amp;body=Website%3A%20%0D%0AMain%20service%3A%20%0D%0AIdeal%20customer%3A%20">Email for a free rewrite ↗</a>
+<small>Prefer webmail? <a href="#draft">Prepare a request</a>.<br>One per business. No card or purchase required.<br>Email your link and ideal customer to <a href="mailto:deomegapoint@gmail.com">deomegapoint@gmail.com</a>.</small></div>
+<article id="check"><p class="k">Free self-check</p><h3>Tick what you can find on your homepage.</h3>
 <label><input type="checkbox" data-tip="Name the service in your headline.">A specific service in the headline</label>
 <label><input type="checkbox" data-tip="Say who you help and where you work.">A customer type or service area</label>
 <label><input type="checkbox" data-tip="Show a real example of completed work.">A review or example of your work</label>
@@ -64,15 +68,73 @@ li{margin:12px 0}ul{padding-left:20px}summary{cursor:pointer;padding:12px 0}
 <div><p class="k">Manual review · One homepage</p>
 <h2>Homepage audit <span>· A$99</span></h2>
 <ul><li>An AI summary checked against your offer</li><li>Three prioritised fixes with examples from your page</li><li>A rewritten headline and suggested enquiry button</li></ul>
-<p>You receive a written report by email. Website changes and ongoing monitoring are separate.</p></div>
+<p>You receive a written report by email. Website changes and ongoing monitoring are separate.</p>
+<p><a href="/ai-visibility/sample/">Read a complete sample audit ↗</a><small>Fictional photography business · No sign-up</small></p></div>
 <article><h3>One payment. No subscription.</h3>
 <p>Include your public website link, main service and ideal customer. We’ll confirm the delivery date and payment instructions before you decide.</p>
-<a class="cta" href="mailto:deomegapoint@gmail.com?subject=A%2499%20homepage%20audit%20request&amp;body=Website%3A%20%0D%0AMain%20service%3A%20%0D%0AIdeal%20customer%3A%20">Request my A$99 audit ↗</a>
-<small>Review and send in your email app. No charge to enquire. If it doesn’t open, email <a href="mailto:deomegapoint@gmail.com">deomegapoint@gmail.com</a>. Please leave out passwords and customer data.</small></article>
+<a class="cta" href="mailto:deomegapoint@gmail.com?subject=A%2499%20homepage%20audit%20request&amp;body=Website%3A%20%0D%0AMain%20service%3A%20%0D%0AIdeal%20customer%3A%20">Email for my A$99 audit ↗</a>
+<small>Prefer webmail? <a href="#draft" id="paid">Prepare an audit request</a>.<br>Review and send in your email app. No charge to enquire. If it doesn’t open, email <a href="mailto:deomegapoint@gmail.com">deomegapoint@gmail.com</a>. Please leave out passwords and customer data.</small></article>
 </section>
+<section id="draft" hidden>
+<div><p class="k">For webmail users</p><h2>Prepare your request</h2>
+<p>Choose your service and enter your public business details. Your answers stay on this device until you send the email yourself.</p>
+<p>For a paid review, we’ll agree on a delivery date and payment by email before work begins. You’ll receive your report in the same thread.</p></div>
+<article><form id="brief">
+<label>Service<select id="service"><option>Free headline rewrite</option><option>A$99 homepage audit request</option></select></label>
+<label>Public homepage<input id="url" placeholder="example.com.au" required maxlength="300"></label>
+<label>Main service<input id="offer" pattern=".*\S.*" required maxlength="120"></label>
+<label>Ideal customer<input id="audience" pattern=".*\S.*" required maxlength="120"></label>
+<button class="cta">Preview email</button></form>
+<div id="preview" hidden><label>Copy this into your email app<textarea rows="7" id="message" readonly></textarea></label>
+<button type="button" class="cta" id="copy">Copy request</button>
+<small role="status" id="notice"></small></div>
+<small>Send to deomegapoint@gmail.com. This page does not send email or take payment.</small></article></section>
 </main>
 <footer>© De-Omega-Point <a href="/">Back to the main site</a></footer>
 <script>
+const byId = id => document.getElementById(id);
+byId('draft').hidden = false;
+const form = byId('brief');
+const preview = byId('preview');
+const message = byId('message');
+const notice = byId('notice');
+const resetDraft = () => {
+  preview.hidden = true;
+  byId('url').setCustomValidity('');
+  notice.textContent = '';
+};
+form.addEventListener('input', resetDraft);
+document.querySelectorAll('a[href="#draft"]').forEach(link => link.addEventListener('click', () => {
+  byId('service').selectedIndex = link.id === 'paid' ? 1 : 0;
+  resetDraft();
+}));
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const field = byId('url');
+  const raw = field.value.trim();
+  let address;
+  try {
+    address = new URL(/^https?:\/\//i.test(raw) ? raw : 'https://' + raw);
+    if (!/^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(address.hostname) || address.username || address.password || address.search || address.hash) throw Error();
+  } catch {
+    field.setCustomValidity('Enter a public website like example.com.au without login details, query strings or fragments.');
+    field.reportValidity();
+    return;
+  }
+  message.value = [byId('service').value, '', 'Website: ' + address.href, 'Main service: ' + byId('offer').value.trim(), 'Ideal customer: ' + byId('audience').value.trim()].join('\n');
+  preview.hidden = false;
+  notice.textContent = 'Draft ready. Copy and send it to the address below.';
+  message.focus();
+});
+byId('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(message.value);
+    notice.textContent = 'Copied. Paste into your email and send it to the address below.';
+  } catch {
+    message.select();
+    notice.textContent = 'Text selected. Use Copy, then paste into your email.';
+  }
+});
 const checks = [...document.querySelectorAll('input[type=checkbox]')];
 function update() {
   const missing = checks.filter(item => !item.checked);
