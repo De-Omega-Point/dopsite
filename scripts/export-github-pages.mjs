@@ -32,7 +32,7 @@ function rewriteHtml(html) {
     .replaceAll("/assets/", `${basePath}/assets/`)
     .replaceAll("/workspace/sites/de-omega-point/.vinext/fonts/geist-8ac0455e797f/", `${basePath}/assets/fonts/`)
     .replaceAll("/workspace/sites/de-omega-point/.vinext/fonts/geist-mono-00e989178794/", `${basePath}/assets/fonts/`)
-    .replaceAll('href="/ai-visibility"', `href="${fullApplication}/ai-visibility"`)
+    .replaceAll('href="/ai-visibility"', `href="${basePath}/ai-visibility/"`)
     .replaceAll('href="/admin"', `href="${fullApplication}/admin"`)
     .replaceAll('href="/platform"', `href="${basePath}/platform/"`)
     .replaceAll('href="/#', `href="${basePath}/#`)

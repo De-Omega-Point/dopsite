@@ -350,7 +350,7 @@ export default function Home() {
           Get early access to our first original digital products—or talk with us
           about building a consequential human-value system.
         </p>
-        <a className="button primary" href="mailto:hello@de-omega-point.com?subject=De-Omega-Point%20early%20access">
+        <p><a href="/ai-visibility/" style={{ color: "inherit", textDecoration: "underline" }}>Get a free homepage headline rewrite ↗</a></p><a className="button primary" href="mailto:hello@de-omega-point.com?subject=De-Omega-Point%20early%20access">
           Join the launch list <span aria-hidden="true">↗</span>
         </a>
       </section>
