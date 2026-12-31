@@ -16,7 +16,7 @@ export function createAssessmentSnapshot(register, previousTier = null) {
     confidence: threat.confidence,
     coverage: register.coverage.status,
     ruleVersion: register.ruleVersion,
-    reason: assessment.drivers?.map(driver => driver.reason ?? driver.rationale ?? driver.title ?? driver.id).filter(Boolean).join(' ') || 'Reviewed register assessment; see the evidence and published rules.',
+    reason: [...new Set(assessment.drivers?.map(driver => driver.reason ?? driver.rationale ?? driver.title ?? driver.id).filter(Boolean))].join(' ') || 'Reviewed register assessment; see the evidence and published rules.',
     driverIds: assessment.driverIds ?? [],
   };
 }

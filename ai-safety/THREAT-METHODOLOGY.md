@@ -28,13 +28,13 @@ The pilot's seeded tier-3 driver is the cited ACSC advisory, classified as verif
 - **Severity and breadth** are stated classification judgements. A hazard may warrant urgent review because of its possible consequences without proving those consequences occurred.
 - **Source publication, occurrence, discovery and review dates** are distinct. Unknown occurrence dates remain unknown. Date-only publication values do not imply an exact publication time.
 
-The current register has two records, not two independently confirmed incidents: an agency-reported campaign pattern and a regulator inquiry. It is a small pilot sample, not a census. Robotics and human-agency coverage are incomplete. Laws, policy changes, product announcements and design reviews belong in editorial context unless there is a separately evidenced incident or hazard.
+The initial register contained two records: an agency-reported campaign pattern and a regulator inquiry. It is a small pilot sample, not a census. Robotics and human-agency coverage are incomplete. Laws, policy changes, product announcements and design reviews belong in editorial context unless there is a separately evidenced incident or hazard.
 
 ## Source health and freshness
 
-At preparation, the ACSC advisory and NHTSA inquiry document were checked in this research session. The AI Incident Database, OECD monitor and CISA KEV are listed as prospective discovery/enrichment sources and are **not connected**. No automated collection or continuous monitoring is claimed.
+At initial preparation, the ACSC advisory and NHTSA inquiry document were checked in this research session. The AI Incident Database, OECD monitor and CISA KEV are listed as prospective discovery/enrichment sources and are **not connected**. No automated collection or continuous monitoring is claimed.
 
-`coverage.expectedSources` counts the five named source families in this pilot; `checkedSources` counts those actually checked. Their ratio is not a global coverage percentage. Partial coverage can support a qualified level 3 when positive evidence exists; it cannot establish that no threat exists. A failed fetch is an outage of evidence collection, not evidence of safety.
+`coverage.expectedSources` counts the named source families in the register at each review; `checkedSources` counts those actually checked. Their ratio is not a global coverage percentage. Partial coverage can support a qualified level 3 when positive evidence exists; it cannot establish that no threat exists. A failed fetch is an outage of evidence collection, not evidence of safety.
 
 `reviewDue` is the explicit freshness boundary. The initial checkpoint is **Monday 14 December 2026, 06:00 Australia/Adelaide**, aligned to the existing edition cadence. This field creates no job and promises no unattended publication. Once overdue, preserve the last defensible assessment with a prominent stale/review-required state. Do not reset its timestamp merely by rebuilding the page.
 
@@ -63,7 +63,18 @@ An operator's action checklist records their own response. It cannot change the 
 
 Keep concise original summaries and attribution links, not copies of full articles. The AI Incident Database offers weekly snapshots, while its current read API requires a logged-in account. Its data licence covers specified collections and excludes report text; check the applicable terms before integrating or distributing data. MIT's AI Incident Tracker uses AIID data, so those two services are not independent corroboration. CISA KEV supplies vulnerability evidence and must not be relabelled as a global AI-risk score.
 
+## 31 December 2026 review
+
+The pilot retained Level 3 with moderate confidence. Three records support a material response. The Australian and Singapore advisories document AI-enabled misuse. Google reported code theft in a test environment. Neither the number of records nor the number of news articles establishes severe, widespread consequences. Google and Alphabet count as one source family. No escalation approval was recorded.
+
+The school-bus remedy inquiry RQ26006 stays on the urgent evidence list. The [separate recall 26E087](https://static.nhtsa.gov/odi/rcl/2026/RCAK-26E087-9613.pdf) concerns hand gestures. It does not establish the outcome of RQ26006. The workplace robotics guidance and the service restoration report are context. The desktop privacy report still requires primary evidence for classification.
+
+The register records four checked source families of seven. Three discovery or enrichment feeds remain unconnected. Check the dated register for later reviews.
+
 ## Primary references
+
+- [Singapore joint advisory](https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex)
+- [Google disclosure](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) and [Alphabet filing](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm)
 
 - [ASD's ACSC: AI-enabled offensive security advisory](https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools)
 - [NHTSA: RQ26006 opening record](https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf)
