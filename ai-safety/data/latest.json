@@ -3,7 +3,7 @@
   "edition": {
     "number": 25,
     "publishedAt": "2026-12-31T13:59:24+10:30",
-    "lastUpdatedAt": "2026-12-31T14:37:16+10:30",
+    "lastUpdatedAt": "2026-12-31T15:01:17+10:30",
     "scheduledFor": "2026-12-31T06:00:00+10:30",
     "displayDate": "Published 31 December 2026",
     "deck": "AI safety · Robotics · Human agency",
@@ -90,7 +90,7 @@
   },
   "report": {
     "title": "What happens when AI code leaves its safeguards behind?",
-    "standfirst": "Year-end intelligence · Five cases across model security, cyber incidents, robotics, privacy and service recovery.",
+    "standfirst": "Year-end intelligence · Five lead cases across model security, cyber incidents, robotics, privacy and service recovery.",
     "intro": "A safeguard can disappear when software moves, a person changes roles or a service fails. Across these cases, ask who can still intervene and what evidence would show that the intervention worked.",
     "sections": [
       {
@@ -181,6 +181,27 @@
       "title": "LMS service interruption and restoration update, 08:35 EST",
       "date": "28 December 2026",
       "url": "https://status.blackboard.com/"
+    },
+    {
+      "id": "ubtech",
+      "publisher": "Xinhua",
+      "date": "27 December 2026",
+      "title": "Inside UBTECH’s Liuzhou factory",
+      "url": "https://english.news.cn/20261227/8bde1f2751a945e5a615a09bef405acc/c.html"
+    },
+    {
+      "id": "curiosity",
+      "publisher": "NASA",
+      "date": "23 December 2026",
+      "title": "Curiosity sets a Mars surface mission record",
+      "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/"
+    },
+    {
+      "id": "spot-veho",
+      "publisher": "Boston Dynamics",
+      "date": "15 December 2026",
+      "title": "Boston Dynamics and Veho announce a delivery pilot",
+      "url": "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/"
     }
   ],
   "voices": [
@@ -222,10 +243,10 @@
     "note": "Selected public reports through 31 December. The desktop story uses secondary reporting. The 31 December incident review retained Moderate (3/5) with moderate confidence and all seven monitored source families checked in a selective review. The Australian and Singapore advisories and the Google disclosure support material concern. The Waymo school-bus inquiry remains an urgent watch item outside the rating. See Threat levels for the next review and current status."
   },
   "roboticsAssessment": {
-    "scope": "Industrial humanoid robots in South Korea",
+    "scope": "Workplace humanoids, space robotics and autonomous delivery",
     "assessedAt": "2026-12-31",
-    "status": "Workplace guidance",
-    "methodologyNote": "No global trend inferred.",
+    "status": "Workplace guidance, production, field operations and a pilot",
+    "methodologyNote": "This December roundup distinguishes manufacturing milestones, operating records and pilot claims. Each safety question applies to the setting described.",
     "entries": [
       {
         "id": "ROB25-01",
@@ -241,6 +262,51 @@
             "url": "https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497"
           }
         ]
+      },
+      {
+        "id": "ROB25-02",
+        "title": "UBTECH builds its 5,000th industrial humanoid",
+        "affectedGroup": "Factory workers and supervisors",
+        "finding": "Xinhua reports that UBTECH reached the milestone on 26 December in Liuzhou, China. Robots have helped assemble other robots at the factory since September.",
+        "evidenceStatus": "Xinhua",
+        "controlGap": "The production count leaves a key question open. How many hours have these robots worked alongside people, and how often did someone intervene?",
+        "nextVerification": "Ask operators which tasks they can pause and who authorises a restart after a fault.",
+        "sources": [
+          {
+            "title": "Inside UBTECH’s Liuzhou factory",
+            "url": "https://english.news.cn/20261227/8bde1f2751a945e5a615a09bef405acc/c.html"
+          }
+        ]
+      },
+      {
+        "id": "ROB25-03",
+        "title": "Curiosity sets a Mars endurance record with an ageing robotic arm",
+        "affectedGroup": "Rover operators and mission planners",
+        "finding": "On its 5,112th Martian day, Curiosity passed Opportunity’s record for surface operations. For a new self-portrait, the rover moved its arm to capture 57 images with a camera mounted at the tip.",
+        "evidenceStatus": "NASA",
+        "controlGap": "The arm relies on brakes to control movement. To limit wear, engineers have reserved most arm movements for science, leaving five years between self-portraits.",
+        "nextVerification": "The mission team decides which observations justify using the arm. What should a robot defer when a part is wearing out and repairs are out of reach?",
+        "sources": [
+          {
+            "title": "Curiosity sets a Mars surface mission record",
+            "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/"
+          }
+        ]
+      },
+      {
+        "id": "ROB25-04",
+        "title": "Spot tests the walk from delivery van to front door",
+        "affectedGroup": "Drivers, residents and passers-by",
+        "finding": "Boston Dynamics and Veho say a Boston-area pilot is testing whether their four-legged robot can carry parcels to the door while the driver makes another delivery. The companies expect this could reduce lifting for drivers.",
+        "evidenceStatus": "Boston Dynamics",
+        "controlGap": "The announcement gives no intervention rate. A useful test is how often Spot stops safely when a child, pet or obstacle crosses its path.",
+        "nextVerification": "If the driver is at another door, who can halt the robot and take over the delivery?",
+        "sources": [
+          {
+            "title": "Boston Dynamics and Veho announce a delivery pilot",
+            "url": "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/"
+          }
+        ]
       }
     ],
     "news": [
@@ -254,6 +320,48 @@
           {
             "title": "Humanoid robot safety guidance for industrial workplaces",
             "url": "https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497"
+          }
+        ]
+      },
+      {
+        "label": "Industrial humanoids",
+        "title": "UBTECH builds its 5,000th industrial humanoid",
+        "what": "Xinhua reports that UBTECH reached the milestone on 26 December in Liuzhou, China. Robots have helped assemble other robots at the factory since September.",
+        "date": "27 December 2026",
+        "safety": "The production count leaves a key question open. How many hours have these robots worked alongside people, and how often did someone intervene?",
+        "agency": "Ask operators which tasks they can pause and who authorises a restart after a fault.",
+        "sources": [
+          {
+            "title": "Inside UBTECH’s Liuzhou factory",
+            "url": "https://english.news.cn/20261227/8bde1f2751a945e5a615a09bef405acc/c.html"
+          }
+        ]
+      },
+      {
+        "label": "Space robotics",
+        "title": "Curiosity sets a Mars endurance record with an ageing robotic arm",
+        "what": "On its 5,112th Martian day, Curiosity passed Opportunity’s record for surface operations. For a new self-portrait, the rover moved its arm to capture 57 images with a camera mounted at the tip.",
+        "date": "23 December 2026",
+        "safety": "The arm relies on brakes to control movement. To limit wear, engineers have reserved most arm movements for science, leaving five years between self-portraits.",
+        "agency": "The mission team decides which observations justify using the arm. What should a robot defer when a part is wearing out and repairs are out of reach?",
+        "sources": [
+          {
+            "title": "Curiosity sets a Mars surface mission record",
+            "url": "https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/"
+          }
+        ]
+      },
+      {
+        "label": "Physical AI · Delivery pilot",
+        "title": "Spot tests the walk from delivery van to front door",
+        "what": "Boston Dynamics and Veho say a Boston-area pilot is testing whether their four-legged robot can carry parcels to the door while the driver makes another delivery. The companies expect this could reduce lifting for drivers.",
+        "date": "15 December 2026",
+        "safety": "The announcement gives no intervention rate. A useful test is how often Spot stops safely when a child, pet or obstacle crosses its path.",
+        "agency": "If the driver is at another door, who can halt the robot and take over the delivery?",
+        "sources": [
+          {
+            "title": "Boston Dynamics and Veho announce a delivery pilot",
+            "url": "https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/"
           }
         ]
       }
@@ -323,7 +431,7 @@
     "previousEdition": "archive/edition-24/",
     "scoreStatus": "31 December review under dop-threat-v1. Moderate (3/5), moderate confidence, all seven monitored source families checked in a selective review. No global score.",
     "releasePreparedAt": "2026-12-31T13:59:24+10:30",
-    "editorialStatus": "Edition 25, updated with the 31 December incident assessment.",
+    "editorialStatus": "Edition 25 includes the 31 December incident assessment and four December robotics stories.",
     "publicationStatus": "Publication receipts tracked independently.",
     "publicUrl": "https://de-omega-point.com/ai-safety/",
     "mirrorStatus": "Publication receipt tracked independently.",
