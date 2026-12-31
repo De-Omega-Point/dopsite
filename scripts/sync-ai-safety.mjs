@@ -4,7 +4,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {isDeepStrictEqual} from 'node:util';
 import {elements,escapeHTML as e,syncBindings,auditBindings} from './ai-safety-html.mjs';
-import {renderPanels,renderSources,renderEditorial,renderReportSources} from '../ai-safety/panels.mjs';
+import {renderBrief, renderPanels,renderSources,renderEditorial,renderReportSources} from '../ai-safety/panels.mjs';
 import {validateRegister} from '../ai-safety/threat-model.mjs';
 import {renderThreatPanel} from '../ai-safety/threat-panel.mjs';
 import {applyThreatAssessment} from '../ai-safety/threat-state.mjs';
@@ -41,6 +41,7 @@ if(!oldHistory.some(entry=>entry.id===assessmentId)){
  register.history=[...oldHistory,createAssessmentSnapshot(register,previous?.tier??null)];
 }
 const data=applyThreatAssessment(JSON.parse(originalFeed),register,{now:register.assessedAt});
+html=html.replace(/<!-- BRIEF:START -->[\s\S]*?<!-- BRIEF:END -->/,()=> '<!-- BRIEF:START -->'+renderBrief(register,data.threat,'Last verified')+'<!-- BRIEF:END -->');
 const sourceSection=elements(html).find(n=>n.attrs.id==='sources');
 if(!sourceSection)throw Error('Missing evidence ledger');
 const list=elements(html).find(n=>n.tag==='ol'&&n.start>sourceSection.start&&n.end<sourceSection.end);

@@ -8,7 +8,7 @@ import { verifyReview } from "./threat-coverage.mjs";
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { auditBindings } from "./ai-safety-html.mjs";
-import { renderPanels, renderEditorial, renderReportSources } from "../ai-safety/panels.mjs";
+import { renderBrief, renderPanels, renderEditorial, renderReportSources } from "../ai-safety/panels.mjs";
 import { validateRegister } from "../ai-safety/threat-model.mjs";
 import { renderThreatPanel } from "../ai-safety/threat-panel.mjs";
 import { threatPresentation } from "../ai-safety/threat-state.mjs";
@@ -108,6 +108,7 @@ function checkThreatState(data, evidence, page, where) {
   assert(panel && panel[1] === renderThreatPanel(evidence, { now: evidence.assessedAt }), where + ' static threat panel differs from evidence.');
   const embedded = page.match(/<script type="application\/json" id="threat-register">([\s\S]*?)<\/script>/);
   assert(embedded && isDeepStrictEqual(JSON.parse(embedded[1]), evidence), where + ' cached assessment differs from the register.');
+  assert(page.includes('<!-- BRIEF:START -->'+renderBrief(evidence,data.threat,'Last verified')+'<!-- BRIEF:END -->'),where+' assessment summary out of sync');
   const snapshot = evidence.history?.at(-1);
   assert(assessmentIdentity(evidence) === evidence.assessmentId, where + ' assessment identifier does not match the evidence.');
   assert(isDeepStrictEqual(snapshot, createAssessmentSnapshot(evidence, evidence.history?.at(-2)?.tier ?? null)), where + ' assessment history differs from the current evidence and decision.');

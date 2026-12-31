@@ -1,4 +1,4 @@
-import { renderPanels, renderSources, renderEditorial, renderReportSources } from "./panels.mjs";
+import { renderBrief, renderPanels, renderSources, renderEditorial, renderReportSources } from "./panels.mjs?v=simplified-1";
 import { validateRegister } from "./threat-model.mjs";
 import { applyThreatAssessment, threatPresentation, selectRegisterUpdate } from "./threat-state.mjs";
 import { mountThreatPanel } from "./threat-panel.js";
@@ -20,6 +20,8 @@ function updateThreatView() {
   if (threatController) threatController.update(threatRegister, options);
   else threatController = mountThreatPanel(threatRegister, options);
   const { threat, metric, confidenceMetric } = threatPresentation(threatRegister, options);
+  const brief = document.querySelector('aside.risk');
+  if (brief) brief.innerHTML = renderBrief(threatRegister, threat, metric.trend);
   for (const [prefix, value] of [['threat', threat], ['metrics.0', metric], ['metrics.4', confidenceMetric]]) {
     for (const [key, text] of Object.entries(value)) {
       document.querySelectorAll(`[data-bind="${prefix}.${key}"]`).forEach(node => { node.textContent = String(text ?? ''); });
@@ -181,3 +183,26 @@ if (copyButton) {
 
 document.querySelector("#printButton")?.addEventListener("click", function () { window.print(); });
 
+
+// Restore deep links to chapters inside the compact reading layout.
+function revealChapter(hash) {
+  const target=document.getElementById(hash.slice(1));
+  if (!target) return;
+  let changed=false;
+  for(let el=target;el;el=el.parentElement) {
+    if(el.tagName==='DETAILS' && !el.open){el.open=true;changed=true;}
+  }
+  if(changed) target.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',()=>revealChapter(location.hash));
+document.addEventListener('click',event=>{
+  const link=event.target.closest('a[href^="#"]');
+  if(link) revealChapter(link.hash);
+});
+revealChapter(location.hash);
+let printRows=[];
+window.addEventListener('beforeprint',()=>{
+  printRows=[...document.querySelectorAll('details.row:not([open])')];
+  for(const row of printRows)row.open=true;
+});
+window.addEventListener('afterprint',()=>{for(const row of printRows)row.open=false;});
