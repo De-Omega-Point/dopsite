@@ -4,11 +4,12 @@
  * Read-only: it never fabricates an edition, alters scores or republishes old news.
  * Usage: node scripts/verify-ai-safety.mjs [local|public]
  */
-import { verifyReview } from "./threat-coverage.mjs";
+import { createHash } from "node:crypto";
+import { verifyPerspectives, verifyReview } from "./threat-coverage.mjs";
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { auditBindings } from "./ai-safety-html.mjs";
-import { renderBrief, renderPanels, renderEditorial, renderReportSources } from "../ai-safety/panels.mjs";
+import { renderPerspectives, renderBrief, renderPanels, renderEditorial, renderReportSources } from "../ai-safety/panels.mjs";
 import { validateRegister } from "../ai-safety/threat-model.mjs";
 import { renderThreatPanel } from "../ai-safety/threat-panel.mjs";
 import { threatPresentation } from "../ai-safety/threat-state.mjs";
@@ -69,6 +70,8 @@ function checkEdition(data, where, html) {
     ...html.matchAll(/<(?:a)\b[^>]*data-(?:metric|story)-index="[^"]+"[^>]*href="#([^"]+)"/g)]) {
     assert(html.includes('id="' + m[1] + '"'), "dashboard/story anchor #" + m[1] + " is broken.");
   }
+  verifyPerspectives(data,new Date(data.edition.lastUpdatedAt));
+  assert(html.includes('href="#perspectives"') && html.includes('<!-- PERSPECTIVES:START -->'+renderPerspectives(data)+'<!-- PERSPECTIVES:END -->'),where+' perspectives or report link out of sync');
   const bindingErrors = auditBindings(html, data);
   assert(bindingErrors.length === 0, where + ": " + bindingErrors.join("; "));
   if (data.roboticsAssessment || data.humanAgencyTracker) {
@@ -115,6 +118,9 @@ function checkThreatState(data, evidence, page, where) {
   assert(new Set(evidence.history.map(entry => entry.id)).size === evidence.history.length, where + ' duplicate assessment history identifiers.');
 }
 
+const approved = await readFile(new URL('../ai-safety/outlook-2027/index.html',import.meta.url),'utf8');
+const digest = createHash('sha256').update(approved).digest('hex');
+assert(digest==='cb9fd9869499292c7d22197d70be3f9f7dc3e7dc5545cc6d56615e29a5428aa8','Approved Outlook changed');
 const baseline = checkEdition(local, "Repository", html);
 checkThreatState(local, register, html, 'Repository');
 console.log("Local AI Safety edition valid:", JSON.stringify(baseline));
@@ -135,7 +141,14 @@ assert(url.protocol === "https:", "Public URL must use HTTPS.");
 const remoteFeed = new URL("data/latest.json?gate=" + Date.now(), url);
 const remoteHtml = new URL("?gate=" + Date.now(), url);
 const remoteRegister = new URL('data/incident-register.json?gate=' + Date.now(), url);
-const [feedResponse, pageResponse, registerResponse] = await Promise.all([get(remoteFeed), get(remoteHtml), get(remoteRegister)]);
+const reportURL = new URL('outlook-2027/',url);
+const [feedResponse, pageResponse, registerResponse, reportResponse] = await Promise.all([get(remoteFeed), get(remoteHtml), get(remoteRegister), get(reportURL)]);
+// Compare the article bytes, excluding only the mirror's injected CDN challenge.
+let report = await reportResponse.text();
+if(url.hostname.endsWith('.chatgpt.site') && report!==approved) {
+  report=report.replace(/<script>\(function\(\)(?=[^]*?\/cdn-cgi\/challenge-platform\/)(?:(?!<\/script>)[\s\S])*<\/script>\s*/,'');
+}
+assert(report===approved,'Public 2027 Outlook differs from approved report');
 const remote = await feedResponse.json();
 const page = await pageResponse.text();
 const remoteEvidence = await registerResponse.json();
@@ -148,6 +161,7 @@ assert(remote.edition.number === local.edition.number, "Public JSON edition numb
 assert(remote.lead.headline === local.lead.headline, "Public lead headline differs from approved repository feed.");
 assert(page.includes('"datePublished": "' + baseline.published + '"'), "Public HTML metadata is out of sync.");
 assert(page.includes(local.edition.displayDate), "Public HTML date fallback is out of sync.");
+console.log('Verified DΩP Perspectives & Forecasts',verifyPerspectives(remote),reportURL.href,digest);
 console.log("Adelaide incident review:", verifyReview(remoteEvidence));
 console.log("PASS: public AI Safety edition " + baseline.edition + " (" + baseline.published + ") matches verified repository content.");
 console.log("Note: this tests publication and internal anchor references, NOT external source uptime or a separate Sites mirror.");

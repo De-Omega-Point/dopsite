@@ -3,7 +3,7 @@
   "edition": {
     "number": 25,
     "publishedAt": "2026-12-31T13:59:24+10:30",
-    "lastUpdatedAt": "2026-12-31T15:01:17+10:30",
+    "lastUpdatedAt": "2026-12-31T15:32:03+10:30",
     "scheduledFor": "2026-12-31T06:00:00+10:30",
     "displayDate": "Published 31 December 2026",
     "deck": "AI safety · Robotics · Human agency",
@@ -438,5 +438,46 @@
     "sourceLedgerVerifiedAt": "2026-12-31",
     "officialLogo": "Existing official brand mark retained; no new external artwork.",
     "docs": "Website edition; independent publication receipts are tracked outside this payload."
+  },
+  "perspectives": {
+    "edition": 25,
+    "reviewedAt": "2026-12-31T15:32:03+10:30",
+    "headline": "When the robot walks away, who is still in control?",
+    "analysis": "One driver. Two doorsteps. If the robot needs help while the driver is busy, who has time to intervene? We would test two simultaneous requests before expanding a fleet. The second response tells us how much human control people actually have.",
+    "forecasts": [
+      {
+        "title": "Delivery robots will meet the supervision test",
+        "horizon": "June 2027",
+        "confidence": "Moderate",
+        "forecast": "We expect at least one parcel operator to explain publicly how a driver or remote team takes over a failed doorstep delivery.",
+        "signal": "Who responds, how long it takes and what the robot does while waiting. A rollout announcement alone leaves this forecast unconfirmed.",
+        "review": "The Boston-area pilot puts a driver and robot on parallel deliveries. The announcement leaves the handover time open.",
+        "sourceIds": [
+          "spot-veho"
+        ]
+      },
+      {
+        "title": "Factory buyers will ask for hours as well as units",
+        "horizon": "December 2027",
+        "confidence": "Moderate",
+        "forecast": "We expect at least two industrial humanoid operators to report working hours alongside interventions, downtime or failed tasks.",
+        "signal": "Operator records that pair hours with outcomes. Shipment totals or selected demonstrations alone would mean a missed forecast.",
+        "review": "UBTECH’s production milestone counts machines built. It leaves the number of hours between interventions unknown.",
+        "sourceIds": [
+          "ubtech"
+        ]
+      },
+      {
+        "title": "The loss of a connection will become a buying question",
+        "horizon": "December 2027",
+        "confidence": "Lower",
+        "forecast": "We expect at least one public Australian space or defence procurement or trial report to specify what an autonomous system does when contact is lost and who can authorise its return to service.",
+        "signal": "A published requirement or test covering both decisions. Public reporting may be incomplete.",
+        "review": "NASA’s account of conserving Curiosity’s arm brakes illustrates remote operating constraints. It offers context only. The Australian forecast remains open.",
+        "sourceIds": [
+          "curiosity"
+        ]
+      }
+    ]
   }
 }

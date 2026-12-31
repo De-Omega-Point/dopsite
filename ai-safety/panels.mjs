@@ -43,3 +43,21 @@ export function renderBrief(register, threat, trend) {
  <p role="status">${e(trend)} · Selected public reports. Global prevalence remains unknown.</p>
  <a href="#threat-levels">What drives the rating? ↓</a>`;
 }
+
+export function renderPerspectives(data) {
+ const p=data.perspectives;
+ const date=new Intl.DateTimeFormat('en-AU',{timeZone:'Australia/Adelaide',dateStyle:'medium'});
+ const forecasts=p.forecasts.map(f=>{
+   const refs=f.sourceIds.map(id=>data.sources.find(s=>s.id===id));
+   if(!refs.length || refs.some(s=>!s || !link(s)))throw Error('Forecast needs a linked source');
+   return `<details class="row"><summary><span><small>${e(f.horizon)} · ${e(f.confidence)} confidence</small>${e(f.title)}</span></summary>
+   <div class="copy"><p>${e(f.forecast)}</p><p><b>What we’ll watch</b> · ${e(f.signal)}</p>
+   <p><b>Evidence</b> · ${e(f.review)}</p>${refs.map(link).join(' · ')}</div></details>`;
+ }).join('');
+ return `<section class="block perspectives" id="perspectives" aria-labelledby="perspectives-title">
+ <h2 id="perspectives-title">DΩP Perspectives &amp; Forecasts</h2>
+ <div class="grid"><div><small>Our view · Edition ${e(p.edition)} · <time datetime="${e(p.reviewedAt)}">${e(date.format(new Date(p.reviewedAt)))}</time></small>
+ <h3>${e(p.headline)}</h3><p>${e(p.analysis)}</p>
+ <a class="source" href="outlook-2027/">Read the 2027 Outlook ↗</a></div>
+ <div><small>Forecasts · Editorial judgement</small>${forecasts}</div></div></section>`;
+}
