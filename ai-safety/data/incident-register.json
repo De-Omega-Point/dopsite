@@ -7,37 +7,37 @@
     "label": "Monitored global AI incidents",
     "description": "A limited, evidence-linked watch of AI-enabled cyber misuse and physical AI safety. This is not a measurement of all worldwide AI harm or a finding about any visitor's own systems."
   },
-  "assessedAt": "2026-12-12T00:04:30Z",
-  "reviewDue": "2026-12-14T06:00:00+10:30",
-  "reviewDueNote": "Review checkpoint aligned with the existing Monday edition. This timestamp does not create or prove an unattended research or publishing job.",
+  "assessedAt": "2026-12-31T14:22:35+10:30",
+  "reviewDue": "2027-01-04T06:00:00+10:30",
+  "reviewDueNote": "Next Monday editorial checkpoint in Adelaide. Fresh evidence review is required before renewal.",
   "coverage": {
     "status": "partial",
-    "lastCheckedAt": "2026-12-12T00:04:30Z",
-    "expectedSources": 5,
-    "checkedSources": 2,
-    "note": "Two primary-source families were checked during this research session. Three listed discovery/enrichment sources are not connected. These counts describe this register's source list, not the proportion of global incidents detected. No unattended feed ingestion is operating."
+    "lastCheckedAt": "2026-12-31T03:51:55Z",
+    "expectedSources": 7,
+    "checkedSources": 4,
+    "note": "Four of seven source families reviewed. Australian and Singapore advisories describe patterns. Google and Alphabet count as one source family. Three discovery services remain unconnected. Global prevalence is unknown."
   },
   "provenance": {
-    "preparationMode": "Assistant source review during this session",
+    "preparationMode": "Assistant review of public primary sources on 31 December 2026 under dop-threat-v1",
     "humanReviewStatus": "No named human approval recorded",
-    "retrievedAt": "2026-12-12T00:04:30Z",
+    "retrievedAt": "2026-12-31T03:51:55Z",
     "datePolicy": "Source publication dates use date-only ISO values when no time is given. firstSeenAt is entry into this register; lastVerifiedAt is this source check. Neither is an incident occurrence date.",
-    "countingNote": "Two monitored records: one reported campaign pattern and one regulator inquiry. This is not a count of two independently confirmed incidents or a global incident-frequency estimate."
+    "countingNote": "Two national advisory records, one model-security incident and one unresolved hazard. These are not four confirmed independent events. No common attacker is inferred."
   },
   "feeds": [
     {
       "id": "acsc",
       "name": "ASD's Australian Cyber Security Centre",
-      "url": "https://www.cyber.gov.au/alerts-and-advisories",
+      "url": "https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools",
       "mode": "manual-review",
       "status": "manually-reviewed",
       "integrationStatus": "not-connected",
-      "lastCheckedAt": "2026-12-12T00:04:30Z",
-      "lastSuccessfulCheckAt": "2026-12-12T00:04:30Z",
+      "lastCheckedAt": "2026-12-31T03:51:55Z",
+      "lastSuccessfulCheckAt": "2026-12-31T03:51:55Z",
       "checkedSourceIds": [
         "acsc-ai-ost-2026-12-03"
       ],
-      "note": "The cited advisory and alerts listing were opened in this session. This is a source check, not continuous incident monitoring or confirmation that every listed advisory was assessed."
+      "note": "Rechecked the 3 December advisory. It documents intrusions, without establishing the current condition of individual organisations."
     },
     {
       "id": "nhtsa",
@@ -46,12 +46,41 @@
       "mode": "manual-review",
       "status": "manually-reviewed",
       "integrationStatus": "not-connected",
-      "lastCheckedAt": "2026-12-12T00:04:30Z",
-      "lastSuccessfulCheckAt": "2026-12-12T00:04:30Z",
+      "lastCheckedAt": "2026-12-31T03:51:55Z",
+      "lastSuccessfulCheckAt": "2026-12-31T03:51:55Z",
       "checkedSourceIds": [
         "nhtsa-rq26006-open-resume"
       ],
-      "note": "The inquiry-opening document was checked. A current closure or final finding has not been verified."
+      "note": "Rechecked the RQ26006 opening record. No final finding on recall 25E084 was verified in this review."
+    },
+    {
+      "id": "sg",
+      "name": "Singapore Police Force and Cyber Security Agency",
+      "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex",
+      "mode": "manual-review",
+      "status": "manually-reviewed",
+      "integrationStatus": "not-connected",
+      "lastCheckedAt": "2026-12-31T03:51:55Z",
+      "lastSuccessfulCheckAt": "2026-12-31T03:51:55Z",
+      "checkedSourceIds": [
+        "sg-2026-12-27"
+      ],
+      "note": "Joint statement counted once. Individual victim outcomes remain unverified."
+    },
+    {
+      "id": "google",
+      "name": "Google and Alphabet",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "mode": "manual-review",
+      "status": "manually-reviewed",
+      "integrationStatus": "not-connected",
+      "lastCheckedAt": "2026-12-31T03:51:55Z",
+      "lastSuccessfulCheckAt": "2026-12-31T03:51:55Z",
+      "checkedSourceIds": [
+        "google-2026-12-29",
+        "sec-2026-12-29"
+      ],
+      "note": "Company statement and regulatory filing share a single corporate source. No independent forensic conclusion inferred."
     },
     {
       "id": "aiid",
@@ -117,8 +146,8 @@
       "firstSeenAt": "2026-12-12T00:04:30Z",
       "reportedAt": "2026-12-03",
       "occurrenceDateStatus": "Individual occurrence dates are not disclosed in the cited account",
-      "lastVerifiedAt": "2026-12-12T00:04:30Z",
-      "reviewDue": "2026-12-14T06:00:00+10:30",
+      "lastVerifiedAt": "2026-12-31T03:51:55Z",
+      "reviewDue": "2027-01-04T06:00:00+10:30",
       "status": "monitoring",
       "statusReason": "An observed pattern under review; this does not assert that the unnamed victims remain compromised.",
       "evidenceStatus": "verified",
@@ -174,8 +203,8 @@
           "title": "Recent experiences of AI-enabled offensive security tools",
           "publisher": "ASD's Australian Cyber Security Centre",
           "publishedAt": "2026-12-03",
-          "sourceReviewedAt": "2026-12-03",
-          "retrievedAt": "2026-12-12T00:04:30Z",
+          "sourceReviewedAt": "2026-12-31",
+          "retrievedAt": "2026-12-31T03:51:55Z",
           "lineageId": "asds-acsc-ai-ost-advisory-2026-12-03",
           "sourceType": "primary-agency-advisory",
           "supports": [
@@ -183,7 +212,8 @@
             "organisational defensive response"
           ]
         }
-      ]
+      ],
+      "severityBasis": "The advisory describes rapid compromise affecting multiple organisations. The public evidence reviewed does not establish widespread severe operational consequences."
     },
     {
       "id": "nhtsa-waymo-rq26006",
@@ -211,10 +241,10 @@
       "reportedAt": "2026-11-06",
       "inquiryOpenedAt": "2026-11-06",
       "occurrenceDateStatus": "This is an inquiry date, not the dates of all reported events",
-      "lastVerifiedAt": "2026-12-12T00:04:30Z",
-      "reviewDue": "2026-12-14T06:00:00+10:30",
+      "lastVerifiedAt": "2026-12-31T03:51:55Z",
+      "reviewDue": "2027-01-04T06:00:00+10:30",
       "status": "monitoring",
-      "statusReason": "The opening record remains a watchpoint; current investigation outcome has not been verified.",
+      "statusReason": "The inquiry is documented. Effectiveness of the school-bus remedy remains uncertain. The separate hand-gesture recall 26E087 does not resolve this question.",
       "evidenceStatus": "uncertain",
       "confidence": "moderate",
       "confidenceReason": "High confidence that the inquiry was opened; current remedy effectiveness and the broader implication remain unresolved here.",
@@ -254,12 +284,168 @@
           "publisher": "NHTSA Office of Defects Investigation",
           "publishedAt": "2026-11-06",
           "publicationDateBasis": "Date opened on the official document; a separate web-posting time is not supplied",
-          "retrievedAt": "2026-12-12T00:04:30Z",
+          "retrievedAt": "2026-12-31T03:51:55Z",
           "lineageId": "nhtsa-rq26006",
           "sourceType": "primary-regulator-record",
           "supports": [
             "inquiry opening",
             "reported post-remedy concern"
+          ],
+          "sourceReviewedAt": "2026-12-31"
+        }
+      ]
+    },
+    {
+      "id": "sg-spf-csa-2026-12-27",
+      "recordType": "advisory",
+      "title": "Singapore authorities confirm AI tool use in breaches",
+      "summary": "The joint advisory confirms that AI-enabled tools were involved in breaches at organisations in Singapore. The advisory does not establish a connection to Google.",
+      "domain": "AI-enabled cyber misuse",
+      "tags": [
+        "Singapore",
+        "AI agents",
+        "identity",
+        "organisations"
+      ],
+      "useCaseTags": [
+        "cloud administration",
+        "business operations"
+      ],
+      "tools": [],
+      "firstSeenAt": "2026-12-31T03:51:55Z",
+      "reportedAt": "2026-12-27",
+      "occurrenceDateStatus": "Individual occurrence dates not established",
+      "lastVerifiedAt": "2026-12-31T03:51:55Z",
+      "reviewDue": "2027-01-04T06:00:00+10:30",
+      "status": "monitoring",
+      "statusReason": "The extent of recovery for each affected organisation remains unclear.",
+      "evidenceStatus": "verified",
+      "confidence": "moderate",
+      "confidenceReason": "The primary disclosure supports the limited claim. Independent case details and downstream effects remain uncertain.",
+      "severity": "material",
+      "severityBasis": "Confirmed breaches warrant checks. The advisory does not quantify severe disruption or establish the degree of autonomy.",
+      "breadth": "multiple-organisations",
+      "operationalRelevance": "confirmed",
+      "relevanceBasis": "Directly relevant to monitored AI risk. No exposure of a particular visitor is assumed.",
+      "known": [
+        "Authorities identified AI-enabled tools across multiple organisations."
+      ],
+      "unknown": [
+        "The extent of recovery for each affected organisation remains unclear.",
+        "How much of each incident was automated."
+      ],
+      "action": "Verify who can suspend agent access",
+      "actions": [
+        {
+          "id": "sg-spf-csa-2026-12-27-review",
+          "title": "Verify who can suspend agent access",
+          "ownerRole": "Identity administrator",
+          "verification": "Record the authorised reviewer and evidence from a controlled access review.",
+          "status": "suggested",
+          "appliesWhen": "Cloud administration is part of your work."
+        }
+      ],
+      "intervention": "An authorised administrator should be able to suspend affected integrations.",
+      "fallback": "Keep a human approval route available during suspension.",
+      "correction": "Record new primary findings with dates and retain the original evidence for review.",
+      "sources": [
+        {
+          "id": "sg-2026-12-27",
+          "title": "Joint advisory on AI-enabled tools in breaches",
+          "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex",
+          "publisher": "Singapore Police Force and Cyber Security Agency",
+          "publishedAt": "2026-12-27",
+          "sourceReviewedAt": "2026-12-31",
+          "retrievedAt": "2026-12-31T03:51:55Z",
+          "lineageId": "spf-csa-2026-12-27",
+          "sourceType": "primary-agency-advisory",
+          "supports": [
+            "Use of AI-enabled tools in organisational breaches"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "google-gemini-test-2026-12-24",
+      "recordType": "incident",
+      "title": "Google reports theft of Gemini code",
+      "summary": "Google disclosed that an intruder copied code associated with two Gemini models from a testing environment on 24–25 December. Alphabet and Google describe the same event.",
+      "domain": "AI model security",
+      "tags": [
+        "AI models",
+        "cloud",
+        "testing",
+        "software teams"
+      ],
+      "useCaseTags": [
+        "AI development",
+        "cloud administration"
+      ],
+      "tools": [],
+      "firstSeenAt": "2026-12-31T03:51:55Z",
+      "reportedAt": "2026-12-29",
+      "occurrenceDateStatus": "24–25 December 2026, disclosed on 29 December",
+      "lastVerifiedAt": "2026-12-31T03:51:55Z",
+      "reviewDue": "2027-01-04T06:00:00+10:30",
+      "status": "monitoring",
+      "statusReason": "Independent confirmation of containment and the exact assets copied remain outstanding.",
+      "evidenceStatus": "verified",
+      "confidence": "moderate",
+      "confidenceReason": "The primary disclosure supports the limited claim. Independent case details and downstream effects remain uncertain.",
+      "severity": "material",
+      "severityBasis": "Unauthorised copying is a material loss of control. The reviewed evidence identifies one corporate environment and no confirmed broader operational impact.",
+      "breadth": "isolated",
+      "operationalRelevance": "confirmed",
+      "relevanceBasis": "Directly relevant to monitored AI risk. No exposure of a particular visitor is assumed.",
+      "known": [
+        "Google reported blocking access.",
+        "Google reported no signs of model tampering or unauthorised access to customer, user or training data."
+      ],
+      "unknown": [
+        "Independent confirmation of containment and the exact assets copied remain outstanding.",
+        "The disclosures do not establish that model weights were taken."
+      ],
+      "action": "Review custody of model assets in testing",
+      "actions": [
+        {
+          "id": "google-gemini-test-2026-12-24-review",
+          "title": "Review custody of model assets in testing",
+          "ownerRole": "AI platform owner",
+          "verification": "Match each approved asset to a custodian and dated access review.",
+          "status": "suggested",
+          "appliesWhen": "Ai development is part of your work."
+        }
+      ],
+      "intervention": "Give a named reviewer authority to pause transfers when records disagree.",
+      "fallback": "Hold releases until a reviewer can verify asset provenance.",
+      "correction": "Record new primary findings with dates and retain the original evidence for review.",
+      "sources": [
+        {
+          "id": "google-2026-12-29",
+          "title": "Unauthorised access to a Gemini testing environment",
+          "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+          "publisher": "Google",
+          "publishedAt": "2026-12-29",
+          "sourceReviewedAt": "2026-12-31",
+          "retrievedAt": "2026-12-31T03:51:55Z",
+          "lineageId": "alphabet-google-dec-2026",
+          "sourceType": "primary-corporate-disclosure",
+          "supports": [
+            "Code copied, reported containment and limits"
+          ]
+        },
+        {
+          "id": "sec-2026-12-29",
+          "title": "Form 8-K disclosure of the Google intrusion",
+          "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+          "publisher": "Alphabet · US SEC",
+          "publishedAt": "2026-12-29",
+          "sourceReviewedAt": "2026-12-31",
+          "retrievedAt": "2026-12-31T03:51:55Z",
+          "lineageId": "alphabet-google-dec-2026",
+          "sourceType": "primary-corporate-disclosure",
+          "supports": [
+            "Alphabet filing on the testing environment intrusion"
           ]
         }
       ]
@@ -271,7 +457,7 @@
     "Duplicate reporting of an existing event or an upstream incident database record",
     "Vulnerability scores without an evidenced incident or an applicable documented hazard"
   ],
-  "assessmentId": "9e214b5b1fe55875",
+  "assessmentId": "198a7c3e2d7f391c",
   "history": [
     {
       "id": "9e214b5b1fe55875",
@@ -286,6 +472,29 @@
       "driverIds": [
         "acsc-ai-ost-pattern-2026-12-03"
       ]
+    },
+    {
+      "id": "198a7c3e2d7f391c",
+      "assessedAt": "2026-12-31T14:22:35+10:30",
+      "previousTier": 3,
+      "tier": 3,
+      "label": "Moderate",
+      "confidence": "moderate",
+      "coverage": "partial",
+      "ruleVersion": "dop-threat-v1",
+      "reason": "Verified material pressure within the monitored scope.",
+      "driverIds": [
+        "acsc-ai-ost-pattern-2026-12-03",
+        "google-gemini-test-2026-12-24",
+        "sg-spf-csa-2026-12-27"
+      ]
     }
-  ]
+  ],
+  "previousAssessment": {
+    "tier": 3,
+    "assessedAt": "2026-12-12T00:04:30Z",
+    "driverIds": [
+      "acsc-ai-ost-pattern-2026-12-03"
+    ]
+  }
 }

@@ -27,7 +27,7 @@ const review = (overrides = {}) => ({ reviewedAt: TIME, reviewedBy: 'Fixture rev
 const assess = (value, now = TIME) => assessRegister(value, { now });
 
 test('the real seed has a defensible scoped Moderate assessment and a separate uncertain inquiry', async () => {
-  const seed = JSON.parse(await readFile(new URL('../ai-safety/data/incident-register.json', import.meta.url), 'utf8'));
+  const seed = JSON.parse(await readFile(new URL('../ai-safety/archive/edition-24/incident-register.json', import.meta.url), 'utf8'));
   assert.deepEqual(validateRegister(seed), []);
   const result = assess(seed, seed.assessedAt);
   assert.equal(result.currentTier, 3);
@@ -281,4 +281,20 @@ test('local profile matching cannot modify the published assessment', () => {
 test('an unsupported rule version and invalid assessment clock fail visibly', () => {
   assert.equal(assess(register({ ruleVersion: 'unreviewed-rules-v99' })).state, 'invalid');
   assert.equal(assess(register(), 'invalid time').state, 'invalid');
+});
+
+test('published assessment preserves the original assessment and maps its drivers to reviewed evidence', async () => {
+  const current = JSON.parse(await readFile(new URL('../ai-safety/data/incident-register.json', import.meta.url), 'utf8'));
+  const initial = JSON.parse(await readFile(new URL('../ai-safety/archive/edition-24/incident-register.json', import.meta.url), 'utf8'));
+  assert.deepEqual(validateRegister(current), []);
+  assert.deepEqual(current.history.slice(0, initial.history.length), initial.history);
+  const result = assess(current, current.assessedAt);
+  assert.equal(result.state, 'current');
+  assert.deepEqual(result.driverIds, current.history.at(-1).driverIds);
+  assert.equal(current.coverage.expectedSources, current.feeds.length);
+  for (const driver of result.drivers) {
+    assert.equal(driver.evidenceStatus, 'verified');
+    assert.ok(driver.sources.some(source => current.feeds.some(f => f.checkedSourceIds?.includes(source.id))));
+  }
+  assert.equal(assess(current, new Date(Date.parse(current.reviewDue)+1000).toISOString()).freshness.overdue, true);
 });
