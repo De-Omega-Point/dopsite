@@ -7,20 +7,20 @@
     "label": "Monitored global AI incidents",
     "description": "A limited, evidence-linked watch of AI-enabled cyber misuse and physical AI safety. This is not a measurement of all worldwide AI harm or a finding about any visitor's own systems."
   },
-  "assessedAt": "2026-12-31T14:22:35+10:30",
+  "assessedAt": "2026-12-31T14:37:16+10:30",
   "reviewDue": "2027-01-04T06:00:00+10:30",
   "reviewDueNote": "Next Monday editorial checkpoint in Adelaide. Fresh evidence review is required before renewal.",
   "coverage": {
-    "status": "partial",
-    "lastCheckedAt": "2026-12-31T03:51:55Z",
+    "status": "healthy",
+    "lastCheckedAt": "2026-12-31T04:04:00Z",
     "expectedSources": 7,
-    "checkedSources": 4,
-    "note": "Four of seven source families reviewed. Australian and Singapore advisories describe patterns. Google and Alphabet count as one source family. Three discovery services remain unconnected. Global prevalence is unknown."
+    "checkedSources": 7,
+    "note": "All seven monitored source families checked. The review samples public records. Reports can overlap and global prevalence remains unknown."
   },
   "provenance": {
-    "preparationMode": "Assistant review of public primary sources on 31 December 2026 under dop-threat-v1",
+    "preparationMode": "Assistant review of primary records, selected AIID and OECD reports and a CISA watchlist check under dop-threat-v1",
     "humanReviewStatus": "No named human approval recorded",
-    "retrievedAt": "2026-12-31T03:51:55Z",
+    "retrievedAt": "2026-12-31T04:04:00Z",
     "datePolicy": "Source publication dates use date-only ISO values when no time is given. firstSeenAt is entry into this register; lastVerifiedAt is this source check. Neither is an incident occurrence date.",
     "countingNote": "Two national advisory records, one model-security incident and one unresolved hazard. These are not four confirmed independent events. No common attacker is inferred."
   },
@@ -32,8 +32,8 @@
       "mode": "manual-review",
       "status": "manually-reviewed",
       "integrationStatus": "not-connected",
-      "lastCheckedAt": "2026-12-31T03:51:55Z",
-      "lastSuccessfulCheckAt": "2026-12-31T03:51:55Z",
+      "lastCheckedAt": "2026-12-31T04:04:00Z",
+      "lastSuccessfulCheckAt": "2026-12-31T04:04:00Z",
       "checkedSourceIds": [
         "acsc-ai-ost-2026-12-03"
       ],
@@ -46,8 +46,8 @@
       "mode": "manual-review",
       "status": "manually-reviewed",
       "integrationStatus": "not-connected",
-      "lastCheckedAt": "2026-12-31T03:51:55Z",
-      "lastSuccessfulCheckAt": "2026-12-31T03:51:55Z",
+      "lastCheckedAt": "2026-12-31T04:04:00Z",
+      "lastSuccessfulCheckAt": "2026-12-31T04:04:00Z",
       "checkedSourceIds": [
         "nhtsa-rq26006-open-resume"
       ],
@@ -60,8 +60,8 @@
       "mode": "manual-review",
       "status": "manually-reviewed",
       "integrationStatus": "not-connected",
-      "lastCheckedAt": "2026-12-31T03:51:55Z",
-      "lastSuccessfulCheckAt": "2026-12-31T03:51:55Z",
+      "lastCheckedAt": "2026-12-31T04:04:00Z",
+      "lastSuccessfulCheckAt": "2026-12-31T04:04:00Z",
       "checkedSourceIds": [
         "sg-2026-12-27"
       ],
@@ -74,8 +74,8 @@
       "mode": "manual-review",
       "status": "manually-reviewed",
       "integrationStatus": "not-connected",
-      "lastCheckedAt": "2026-12-31T03:51:55Z",
-      "lastSuccessfulCheckAt": "2026-12-31T03:51:55Z",
+      "lastCheckedAt": "2026-12-31T04:04:00Z",
+      "lastSuccessfulCheckAt": "2026-12-31T04:04:00Z",
       "checkedSourceIds": [
         "google-2026-12-29",
         "sec-2026-12-29"
@@ -85,39 +85,47 @@
     {
       "id": "aiid",
       "name": "AI Incident Database",
-      "url": "https://incidentdatabase.ai/research/snapshots/",
-      "mode": "not-connected",
-      "status": "not-connected",
-      "integrationStatus": "not-connected",
-      "lastCheckedAt": null,
-      "lastSuccessfulCheckAt": null,
-      "checkedSourceIds": [],
+      "url": "https://incidentdatabase.ai/cite/1300/",
+      "mode": "manual-review",
+      "status": "manually-reviewed",
+      "integrationStatus": "on-demand",
+      "lastCheckedAt": "2026-12-31T04:03:44Z",
+      "lastSuccessfulCheckAt": "2026-12-31T04:03:44Z",
+      "checkedSourceIds": [
+        "AIID-1300"
+      ],
       "upstreamCadence": "Weekly snapshots",
-      "note": "A proposed discovery source. No snapshot has been ingested into this register; no completeness claim is made."
+      "note": "Incident 1300 describes earlier Texas school-bus reports. Related to the Waymo watch item. It does not settle the recall inquiry or add a rating driver."
     },
     {
       "id": "oecd-aim",
       "name": "OECD AI Incidents and Hazards Monitor",
-      "url": "https://oecd.ai/en/incidents-methodology",
-      "mode": "not-connected",
-      "status": "not-connected",
-      "integrationStatus": "not-connected",
-      "lastCheckedAt": null,
-      "lastSuccessfulCheckAt": null,
-      "checkedSourceIds": [],
-      "note": "A proposed discovery source. No supported ingestion interface or unattended connection has been established for this site."
+      "url": "https://oecd.ai/en/incidents/2025-10-21-06e5",
+      "mode": "manual-review",
+      "status": "manually-reviewed",
+      "integrationStatus": "on-demand",
+      "lastCheckedAt": "2026-12-31T04:03:45Z",
+      "lastSuccessfulCheckAt": "2026-12-31T04:03:45Z",
+      "checkedSourceIds": [
+        "2025-10-21-06e5",
+        "2026-12-24-933a"
+      ],
+      "note": "The Atlanta school-bus report overlaps the Waymo watch item. Also screened https://oecd.ai/en/incidents/2026-12-24-933a for follow-up. Neither report independently changes the rating."
     },
     {
       "id": "cisa-kev",
       "name": "CISA Known Exploited Vulnerabilities",
-      "url": "https://github.com/cisagov/kev-data",
-      "mode": "not-connected",
-      "status": "not-connected",
-      "integrationStatus": "not-connected",
-      "lastCheckedAt": null,
-      "lastSuccessfulCheckAt": null,
-      "checkedSourceIds": [],
-      "note": "A proposed vulnerability enrichment source. No catalogue has been imported or matched against an asset inventory."
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "mode": "network",
+      "status": "network-reviewed",
+      "integrationStatus": "on-demand",
+      "lastCheckedAt": "2026-12-31T04:03:42.098Z",
+      "lastSuccessfulCheckAt": "2026-12-31T04:03:42.098Z",
+      "checkedSourceIds": [
+        "CISA-KEV-2026.12.30"
+      ],
+      "note": "Checked 1,882 catalogue entries against Gemini, Waymo, Ollama, MLflow, PyTorch and vLLM. One MLflow name match. Exposure and an AI incident are both unconfirmed.",
+      "catalogueSha256": "5366a7d791b71dcb12d9b89432ff4c618ac70158e6c0521bcdf8cdcc527aa6fe"
     }
   ],
   "incidents": [
@@ -146,7 +154,7 @@
       "firstSeenAt": "2026-12-12T00:04:30Z",
       "reportedAt": "2026-12-03",
       "occurrenceDateStatus": "Individual occurrence dates are not disclosed in the cited account",
-      "lastVerifiedAt": "2026-12-31T03:51:55Z",
+      "lastVerifiedAt": "2026-12-31T04:04:00Z",
       "reviewDue": "2027-01-04T06:00:00+10:30",
       "status": "monitoring",
       "statusReason": "An observed pattern under review; this does not assert that the unnamed victims remain compromised.",
@@ -204,7 +212,7 @@
           "publisher": "ASD's Australian Cyber Security Centre",
           "publishedAt": "2026-12-03",
           "sourceReviewedAt": "2026-12-31",
-          "retrievedAt": "2026-12-31T03:51:55Z",
+          "retrievedAt": "2026-12-31T04:04:00Z",
           "lineageId": "asds-acsc-ai-ost-advisory-2026-12-03",
           "sourceType": "primary-agency-advisory",
           "supports": [
@@ -241,7 +249,7 @@
       "reportedAt": "2026-11-06",
       "inquiryOpenedAt": "2026-11-06",
       "occurrenceDateStatus": "This is an inquiry date, not the dates of all reported events",
-      "lastVerifiedAt": "2026-12-31T03:51:55Z",
+      "lastVerifiedAt": "2026-12-31T04:04:00Z",
       "reviewDue": "2027-01-04T06:00:00+10:30",
       "status": "monitoring",
       "statusReason": "The inquiry is documented. Effectiveness of the school-bus remedy remains uncertain. The separate hand-gesture recall 26E087 does not resolve this question.",
@@ -284,7 +292,7 @@
           "publisher": "NHTSA Office of Defects Investigation",
           "publishedAt": "2026-11-06",
           "publicationDateBasis": "Date opened on the official document; a separate web-posting time is not supplied",
-          "retrievedAt": "2026-12-31T03:51:55Z",
+          "retrievedAt": "2026-12-31T04:04:00Z",
           "lineageId": "nhtsa-rq26006",
           "sourceType": "primary-regulator-record",
           "supports": [
@@ -315,7 +323,7 @@
       "firstSeenAt": "2026-12-31T03:51:55Z",
       "reportedAt": "2026-12-27",
       "occurrenceDateStatus": "Individual occurrence dates not established",
-      "lastVerifiedAt": "2026-12-31T03:51:55Z",
+      "lastVerifiedAt": "2026-12-31T04:04:00Z",
       "reviewDue": "2027-01-04T06:00:00+10:30",
       "status": "monitoring",
       "statusReason": "The extent of recovery for each affected organisation remains unclear.",
@@ -356,7 +364,7 @@
           "publisher": "Singapore Police Force and Cyber Security Agency",
           "publishedAt": "2026-12-27",
           "sourceReviewedAt": "2026-12-31",
-          "retrievedAt": "2026-12-31T03:51:55Z",
+          "retrievedAt": "2026-12-31T04:04:00Z",
           "lineageId": "spf-csa-2026-12-27",
           "sourceType": "primary-agency-advisory",
           "supports": [
@@ -385,7 +393,7 @@
       "firstSeenAt": "2026-12-31T03:51:55Z",
       "reportedAt": "2026-12-29",
       "occurrenceDateStatus": "24–25 December 2026, disclosed on 29 December",
-      "lastVerifiedAt": "2026-12-31T03:51:55Z",
+      "lastVerifiedAt": "2026-12-31T04:04:00Z",
       "reviewDue": "2027-01-04T06:00:00+10:30",
       "status": "monitoring",
       "statusReason": "Independent confirmation of containment and the exact assets copied remain outstanding.",
@@ -427,7 +435,7 @@
           "publisher": "Google",
           "publishedAt": "2026-12-29",
           "sourceReviewedAt": "2026-12-31",
-          "retrievedAt": "2026-12-31T03:51:55Z",
+          "retrievedAt": "2026-12-31T04:04:00Z",
           "lineageId": "alphabet-google-dec-2026",
           "sourceType": "primary-corporate-disclosure",
           "supports": [
@@ -441,7 +449,7 @@
           "publisher": "Alphabet · US SEC",
           "publishedAt": "2026-12-29",
           "sourceReviewedAt": "2026-12-31",
-          "retrievedAt": "2026-12-31T03:51:55Z",
+          "retrievedAt": "2026-12-31T04:04:00Z",
           "lineageId": "alphabet-google-dec-2026",
           "sourceType": "primary-corporate-disclosure",
           "supports": [
@@ -457,7 +465,7 @@
     "Duplicate reporting of an existing event or an upstream incident database record",
     "Vulnerability scores without an evidenced incident or an applicable documented hazard"
   ],
-  "assessmentId": "198a7c3e2d7f391c",
+  "assessmentId": "205b38596189b0be",
   "history": [
     {
       "id": "9e214b5b1fe55875",
@@ -488,13 +496,31 @@
         "google-gemini-test-2026-12-24",
         "sg-spf-csa-2026-12-27"
       ]
+    },
+    {
+      "id": "205b38596189b0be",
+      "assessedAt": "2026-12-31T14:37:16+10:30",
+      "previousTier": 3,
+      "tier": 3,
+      "label": "Moderate",
+      "confidence": "moderate",
+      "coverage": "healthy",
+      "ruleVersion": "dop-threat-v1",
+      "reason": "Verified material pressure within the monitored scope.",
+      "driverIds": [
+        "acsc-ai-ost-pattern-2026-12-03",
+        "google-gemini-test-2026-12-24",
+        "sg-spf-csa-2026-12-27"
+      ]
     }
   ],
   "previousAssessment": {
     "tier": 3,
-    "assessedAt": "2026-12-12T00:04:30Z",
+    "assessedAt": "2026-12-31T14:22:35+10:30",
     "driverIds": [
-      "acsc-ai-ost-pattern-2026-12-03"
+      "acsc-ai-ost-pattern-2026-12-03",
+      "google-gemini-test-2026-12-24",
+      "sg-spf-csa-2026-12-27"
     ]
   }
 }

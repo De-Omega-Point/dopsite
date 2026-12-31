@@ -12,6 +12,9 @@ const main=process.env.AI_SAFETY_PUBLIC_URL||'https://de-omega-point.com/ai-safe
 if(new URL(main).origin===new URL(mirror).origin)throw new Error('Main and mirror must be different destinations.');
 const feed=await readFile(new URL('../ai-safety/data/latest.json',import.meta.url));
 const receipt={schemaVersion:1,checkedAt:new Date().toISOString(),edition:JSON.parse(feed).edition,feedSha256:createHash('sha256').update(feed).digest('hex'),destinations:{}};
+const register=await readFile(new URL("../ai-safety/data/incident-register.json",import.meta.url));
+const {assessmentId,assessedAt,reviewDue,coverage}=JSON.parse(register);
+receipt.review={assessmentId,assessedAt,reviewDue,coverage,registerSha256:createHash("sha256").update(register).digest("hex")};
 for(const [name,url] of Object.entries({main,mirror})){
  const result=spawnSync(process.execPath,['scripts/verify-ai-safety.mjs','public'],{cwd:root,encoding:'utf8',env:{...process.env,AI_SAFETY_PUBLIC_URL:url},timeout:60000,maxBuffer:1024*1024});
  const record={url,status:result.status===0?'verified':'failed',exitCode:result.status,output:(result.stdout||'')+(result.stderr||''),error:result.error?.message||null};
