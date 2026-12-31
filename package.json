@@ -16,6 +16,8 @@
     "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
     "export:github-pages": "node scripts/export-github-pages.mjs",
     "test:assurance": "node --test tests/ai-assurance-static.test.mjs",
+    "test:ai-safety-package": "node --test tests/ai-safety-package.test.mjs",
+    "preflight:ai-safety-package": "node scripts/check-ai-safety-package.mjs",
     "test:ai-safety": "node --test tests/ai-safety-publication.test.mjs && node scripts/verify-ai-safety.mjs local",
     "sync:ai-safety": "node scripts/sync-ai-safety.mjs",
     "test:threat": "node --test tests/threat-model.test.mjs tests/threat-panel.test.mjs tests/threat-integration.test.mjs tests/threat-signals.test.mjs",
