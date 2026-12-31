@@ -68,3 +68,23 @@ test('public method states the evidence limits without internal publishing notes
  assert(!/SIX-TIER DISPLAY PENDING VERIFICATION|authoritative version unavailable|No missing edition/i.test(html));
  assert.match(html,/href="archive\/edition-17\/">Edition 17 archive/);
 });
+
+test('compact edition links resolve and robotics stories remain expandable',()=>{
+ const nodes=elements(html);
+ for(const {attrs} of nodes.filter(n=>n.tag==='a'&&n.attrs.href?.startsWith('#')))
+   assert(nodes.some(n=>n.attrs.id===attrs.href.slice(1)),attrs.href);
+ assert.equal(nodes.filter(n=>n.tag==='details'&&n.attrs['data-report-index']!==undefined).length,5);
+ const news=renderPanels(feed).split('</section>')[0];
+ assert.equal((news.match(/<details class="row assessment-card"/g)||[]).length,feed.roboticsAssessment.news.length);
+ assert(!html.includes('agency-brief'));
+});
+test('compact assessment updates level, coverage, stale status and deadline together',async()=>{
+ const {renderBrief}=await import('../ai-safety/panels.mjs');
+ const register=JSON.parse(await readFile(new URL('../ai-safety/data/incident-register.json',import.meta.url)));
+ assert(html.includes(renderBrief(register,feed.threat,'Last verified')));
+ register.coverage.checkedSources=5;
+ register.reviewDue='2027-01-07T06:00:00+10:30';
+ const brief=renderBrief(register,{...feed.threat,currentTier:4,score:'4 / 5',currentLabel:'High'},'REVIEW OVERDUE');
+ assert.equal(brief.split('<i></i>').length-1,4);
+ for(const fragment of ['High','4 / 5','REVIEW OVERDUE','5 of 7','7 Jan 2027'])assert(brief.includes(fragment));
+});

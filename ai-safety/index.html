@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://de-omega-point.com/ai-safety/" />
   <link rel="icon" type="image/png" href="assets/official-mark.png" />
   <link rel="apple-touch-icon" href="assets/official-mark.png" />
-  <link rel="stylesheet" href="styles.css?v=20261208" />
+  <link rel="stylesheet" href="styles.css?v=simplified-1" />
   <title>AI Safety News | De-Omega-Point</title>
   <script type="application/ld+json">
 {
@@ -37,84 +37,57 @@
 }
 </script>
   <meta name="dop-deploy" content="edition-25-2026-12-31" />
-  <style>
-    @media (min-width:1051px){.edition-jump-links{display:flex;flex-wrap:wrap}}
-    .human-agency-guide {margin:20px 0 34px;padding:clamp(1rem,3vw,1.75rem);border:1px solid rgba(110,239,196,.38);border-radius:22px;background:linear-gradient(135deg,rgba(110,239,196,.08),rgba(101,223,247,.05));color:#e6f3fa;font-size:1rem;line-height:1.55;overflow-wrap:anywhere}
-    .human-agency-guide .guide-label {margin:0 0 .35rem;color:#6eefc4;font-size:.875rem;font-weight:800;letter-spacing:.075em;text-transform:uppercase}
-    .human-agency-guide h2 {margin:.15rem 0 .65rem;font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.15}
-    .human-agency-guide h3 {font-size:1.125rem;margin:0 0 .35rem}
-    .human-agency-guide p {margin:.4rem 0 .8rem;max-width:76ch}
-    .human-agency-guide ol {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;margin:1rem 0 1.25rem;padding-left:1.4rem}
-    .human-agency-guide li {padding:.75rem;background:rgba(0,0,0,.22);border-radius:.75rem}
-    .human-agency-guide li::marker {color:#6eefc4;font-weight:800}
-    .human-agency-guide li p {margin:0}
-    .human-agency-guide blockquote {margin:.5rem 0 1rem;padding:.7rem .9rem;border-left:3px solid #6eefc4;background:rgba(0,0,0,.22);max-width:74ch}
-    .human-agency-guide a {color:#9af8d9;text-decoration:underline;text-underline-offset:.18em}
-    .human-agency-guide a:focus-visible {outline:2px solid #9af8d9;outline-offset:3px}
-  </style>
-<style>.followup-band{margin-block:1.25rem 2rem}.followup-kicker{margin:0 0 .35rem;color:#6eefc4;font:800 .875rem/1.4 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}.followup-band .followup-card{display:block;min-height:0;max-width:70ch;padding:clamp(1rem,3vw,1.75rem);overflow-wrap:anywhere}.followup-card h3{margin:.4rem 0 .8rem;line-height:1.2;font-size:clamp(1.3rem,3vw,1.7rem)}.followup-card p{font-size:1rem;line-height:1.55;margin:.65rem 0}.followup-card .followup-date{font-size:.875rem}.followup-links{display:flex;gap:.25rem 1.15rem;flex-wrap:wrap;margin-top:.75rem}.followup-links a{display:inline-flex;align-items:center;min-height:44px;color:#9af8d9;text-decoration:underline;text-underline-offset:.2em}.followup-links a:focus-visible{outline:2px solid #9af8d9;outline-offset:3px}</style>
-  <style>
-    .intelligence-panels.threat-lead { grid-template-columns: minmax(0, 1fr); }
-    @media (min-width: 621px) { .intelligence-panels.focus-outlook { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .threat-panel .threat-assessment { margin-top: .8rem; padding: .65rem .75rem; border: 1px solid #7693a5; border-radius: .4rem; background: #142c3b; }
-    .threat-panel .threat-status { margin: 0; color: #f2f8fb; font-size: .95rem; line-height: 1.55; }
-    .threat-panel .threat-status strong { border: 1px solid #7693a5; border-radius: .3rem; margin-inline-start: .25rem; padding: .1em .45em; color: #f2f8fb; }
-    .threat-panel .threat-assessment > p + p { margin: .35rem 0 0; color: #d1dee4; line-height: 1.5; }
-    .threat-panel .threat-list > div { grid-template-columns: 2.25rem minmax(4.25rem, 5rem) minmax(0, 1fr); padding-inline-end: .3rem; }
-    .threat-panel .threat-list span { overflow-wrap: anywhere; }
-  </style>
   <link rel="stylesheet" href="threat-panel.css" />
 </head>
 <body>
-  <svg class="svg-library" aria-hidden="true">
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 20 5v6c0 5.1-3.4 9.4-8 11-4.6-1.6-8-5.9-8-11V5l8-3Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
-    <symbol id="i-bank" viewBox="0 0 24 24"><path d="M3 9h18M5 9v8M10 9v8M14 9v8M19 9v8M3 20h18M2 6l10-4 10 4H2Z"/></symbol>
-    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3 2.5 20h19L12 3Z"/><path d="M12 9v5M12 17.5h.01"/></symbol>
-    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20v-2.2A5.5 5.5 0 0 1 8 12.3a5.5 5.5 0 0 1 5.5 5.5V20M14 14.3a4.5 4.5 0 0 1 7.5 3.4V20"/></symbol>
-    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20V10h4v10M10 20V4h4v16M16 20v-7h4v7M2 20h20"/></symbol>
-    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M20.5 3.5C12 3.5 6 7 6 13c0 3 2 5.5 5.5 5.5 6 0 9-7 9-15Z"/><path d="M3.5 21c3-5.5 7.5-9 13.5-12"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 4 6.2 4 9s-1 5.8-4 9c-3-3.2-4-6.2-4-9s1-5.8 4-9Z"/></symbol>
-    <symbol id="i-gears" viewBox="0 0 24 24"><circle cx="9" cy="10" r="4"/><circle cx="17.5" cy="17" r="2.5"/><path d="M9 3v2M9 15v2M2 10h2M14 10h2M4 5l1.5 1.5M12.5 13.5 14 15M14 5l-1.5 1.5M5.5 13.5 4 15"/></symbol>
-    <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M8.3 8.5C5.7 5.8 2 7.6 2 12s3.7 6.2 6.3 3.5L15.7 8.5C18.3 5.8 22 7.6 22 12s-3.7 6.2-6.3 3.5L8.3 8.5Z"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
-    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M9.5 21h5M8.3 15.5A7 7 0 1 1 15.7 15.5c-.6.5-.7 1.2-.7 2H9c0-.8-.1-1.5-.7-2Z"/><path d="M12 6v5M9.5 9.5h5"/></symbol>
-    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16M15 7l5 5-5 5"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8M19 13v6H5V5h6"/></symbol>
-  </svg>
-
-  <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
-  <a class="skip-link" href="#front-page">Skip to AI Safety News</a>
-
-  <main>
-    <section class="front-page" id="front-page" aria-labelledby="page-title">
-      <header class="news-masthead">
-        <a class="brand-lockup" href="https://de-omega-point.com/" aria-label="De-Omega-Point home">
-          <span class="brand-emblem" aria-hidden="true"><img src="assets/official-mark.png" width="512" height="512" alt="" /></span>
-          <span>
-            <strong>DE-OMEGA-POINT</strong>
-            <small>Human-value-centric intelligence</small>
-            <em>Technology for a brighter, more human tomorrow.</em>
-          </span>
-        </a>
-        <div class="publication-lockup">
-          <strong id="page-title">AI SAFETY <span>NEWS</span></strong>
-          <small>Real insights. A safer tomorrow.</small>
-        </div>
-        <div class="brand-principles" aria-label="Brand principles">
-          <span>People</span><span>Planet</span><span>Progress</span><span>Together</span>
-        </div>
-      </header>
-
-      <div class="edition-strip">
-        <time data-bind="edition.displayDate" datetime="2026-12-31">Published 31 December 2026</time>
-        <span class="update-state"><i aria-hidden="true"></i><b id="editionStatus">Published edition</b></span>
-        <a href="https://de-omega-point.com/">de-omega-point.com</a>
-      </div>
-
-      <nav class="edition-jump-links" aria-label="Edition sections"><a href="archive/edition-24/">Edition 24 archive</a><a href="archive/edition-23/">Edition 23 archive</a><a href="archive/edition-22/">Edition 22 archive</a><a href="archive/edition-19/">Edition 19 archive</a><a href="archive/edition-17/">Edition 17 archive</a><a href="#report">Full report</a><a href="#human-agency-checklist">Human Agency Checklist</a><a href="/ai-assurance/">Free AI Agent Exposure Check</a><a href="#robotics-assessment">Robotics &amp; Physical AI</a><a href="#human-agency-tracker">Human agency</a><a href="#sources">Evidence ledger</a><a href="#method-story">Methodology</a></nav>
-
-      <section class="intelligence-panels threat-lead" aria-label="Threat levels">
-        <div class="intel-panel threat-panel" id="threat-levels" aria-labelledby="threat-levels-title">
+<header id="front-page"><div class="wrap"><nav><a class="brand" href="https://de-omega-point.com/"><img alt="" src="assets/official-mark.png"><span>De-Omega-Point<b>AI Safety Observatory</b></span></a><div><a href="#robotics-assessment">Robotics</a><a href="#report">Report</a><a href="#threat-levels">Threats</a><a href="#sources">Sources</a></div></nav>
+<div class="grid hero"><div><small>Edition <span data-bind="edition.number">25</span> · <time data-bind="edition.displayDate" datetime="2026-12-31">Published 31 December 2026</time></small>
+<h1 id="lead-headline" data-bind="lead.headline">What happens when AI code leaves its safeguards behind?</h1>
+<p data-bind="lead.summary">Google reported the theft of Gemini code from a test environment. Its disclosure raises a practical question for every team using AI. Which protections still work outside the usual service?</p>
+<a class="button" href="#capability-story">Read the lead story ↓</a>
+<span id="editionStatus">Published edition</span></div>
+<aside class="risk" aria-label="Incident threat assessment"><!-- BRIEF:START --><small>Incident threat assessment</small>
+ <div class="spread"><h2>Moderate</h2><b class="score">3 / 5</b></div>
+ <div class="scale" aria-hidden="true"><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i></div>
+ <div class="spread"><span>Sources checked</span><b>7 of 7</b></div>
+ <div class="spread"><span>Confidence</span><b>moderate</b></div>
+ <div class="spread"><span>Reviewed</span><b>31 Dec 2026</b></div>
+ <div class="spread"><span>Next review</span><b>4 Jan 2027, 6:00 am ACDT</b></div>
+ <p role="status">Last verified · Selected public reports. Global prevalence remains unknown.</p>
+ <a href="#threat-levels">What drives the rating? ↓</a><!-- BRIEF:END --></aside>
+</div></div></header>
+<main class="wrap">
+<div class="grid">
+<div id="editionAssessments"><!-- ASSESSMENTS:START --><section class="block" id="robotics-assessment" aria-labelledby="robotics-assessment-title"><h2 id="robotics-assessment-title">Robotics &amp; physical AI</h2><p><strong>News last checked:</strong> 31 December 2026</p><details class="row assessment-card"><summary><span><small>Robotics news · 29 December 2026</small>South Korea sets out workplace guidance for humanoid robots</span></summary><div class="copy"><p>Employers need to assess the tasks people and robots perform together.</p><p><strong>Safety:</strong> A written procedure does not demonstrate that staff can stop work safely.</p><p><strong>Human agency:</strong> Look for task-specific risk assessments and documented training.</p><p><strong>Sources:</strong> <a href="https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497" target="_blank" rel="noopener noreferrer">Humanoid robot safety guidance for industrial workplaces</a></p></div></details><details class="row assessment-card"><summary><span><small>Industrial humanoids · 27 December 2026</small>UBTECH builds its 5,000th industrial humanoid</span></summary><div class="copy"><p>Xinhua reports that UBTECH reached the milestone on 26 December in Liuzhou, China. Robots have helped assemble other robots at the factory since September.</p><p><strong>Safety:</strong> The production count leaves a key question open. How many hours have these robots worked alongside people, and how often did someone intervene?</p><p><strong>Human agency:</strong> Ask operators which tasks they can pause and who authorises a restart after a fault.</p><p><strong>Sources:</strong> <a href="https://english.news.cn/20261227/8bde1f2751a945e5a615a09bef405acc/c.html" target="_blank" rel="noopener noreferrer">Inside UBTECH’s Liuzhou factory</a></p></div></details><details class="row assessment-card"><summary><span><small>Space robotics · 23 December 2026</small>Curiosity sets a Mars endurance record with an ageing robotic arm</span></summary><div class="copy"><p>On its 5,112th Martian day, Curiosity passed Opportunity’s record for surface operations. For a new self-portrait, the rover moved its arm to capture 57 images with a camera mounted at the tip.</p><p><strong>Safety:</strong> The arm relies on brakes to control movement. To limit wear, engineers have reserved most arm movements for science, leaving five years between self-portraits.</p><p><strong>Human agency:</strong> The mission team decides which observations justify using the arm. What should a robot defer when a part is wearing out and repairs are out of reach?</p><p><strong>Sources:</strong> <a href="https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/" target="_blank" rel="noopener noreferrer">Curiosity sets a Mars surface mission record</a></p></div></details><details class="row assessment-card"><summary><span><small>Physical AI · Delivery pilot · 15 December 2026</small>Spot tests the walk from delivery van to front door</span></summary><div class="copy"><p>Boston Dynamics and Veho say a Boston-area pilot is testing whether their four-legged robot can carry parcels to the door while the driver makes another delivery. The companies expect this could reduce lifting for drivers.</p><p><strong>Safety:</strong> The announcement gives no intervention rate. A useful test is how often Spot stops safely when a child, pet or obstacle crosses its path.</p><p><strong>Human agency:</strong> If the driver is at another door, who can halt the robot and take over the delivery?</p><p><strong>Sources:</strong> <a href="https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/" target="_blank" rel="noopener noreferrer">Boston Dynamics and Veho announce a delivery pilot</a></p></div></details></section>
+<section class="block" id="human-agency-tracker" aria-labelledby="human-agency-tracker-title"><h2 id="human-agency-tracker-title">Human Agency Tracker</h2><details class="scope"><summary>Scope and evidence</summary><p><strong>CASE-SPECIFIC EVIDENCE; NO AGGREGATE SCORE</strong></p><p>Privacy and education service recovery</p><p>Assessed: 2026-12-31</p><p>Published commitments and individual outcomes are tracked separately.</p></details><details class="row assessment-card"><summary><span><small>People using Claude Desktop</small>Anthropic ends a Claude Desktop device check</span></summary><div class="copy"><p><strong>Case:</strong> AG25-01</p><p><strong>Affected people:</strong> People using Claude Desktop</p><p><strong>Finding:</strong> A test intended to prevent fraud raised questions about what an app could collect.</p><p><strong>Evidence:</strong> Digital Trends · Keval Shukla</p><p><strong>Control gap:</strong> Users may not know which device fields were collected.</p><p><strong>Next verification:</strong> Request field-level retention and deletion evidence.</p><p><a href="https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/" target="_blank" rel="noopener noreferrer">Anthropic ends its Claude Desktop device check</a></p></div></details><details class="row assessment-card"><summary><span><small>Students and educators</small>Blackboard reports broad restoration with exceptions</span></summary><div class="copy"><p><strong>Case:</strong> AG25-02</p><p><strong>Affected people:</strong> Students and educators</p><p><strong>Finding:</strong> Service availability and a student’s ability to complete an assessment are different measures.</p><p><strong>Evidence:</strong> Blackboard</p><p><strong>Control gap:</strong> A restored service does not prove a submission was recovered.</p><p><strong>Next verification:</strong> Check access, submission history and routes for requesting review.</p><p><a href="https://status.blackboard.com/" target="_blank" rel="noopener noreferrer">LMS service interruption and restoration update, 08:35 EST</a></p></div></details></section><!-- ASSESSMENTS:END --></div>
+<div><section class="block" id="report"><h2>In this edition</h2>
+<details class="row" id="capability-story" data-report-index="0"><summary><span><small data-bind="report.sections.0.kicker">01 · Model security</small><span data-bind="report.sections.0.heading">Google reports theft of Gemini code</span></span></summary><div class="copy">
+            <p data-bind="report.sections.0.body">Alphabet disclosed that an intruder copied code associated with Gemini 4 Hydrogen and Carbon on 24–25 December. Google said it had blocked access and found no indication of model tampering or access to customer, user or training data. The filing and the blog share a corporate source. Neither establishes precisely which assets left the environment or whether anyone can reproduce the models.</p>
+            <p class="section-sources" data-section-sources="0"><!-- REPORT-SOURCES:0:START --><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener noreferrer">Alphabet · US SEC</a> · <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Google</a><!-- REPORT-SOURCES:0:END --></p>
+            <p class="editorial-quote-label">DΩP editorial assessment</p><blockquote data-bind="report.sections.0.quote">Ask which protections travel with the software and which depend on the service running it.</blockquote>
+          </div></details>
+<details class="row" id="cyber-story" data-report-index="1"><summary><span><small data-bind="report.sections.1.kicker">02 · Incident evidence</small><span data-bind="report.sections.1.heading">Singapore links AI tools to data breaches</span></span></summary><div class="copy">
+            <p data-bind="report.sections.1.body">On 27 December the Singapore Police Force and Cyber Security Agency reported evidence of AI-enabled tools in recent breaches. The advisory supports a finding about tool use. It does not establish how much autonomy those tools had or link these breaches to Google. For a response team, the immediate question is whether an authorised person can revoke access and confirm the action worked.</p>
+            <p class="section-sources" data-section-sources="1"><!-- REPORT-SOURCES:1:START --><a href="https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex" target="_blank" rel="noopener noreferrer">Singapore Police Force and Cyber Security Agency</a><!-- REPORT-SOURCES:1:END --></p>
+            <div class="evidence-note"><strong data-bind="report.sections.1.stat">27 December</strong><span data-bind="report.sections.1.statLabel">Joint advisory from Singapore’s police and cybersecurity agency</span></div>
+          </div></details>
+<details class="row" id="control-story" data-report-index="2"><summary><span><small data-bind="report.sections.2.kicker">03 · Physical safety</small><span data-bind="report.sections.2.heading">South Korea sets out workplace guidance for humanoid robots</span></span></summary><div class="copy">
+            <p data-bind="report.sections.2.body">Two Korean ministries announced guidance on 29 December for workplaces introducing humanoid robots. It covers risk assessment, training and work procedures. A shared workspace without fencing depends on the safeguards and rules applicable to that task. The guidance alone cannot establish that a particular installation is safe.</p>
+            <p class="section-sources" data-section-sources="2"><!-- REPORT-SOURCES:2:START --><a href="https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497" target="_blank" rel="noopener noreferrer">Korea.net</a><!-- REPORT-SOURCES:2:END --></p>
+          </div></details>
+<details class="row" id="governance-story" data-report-index="3"><summary><span><small data-bind="report.sections.3.kicker">04 · Privacy</small><span data-bind="report.sections.3.heading">Anthropic ends a Claude Desktop device check</span></span></summary><div class="copy">
+            <p data-bind="report.sections.3.body">Digital Trends reported that Anthropic ended a 15–27 December test affecting fewer than 10% of eligible personal accounts. The report describes collection of device identifiers and configuration information and a commitment to delete data subject to retention obligations. We did not independently verify deletion. Ask for an inventory of fields collected and evidence showing how long each was retained.</p>
+            <p class="section-sources" data-section-sources="3"><!-- REPORT-SOURCES:3:START --><a href="https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/" target="_blank" rel="noopener noreferrer">Digital Trends · Keval Shukla</a><!-- REPORT-SOURCES:3:END --></p>
+          </div></details>
+<details class="row" id="public-story" data-report-index="4"><summary><span><small data-bind="report.sections.4.kicker">05 · Service recovery</small><span data-bind="report.sections.4.heading">Blackboard reports broad restoration with exceptions</span></span></summary><div class="copy">
+            <p data-bind="report.sections.4.body">In its 28 December update, Blackboard said it had restored its learning platform across environments except for a small group of affected customers. That update does not tell us whether every student recovered work or received a deadline adjustment. We include this as a continuity case. We found no basis in the update to attribute the incident to AI.</p>
+            <p class="section-sources" data-section-sources="4"><!-- REPORT-SOURCES:4:START --><a href="https://status.blackboard.com/" target="_blank" rel="noopener noreferrer">Blackboard</a><!-- REPORT-SOURCES:4:END --></p>
+            <ol class="public-defaults"><li><strong>Name</strong> the person who can intervene.</li><li><strong>Test</strong> the fallback in representative conditions.</li><li><strong>Record</strong> what worked, what failed and who can correct it.</li></ol>
+          </div></details>
+</section><section class="block"><h2>What to check</h2><p class="note" data-bind="outlook.summary">Choose one sensitive action. Ask who can prevent it in testing and in production, then compare the evidence from both environments.</p>
+<div style="display:flex;flex-wrap:wrap;gap:1rem"><a class="source" href="/ai-assurance/">Agent Exposure Check ↗</a>
+<a class="source" href="#human-agency-checklist">Human agency checklist ↓</a></div></section></div></div>
+<section class="block" id="risk"><h2>Incident assessment</h2>        <div class="intel-panel threat-panel" id="threat-levels" aria-labelledby="threat-levels-title">
           <!-- THREAT:START --><div class="tp-root" data-tp-state="current" data-tp-feed-error="false">
     <div class="tp-heading"><div><p class="tp-eyebrow">Evidence · relevance · action</p><h2 id="threat-levels-title">Threat levels</h2></div><a class="tp-method-link" href="#tp-methodology">How this works</a></div>
     <div class="tp-overview">
@@ -229,61 +202,82 @@
     <small class="tp-action-record" data-tp-completed-label="sg-spf-csa-2026-12-27::sg-spf-csa-2026-12-27-review::qfqhhp">Not marked complete.</small>
   </li></ul></article><div class="tp-local-controls"><button type="button" data-tp-export disabled>Export my action record</button><details class="tp-reset" id="tp-reset-record"><summary>Reset this device’s record</summary><p>This clears only the profile, notes and action ticks saved for this panel on this device.</p><button type="button" data-tp-reset disabled>Clear my local record</button></details></div><p class="tp-storage-status" data-tp-storage-status role="status">Enable JavaScript to keep a profile and action checklist on this device.</p><noscript><p class="tp-noscript">The levels, evidence links and suggested actions work without JavaScript. Enable JavaScript to save checklists, filter actions or export your record.</p></noscript></div></details>
   </div><!-- THREAT:END -->
-        </div>
-      </section>
-
-      <section class="metric-grid" aria-label="Latest AI safety indicators">
+        </div></section>
+<section class="block"><h2>Further reading &amp; tools</h2><details class="row"><summary>Indicators and methodology</summary><div class="copy">      <section class="metric-grid" aria-label="Latest AI safety indicators">
         <a class="metric-card" data-metric-index="0" href="#threat-levels">
-          <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+
           <span class="metric-name" data-bind="metrics.0.label">Threat Index</span>
           <span class="metric-reading"><strong data-bind="metrics.0.value">3 / 5 · Moderate</strong><em data-bind="metrics.0.trend">SCOPED RESPONSE PRIORITY</em></span>
           <small data-bind="metrics.0.note">Monitored global AI incidents. Current assessment. Response priority for reviewed evidence; not a probability of worldwide harm.</small>
         </a>
         <a class="metric-card" data-metric-index="1" href="#capability-story">
-          <svg aria-hidden="true"><use href="#i-bank"></use></svg>
+
           <span class="metric-name" data-bind="metrics.1.label">Assurance Index</span>
           <span class="metric-reading"><strong data-bind="metrics.1.value">Not scored</strong><em data-bind="metrics.1.trend">VERIFY THE CONTROL</em></span>
           <small data-bind="metrics.1.note">A policy or disclosure alone cannot demonstrate that a safeguard worked.</small>
         </a>
         <a class="metric-card" data-metric-index="2" href="#method-story">
-          <svg class="red" aria-hidden="true"><use href="#i-warning"></use></svg>
+
           <span class="metric-name" data-bind="metrics.2.label">Control Debt</span>
           <span class="metric-reading"><strong data-bind="metrics.2.value">Not scored</strong><em data-bind="metrics.2.trend">SCALES NOT VALIDATED</em></span>
           <small data-bind="metrics.2.note">There is no comparable evidence for a numeric score.</small>
         </a>
         <a class="metric-card" data-metric-index="3" href="#human-agency-tracker">
-          <svg aria-hidden="true"><use href="#i-people"></use></svg>
+
           <span class="metric-name" data-bind="metrics.3.label">Human Authority</span>
           <span class="metric-reading"><strong data-bind="metrics.3.value">Not scored</strong><em data-bind="metrics.3.trend">REVIEW MUST BE USABLE</em></span>
           <small data-bind="metrics.3.note">Check whether a person can correct a record or pause a machine in practice.</small>
         </a>
         <a class="metric-card" data-metric-index="4" href="#threat-levels">
-          <svg aria-hidden="true"><use href="#i-bars"></use></svg>
+
           <span class="metric-name" data-bind="metrics.4.label">Assessment confidence</span>
           <span class="metric-reading"><strong data-bind="metrics.4.value">Moderate</strong><em data-bind="metrics.4.trend">EVIDENCE QUALITY</em></span>
           <small data-bind="metrics.4.note">Confidence describes the supporting evidence. Coverage and response priority are shown separately.</small>
         </a>
-      </section>
-
-      <section class="lead-story" aria-labelledby="lead-headline">
-        <div class="lead-copy">
-          <span class="top-story-label">Top story</span>
-          <h1 id="lead-headline" data-bind="lead.headline">What happens when AI code leaves its safeguards behind?</h1>
-          <p data-bind="lead.summary">Google reported the theft of Gemini code from a test environment. Its disclosure raises a practical question for every team using AI. Which protections still work outside the usual service?</p>
-          <a href="#report">Read full story <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      </section>          <section class="report-section" id="method-story" aria-labelledby="method-story-heading">
+            <h3 id="method-story-heading" data-bind="methodology.status">What this edition can tell us</h3>
+            <p data-bind="methodology.note">Selected public reports through 31 December. The desktop story uses secondary reporting. The 31 December incident review retained Moderate (3/5) with moderate confidence and all seven monitored source families checked in a selective review. The Australian and Singapore advisories and the Google disclosure support material concern. The Waymo school-bus inquiry remains an urgent watch item outside the rating. See Threat levels for the next review and current status.</p>
+          </section></div></details>
+<details class="row"><summary>Evidence, context and editorial analysis</summary><div class="copy"><h3 id="report-title" data-bind="report.title">What happens when AI code leaves its safeguards behind?</h3><p data-bind="report.standfirst">Year-end intelligence · Five lead cases across model security, cyber incidents, robotics, privacy and service recovery.</p><p data-bind="report.intro">A safeguard can disappear when software moves, a person changes roles or a service fails. Across these cases, ask who can still intervene and what evidence would show that the intervention worked.</p><div id="editionEditorial"><!-- EDITORIAL:START --><section class="dop-editorial" id="community-voices"><div class="k">Evidence and perspective</div><h2>Source perspectives and DΩP analysis</h2><div class="g"><article><h3>Google</h3><small>Incident disclosure · 29 December 2026</small><blockquote>“Our security teams blocked the attacker’s access to the testing environment.”</blockquote><p>This describes containment at the original site. It leaves the use of any copied material unresolved.</p><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Verify original evidence ↗</a></article></div></section><section class="dop-editorial" id="incident-watch"><div class="k">Incident watch</div><h2>Current Incident Watch</h2><p>Event dates, disclosure dates and remediation are distinct. The persistent assessment uses the documented five-level response scale.</p><div class="g"><article><h3>Gemini test environment</h3><small>24–25 December · disclosed 29 December 2026</small><div><span class="tag">Model security</span><span class="tag">Company disclosure</span></div><p><b>Known:</b> Google reports that an intruder copied code from two Gemini models.</p><p><b>Uncertain:</b> The disclosures reviewed do not establish whether trained weights were copied.</p><p><b>Control lesson:</b> Keep a record of assets and independently check which protections remain in effect.</p><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener noreferrer">Original evidence ↗</a></article><article><h3>Singapore organisational breaches</h3><small>Advisory issued 27 December 2026</small><div><span class="tag">AI-enabled misuse</span><span class="tag">Official advisory</span></div><p><b>Known:</b> Authorities identified AI-enabled tools in the breaches.</p><p><b>Uncertain:</b> The level of autonomy and the contribution of each tool remain unclear.</p><p><b>Control lesson:</b> Check who can withdraw permissions and how staff verify that access ended.</p><a href="https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex" target="_blank" rel="noopener noreferrer">Original evidence ↗</a></article></div></section><section class="dop-editorial" id="investigative-summary"><div class="k">Source-based investigative brief</div><h2>A scoped review, not a comprehensive product audit</h2><p>A product can continue working while an incident elsewhere exposes code. Separate the asset copied, the permissions it carried and the protections supplied by the original service. For each, record what is confirmed and what remains unknown.</p></section><!-- EDITORIAL:END --></div><section id="since-we-last-reported" aria-labelledby="followup-title" class="story-band followup-band">
+  <p class="followup-kicker">Continuity</p><h2 id="followup-title">Since we last reported</h2>
+  <article class="story-card followup-card"><h3>Who can still act when conditions change?</h3><p>Edition 24 asked whether a backup reviewer could act in time. This edition asks what happens when the software or data moves beyond the environment that reviewer controls. The 24 and 28 December briefings were not published as separate editions.</p></article>
+</section></div></details>
+<details class="row"><summary>Story summaries</summary><div class="copy">      <section class="story-band" aria-labelledby="key-stories-title">
+        <h2 id="key-stories-title">Key developments and continuity watchpoints</h2>
+        <div class="story-grid">
+          <a class="story-card" data-story-index="0" href="#capability-story">
+            <span class="story-thumb thumb-1" aria-hidden="true"></span>
+            <strong data-bind="stories.0.title">Google reports theft of Gemini code</strong>
+            <p data-bind="stories.0.summary">Google says it blocked access to a test environment. The disclosures do not establish that model weights were taken.</p>
+            <em>Read more </em>
+          </a>
+          <a class="story-card" data-story-index="1" href="#cyber-story">
+            <span class="story-thumb thumb-2" aria-hidden="true"></span>
+            <strong data-bind="stories.1.title">Singapore links AI tools to data breaches</strong>
+            <p data-bind="stories.1.summary">Investigators identified AI-enabled tools in breaches affecting organisations in Singapore.</p>
+            <em>Read more </em>
+          </a>
+          <a class="story-card" data-story-index="2" href="#control-story">
+            <span class="story-thumb thumb-3" aria-hidden="true"></span>
+            <strong data-bind="stories.2.title">South Korea sets out workplace guidance for humanoid robots</strong>
+            <p data-bind="stories.2.summary">Employers need to assess the tasks people and robots perform together.</p>
+            <em>Read more </em>
+          </a>
+          <a class="story-card" data-story-index="3" href="#governance-story">
+            <span class="story-thumb thumb-4" aria-hidden="true"></span>
+            <strong data-bind="stories.3.title">Anthropic ends a Claude Desktop device check</strong>
+            <p data-bind="stories.3.summary">A test intended to prevent fraud raised questions about what an app could collect.</p>
+            <em>Read more </em>
+          </a>
+          <a class="story-card" data-story-index="4" href="#public-story">
+            <span class="story-thumb thumb-5" aria-hidden="true"></span>
+            <strong data-bind="stories.4.title">Blackboard reports broad restoration with exceptions</strong>
+            <p data-bind="stories.4.summary">Service availability and a student’s ability to complete an assessment are different measures.</p>
+            <em>Read more </em>
+          </a>
         </div>
-        <div class="lead-art" role="img" aria-label="Abstract branded technology illustration about human-first AI safety">
-          <span>Safer AI<br />A brighter<br />tomorrow</span>
-        </div>
-        <ul class="outcome-rail" aria-label="Desired outcomes">
-          <li><svg aria-hidden="true"><use href="#i-leaf"></use></svg><span>Safer<br />people</span></li>
-          <li><svg class="cyan" aria-hidden="true"><use href="#i-globe"></use></svg><span>Stronger<br />societies</span></li>
-          <li><svg aria-hidden="true"><use href="#i-gears"></use></svg><span>Responsible<br />innovation</span></li>
-          <li><svg aria-hidden="true"><use href="#i-infinity"></use></svg><span>A healthier<br />planet</span></li>
-        </ul>
-      </section>
-
-      <section id="human-agency-checklist" class="human-agency-guide" aria-labelledby="human-agency-guide-title">
+      </section></div></details>
+<details class="row"><summary>Human agency checklist and worksheet</summary><div class="copy">      <section id="human-agency-checklist" class="human-agency-guide" aria-labelledby="human-agency-guide-title">
         <p class="guide-label">Human Agency Checklist</p>
         <h2 id="human-agency-guide-title">An AI-assisted decision affected you. What can you do?</h2>
         <p>Start with the organisation that made or acted on the decision. For example, if a support service records that you declined a visit when you asked to reschedule it, ask the service to check the record and any decision that relied on it.</p>
@@ -297,150 +291,7 @@
         <p><strong>Keep a copy and check deadlines.</strong> Use the organisation’s official contact channel. Keep the date, reference number and reply. If there’s an appeal or complaint deadline, don’t assume this request extends it. Don’t send sensitive documents until you’ve checked the secure way to provide them.</p>
         <p><strong>Australian privacy guidance:</strong> The OAIC explains how to <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/access-your-personal-information">request access to your personal information</a> and <a href="https://www.oaic.gov.au/privacy/your-privacy-rights/your-personal-information/correct-your-personal-information">request a correction</a> where Australian privacy law applies. A pause, explanation or human review is a request, not a guaranteed outcome. Separate complaint and review processes may apply.</p>
         <p id="team-worksheet" style="margin:1rem 0 0;padding-top:.85rem;border-top:1px solid rgba(110,239,196,.35);"><strong>For teams testing an AI agent:</strong> <a href="downloads/AI-Agent-Human-Control-Worksheet.pdf" download="AI-Agent-Human-Control-Worksheet.pdf">Download the AI Agent Human Control Worksheet (PDF)</a>. One A4 page to record who can approve, stop or correct an action, and what your test actually showed.</p>
-      </section>
-
-      <section class="story-band" aria-labelledby="key-stories-title">
-        <h2 id="key-stories-title">Key developments and continuity watchpoints</h2>
-        <div class="story-grid">
-          <a class="story-card" data-story-index="0" href="#capability-story">
-            <span class="story-thumb thumb-1" aria-hidden="true"><svg><use href="#i-lock"></use></svg></span>
-            <strong data-bind="stories.0.title">Google reports theft of Gemini code</strong>
-            <p data-bind="stories.0.summary">Google says it blocked access to a test environment. The disclosures do not establish that model weights were taken.</p>
-            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
-          </a>
-          <a class="story-card" data-story-index="1" href="#cyber-story">
-            <span class="story-thumb thumb-2" aria-hidden="true"><svg><use href="#i-people"></use></svg></span>
-            <strong data-bind="stories.1.title">Singapore links AI tools to data breaches</strong>
-            <p data-bind="stories.1.summary">Investigators identified AI-enabled tools in breaches affecting organisations in Singapore.</p>
-            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
-          </a>
-          <a class="story-card" data-story-index="2" href="#control-story">
-            <span class="story-thumb thumb-3" aria-hidden="true"><svg><use href="#i-gears"></use></svg></span>
-            <strong data-bind="stories.2.title">South Korea sets out workplace guidance for humanoid robots</strong>
-            <p data-bind="stories.2.summary">Employers need to assess the tasks people and robots perform together.</p>
-            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
-          </a>
-          <a class="story-card" data-story-index="3" href="#governance-story">
-            <span class="story-thumb thumb-4" aria-hidden="true"><svg><use href="#i-shield"></use></svg></span>
-            <strong data-bind="stories.3.title">Anthropic ends a Claude Desktop device check</strong>
-            <p data-bind="stories.3.summary">A test intended to prevent fraud raised questions about what an app could collect.</p>
-            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
-          </a>
-          <a class="story-card" data-story-index="4" href="#public-story">
-            <span class="story-thumb thumb-5" aria-hidden="true"><svg><use href="#i-bars"></use></svg></span>
-            <strong data-bind="stories.4.title">Blackboard reports broad restoration with exceptions</strong>
-            <p data-bind="stories.4.summary">Service availability and a student’s ability to complete an assessment are different measures.</p>
-            <em>Read more <svg aria-hidden="true"><use href="#i-arrow"></use></svg></em>
-          </a>
-        </div>
-      </section>
-<section id="since-we-last-reported" aria-labelledby="followup-title" class="story-band followup-band">
-  <p class="followup-kicker">Continuity</p><h2 id="followup-title">Since we last reported</h2>
-  <article class="story-card followup-card"><h3>Who can still act when conditions change?</h3><p>Edition 24 asked whether a backup reviewer could act in time. This edition asks what happens when the software or data moves beyond the environment that reviewer controls. The 24 and 28 December briefings were not published as separate editions.</p></article>
-</section>
-
-      <section class="intelligence-panels focus-outlook" aria-label="Focus areas and outlook">
-        <div class="intel-panel focus-panel">
-          <h2>Focus areas</h2>
-          <ul>
-            <li><svg aria-hidden="true"><use href="#i-shield"></use></svg><span data-bind="focusAreas.0">Model custody</span></li>
-            <li><svg aria-hidden="true"><use href="#i-people"></use></svg><span data-bind="focusAreas.1">Incident evidence</span></li>
-            <li><svg aria-hidden="true"><use href="#i-bank"></use></svg><span data-bind="focusAreas.2">Workplace robotics</span></li>
-            <li><svg aria-hidden="true"><use href="#i-lock"></use></svg><span data-bind="focusAreas.3">Data minimisation</span></li>
-            <li><svg aria-hidden="true"><use href="#i-leaf"></use></svg><span data-bind="focusAreas.4">Service recovery</span></li>
-            <li><svg aria-hidden="true"><use href="#i-bulb"></use></svg><span data-bind="focusAreas.5">Human intervention</span></li>
-          </ul>
-        </div>
-
-        <div class="intel-panel outlook-panel">
-          <h2>Outlook</h2>
-          <div class="outlook-heading"><span aria-hidden="true">◇</span><strong data-bind="outlook.label">Trace one safeguard across environments</strong></div>
-          <p data-bind="outlook.summary">Choose one sensitive action. Ask who can prevent it in testing and in production, then compare the evidence from both environments.</p>
-          <blockquote data-bind="outlook.quote">Human agency is prime.</blockquote>
-          <cite>— De-Omega-Point</cite>
-        </div>
-      </section>
-
-      <style id="dop-voices-styles">
-.dop-editorial{margin:28px auto;max-width:1240px;padding:24px;color:#eff7fa;background:#082335;border:1px solid #285367;border-radius:20px}
-.dop-editorial h2{font-size:clamp(1.4rem,2.3vw,2rem);margin:4px 0 14px}.dop-editorial h3{margin:0 0 9px;font-size:1rem}
-.dop-editorial p{line-height:1.6;color:#c7dce3}.dop-editorial .k{font-size:.79rem;text-transform:uppercase;letter-spacing:.08em;color:#6eefc4}
-.dop-editorial .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
-.dop-editorial article{min-width:0;background:#0a3142;padding:16px;border-radius:15px;border:1px solid #275363}
-.dop-editorial a{color:#70eec4;overflow-wrap:anywhere}.dop-editorial blockquote{margin:12px 0;border-left:3px solid #6eefc4;padding-left:12px}
-.dop-editorial .tag{display:inline-block;border:1px solid #438f8c;padding:4px 9px;border-radius:99px;color:#94ece1;font-size:.72rem;margin:3px}
-@media(max-width:600px){.dop-editorial{padding:15px}.dop-editorial .g{grid-template-columns:minmax(0,1fr)}}
-</style><div id="editionEditorial"><!-- EDITORIAL:START --><section class="dop-editorial" id="community-voices"><div class="k">Evidence and perspective</div><h2>Source perspectives and DΩP analysis</h2><div class="g"><article><h3>Google</h3><small>Incident disclosure · 29 December 2026</small><blockquote>“Our security teams blocked the attacker’s access to the testing environment.”</blockquote><p>This describes containment at the original site. It leaves the use of any copied material unresolved.</p><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Verify original evidence ↗</a></article></div></section><section class="dop-editorial" id="incident-watch"><div class="k">Incident watch</div><h2>Current Incident Watch</h2><p>Event dates, disclosure dates and remediation are distinct. The persistent assessment uses the documented five-level response scale.</p><div class="g"><article><h3>Gemini test environment</h3><small>24–25 December · disclosed 29 December 2026</small><div><span class="tag">Model security</span><span class="tag">Company disclosure</span></div><p><b>Known:</b> Google reports that an intruder copied code from two Gemini models.</p><p><b>Uncertain:</b> The disclosures reviewed do not establish whether trained weights were copied.</p><p><b>Control lesson:</b> Keep a record of assets and independently check which protections remain in effect.</p><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener noreferrer">Original evidence ↗</a></article><article><h3>Singapore organisational breaches</h3><small>Advisory issued 27 December 2026</small><div><span class="tag">AI-enabled misuse</span><span class="tag">Official advisory</span></div><p><b>Known:</b> Authorities identified AI-enabled tools in the breaches.</p><p><b>Uncertain:</b> The level of autonomy and the contribution of each tool remain unclear.</p><p><b>Control lesson:</b> Check who can withdraw permissions and how staff verify that access ended.</p><a href="https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex" target="_blank" rel="noopener noreferrer">Original evidence ↗</a></article></div></section><section class="dop-editorial" id="investigative-summary"><div class="k">Source-based investigative brief</div><h2>A scoped review, not a comprehensive product audit</h2><p>A product can continue working while an incident elsewhere exposes code. Separate the asset copied, the permissions it carried and the protections supplied by the original service. For each, record what is confirmed and what remains unknown.</p></section><!-- EDITORIAL:END --></div><footer class="front-footer">
-        <a class="footer-lockup" href="https://de-omega-point.com/">
-          <span class="brand-emblem brand-emblem--footer" aria-hidden="true"><img src="assets/official-mark.png" width="512" height="512" alt="" /></span>
-          <span><strong>DE-OMEGA-POINT</strong><small>Human-value-centric intelligence</small><em>Ideas. Innovation. A brighter tomorrow.</em></span>
-        </a>
-        <div class="footer-url">de-omega-point.com <span>Insights&nbsp; | &nbsp;Research&nbsp; | &nbsp;Solutions&nbsp; | &nbsp;A safer tomorrow</span></div>
-        <div class="footer-values">Explore<br />Learn<br />Share<br />Build a better<br />tomorrow</div>
-      </footer>
-    </section>
-
-    <section class="report" id="report" aria-labelledby="report-title">
-      <header class="report-header">
-        <div>
-          <p class="report-kicker">Full report · Edition 25 · <time data-bind="edition.displayDate" datetime="2026-12-31">Published 31 December 2026</time></p>
-          <h2 id="report-title" data-bind="report.title">What happens when AI code leaves its safeguards behind?</h2>
-          <p data-bind="report.standfirst">Year-end intelligence · Five lead cases across model security, cyber incidents, robotics, privacy and service recovery.</p>
-        </div>
-        <aside>
-          <span class="report-live"><i aria-hidden="true"></i> Publication status</span>
-          <strong>Next update</strong>
-          <span data-bind="edition.nextUpdate">Editorial review · Monday and Thursday at 6 am Adelaide time</span>
-          <div class="report-actions">
-            <button id="copyButton" type="button">Copy link</button>
-            <button id="printButton" type="button">Print</button>
-          </div>
-        </aside>
-      </header>
-
-      <div class="report-layout">
-        <article class="report-body">
-          <p class="lede" data-bind="report.intro">A safeguard can disappear when software moves, a person changes roles or a service fails. Across these cases, ask who can still intervene and what evidence would show that the intervention worked.</p>
-
-          <section class="report-section" id="capability-story" data-report-index="0">
-            <p class="chapter" data-bind="report.sections.0.kicker">01 · Model security</p>
-            <h3 data-bind="report.sections.0.heading">Google reports theft of Gemini code</h3>
-            <p data-bind="report.sections.0.body">Alphabet disclosed that an intruder copied code associated with Gemini 4 Hydrogen and Carbon on 24–25 December. Google said it had blocked access and found no indication of model tampering or access to customer, user or training data. The filing and the blog share a corporate source. Neither establishes precisely which assets left the environment or whether anyone can reproduce the models.</p>
-            <p class="section-sources" data-section-sources="0"><!-- REPORT-SOURCES:0:START --><a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener noreferrer">Alphabet · US SEC</a> · <a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Google</a><!-- REPORT-SOURCES:0:END --></p>
-            <p class="editorial-quote-label">DΩP editorial assessment</p><blockquote data-bind="report.sections.0.quote">Ask which protections travel with the software and which depend on the service running it.</blockquote>
-          </section>
-
-          <section class="report-section" id="cyber-story" data-report-index="1">
-            <p class="chapter" data-bind="report.sections.1.kicker">02 · Incident evidence</p>
-            <h3 data-bind="report.sections.1.heading">Singapore links AI tools to data breaches</h3>
-            <p data-bind="report.sections.1.body">On 27 December the Singapore Police Force and Cyber Security Agency reported evidence of AI-enabled tools in recent breaches. The advisory supports a finding about tool use. It does not establish how much autonomy those tools had or link these breaches to Google. For a response team, the immediate question is whether an authorised person can revoke access and confirm the action worked.</p>
-            <p class="section-sources" data-section-sources="1"><!-- REPORT-SOURCES:1:START --><a href="https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex" target="_blank" rel="noopener noreferrer">Singapore Police Force and Cyber Security Agency</a><!-- REPORT-SOURCES:1:END --></p>
-            <div class="evidence-note"><strong data-bind="report.sections.1.stat">27 December</strong><span data-bind="report.sections.1.statLabel">Joint advisory from Singapore’s police and cybersecurity agency</span></div>
-          </section>
-
-          <section class="report-section" id="control-story" data-report-index="2">
-            <p class="chapter" data-bind="report.sections.2.kicker">03 · Physical safety</p>
-            <h3 data-bind="report.sections.2.heading">South Korea sets out workplace guidance for humanoid robots</h3>
-            <p data-bind="report.sections.2.body">Two Korean ministries announced guidance on 29 December for workplaces introducing humanoid robots. It covers risk assessment, training and work procedures. A shared workspace without fencing depends on the safeguards and rules applicable to that task. The guidance alone cannot establish that a particular installation is safe.</p>
-            <p class="section-sources" data-section-sources="2"><!-- REPORT-SOURCES:2:START --><a href="https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497" target="_blank" rel="noopener noreferrer">Korea.net</a><!-- REPORT-SOURCES:2:END --></p>
-          </section>
-
-          <section class="report-section" id="governance-story" data-report-index="3">
-            <p class="chapter" data-bind="report.sections.3.kicker">04 · Privacy</p>
-            <h3 data-bind="report.sections.3.heading">Anthropic ends a Claude Desktop device check</h3>
-            <p data-bind="report.sections.3.body">Digital Trends reported that Anthropic ended a 15–27 December test affecting fewer than 10% of eligible personal accounts. The report describes collection of device identifiers and configuration information and a commitment to delete data subject to retention obligations. We did not independently verify deletion. Ask for an inventory of fields collected and evidence showing how long each was retained.</p>
-            <p class="section-sources" data-section-sources="3"><!-- REPORT-SOURCES:3:START --><a href="https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/" target="_blank" rel="noopener noreferrer">Digital Trends · Keval Shukla</a><!-- REPORT-SOURCES:3:END --></p>
-          </section>
-
-          <section class="report-section" id="public-story" data-report-index="4">
-            <p class="chapter" data-bind="report.sections.4.kicker">05 · Service recovery</p>
-            <h3 data-bind="report.sections.4.heading">Blackboard reports broad restoration with exceptions</h3>
-            <p data-bind="report.sections.4.body">In its 28 December update, Blackboard said it had restored its learning platform across environments except for a small group of affected customers. That update does not tell us whether every student recovered work or received a deadline adjustment. We include this as a continuity case. We found no basis in the update to attribute the incident to AI.</p>
-            <p class="section-sources" data-section-sources="4"><!-- REPORT-SOURCES:4:START --><a href="https://status.blackboard.com/" target="_blank" rel="noopener noreferrer">Blackboard</a><!-- REPORT-SOURCES:4:END --></p>
-            <ol class="public-defaults"><li><strong>Name</strong> the person who can intervene.</li><li><strong>Test</strong> the fallback in representative conditions.</li><li><strong>Record</strong> what worked, what failed and who can correct it.</li></ol>
-          </section>
-
-          <section class="report-section" id="capacity-test" aria-labelledby="capacity-test-title">
+      </section>          <section class="report-section" id="capacity-test" aria-labelledby="capacity-test-title">
             <p class="chapter">Practical test · fictional timings</p>
             <h3 id="capacity-test-title">Can your backup act in time?</h3>
             <p>Two reviews arrive at once. Each takes eight minutes. Both need a decision by minute 10.</p>
@@ -449,44 +300,10 @@
               <li><strong>Backup starts at minute 1:</strong> the two finish at minutes 8 and 9. Both meet the deadline.</li></ul>
               <p>Check that your backup can see the evidence and has authority to act. If a decision can’t be verified in time, hold it and make clear how someone can get help.</p>
             </details>
-          </section>
-
-          <div id="editionAssessments"><!-- ASSESSMENTS:START --><section class="report-section" id="robotics-assessment" aria-labelledby="robotics-assessment-title"><h3 id="robotics-assessment-title">Robotics &amp; Physical AI News</h3><p><strong>News last checked:</strong> 31 December 2026</p><article class="assessment-card"><p><strong>Robotics news · 29 December 2026</strong></p><h4>South Korea sets out workplace guidance for humanoid robots</h4><p>Employers need to assess the tasks people and robots perform together.</p><p><strong>Safety:</strong> A written procedure does not demonstrate that staff can stop work safely.</p><p><strong>Human agency:</strong> Look for task-specific risk assessments and documented training.</p><p><strong>Sources:</strong> <a href="https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497" target="_blank" rel="noopener noreferrer">Humanoid robot safety guidance for industrial workplaces</a></p></article><article class="assessment-card"><p><strong>Industrial humanoids · 27 December 2026</strong></p><h4>UBTECH builds its 5,000th industrial humanoid</h4><p>Xinhua reports that UBTECH reached the milestone on 26 December in Liuzhou, China. Robots have helped assemble other robots at the factory since September.</p><p><strong>Safety:</strong> The production count leaves a key question open. How many hours have these robots worked alongside people, and how often did someone intervene?</p><p><strong>Human agency:</strong> Ask operators which tasks they can pause and who authorises a restart after a fault.</p><p><strong>Sources:</strong> <a href="https://english.news.cn/20261227/8bde1f2751a945e5a615a09bef405acc/c.html" target="_blank" rel="noopener noreferrer">Inside UBTECH’s Liuzhou factory</a></p></article><article class="assessment-card"><p><strong>Space robotics · 23 December 2026</strong></p><h4>Curiosity sets a Mars endurance record with an ageing robotic arm</h4><p>On its 5,112th Martian day, Curiosity passed Opportunity’s record for surface operations. For a new self-portrait, the rover moved its arm to capture 57 images with a camera mounted at the tip.</p><p><strong>Safety:</strong> The arm relies on brakes to control movement. To limit wear, engineers have reserved most arm movements for science, leaving five years between self-portraits.</p><p><strong>Human agency:</strong> The mission team decides which observations justify using the arm. What should a robot defer when a part is wearing out and repairs are out of reach?</p><p><strong>Sources:</strong> <a href="https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/" target="_blank" rel="noopener noreferrer">Curiosity sets a Mars surface mission record</a></p></article><article class="assessment-card"><p><strong>Physical AI · Delivery pilot · 15 December 2026</strong></p><h4>Spot tests the walk from delivery van to front door</h4><p>Boston Dynamics and Veho say a Boston-area pilot is testing whether their four-legged robot can carry parcels to the door while the driver makes another delivery. The companies expect this could reduce lifting for drivers.</p><p><strong>Safety:</strong> The announcement gives no intervention rate. A useful test is how often Spot stops safely when a child, pet or obstacle crosses its path.</p><p><strong>Human agency:</strong> If the driver is at another door, who can halt the robot and take over the delivery?</p><p><strong>Sources:</strong> <a href="https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/" target="_blank" rel="noopener noreferrer">Boston Dynamics and Veho announce a delivery pilot</a></p></article></section>
-<section class="report-section" id="human-agency-tracker" aria-labelledby="human-agency-tracker-title"><h3 id="human-agency-tracker-title">Human Agency Tracker</h3><p><strong>CASE-SPECIFIC EVIDENCE; NO AGGREGATE SCORE</strong></p><p>Privacy and education service recovery</p><p>Assessed: 2026-12-31</p><p>Published commitments and individual outcomes are tracked separately.</p><article class="assessment-card"><h4>Anthropic ends a Claude Desktop device check</h4><p><strong>Case:</strong> AG25-01</p><p><strong>Affected people:</strong> People using Claude Desktop</p><p><strong>Finding:</strong> A test intended to prevent fraud raised questions about what an app could collect.</p><p><strong>Evidence:</strong> Digital Trends · Keval Shukla</p><p><strong>Control gap:</strong> Users may not know which device fields were collected.</p><p><strong>Next verification:</strong> Request field-level retention and deletion evidence.</p><p><a href="https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/" target="_blank" rel="noopener noreferrer">Anthropic ends its Claude Desktop device check</a></p></article><article class="assessment-card"><h4>Blackboard reports broad restoration with exceptions</h4><p><strong>Case:</strong> AG25-02</p><p><strong>Affected people:</strong> Students and educators</p><p><strong>Finding:</strong> Service availability and a student’s ability to complete an assessment are different measures.</p><p><strong>Evidence:</strong> Blackboard</p><p><strong>Control gap:</strong> A restored service does not prove a submission was recovered.</p><p><strong>Next verification:</strong> Check access, submission history and routes for requesting review.</p><p><a href="https://status.blackboard.com/" target="_blank" rel="noopener noreferrer">LMS service interruption and restoration update, 08:35 EST</a></p></article></section><!-- ASSESSMENTS:END --></div>
-
-          <section class="report-section" id="method-story" aria-labelledby="method-story-heading">
-            <h3 id="method-story-heading" data-bind="methodology.status">What this edition can tell us</h3>
-            <p data-bind="methodology.note">Selected public reports through 31 December. The desktop story uses secondary reporting. The 31 December incident review retained Moderate (3/5) with moderate confidence and all seven monitored source families checked in a selective review. The Australian and Singapore advisories and the Google disclosure support material concern. The Waymo school-bus inquiry remains an urgent watch item outside the rating. See Threat levels for the next review and current status.</p>
-          </section>
-        </article>
-
-        <aside class="report-rail">
-          <div>
-            <span>The short read</span>
-            <dl>
-              <div><dt>Last reviewed level</dt><dd data-bind="threat.currentLabel">Moderate</dd></div>
-              <div><dt>Direction</dt><dd data-bind="reportRail.direction">No global trend assigned</dd></div>
-              <div><dt>Highest signal</dt><dd data-bind="reportRail.highestSignal">Code was copied from a separate testing environment.</dd></div>
-              <div><dt>Positive signal</dt><dd data-bind="reportRail.positiveSignal">A named reviewer can check evidence of containment and recovery.</dd></div>
-            </dl>
-          </div>
-          <div>
-            <span>The bottom line</span>
-            <p data-bind="reportRail.bottomLine">Verify what remains protected when the environment changes.</p>
-          </div>
-          <a href="#sources">Open evidence ledger <svg aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-        </aside>
-      </div>
-    </section>
-
-    <section class="sources" id="sources" aria-labelledby="sources-title">
-      <div class="content-width">
-        <header>
-          <p>Evidence ledger</p>
-          <h2 id="sources-title">Sources and reporting</h2>
-          <span>The ledger includes primary disclosures and attributed reporting. The incident response level has its own evidence panel above. Repeated pages from the same organisation are not independent corroboration.</span>
-        </header>
-        <ol>
+          </section></div></details>
+<details class="row"><summary>Previous editions</summary><div class="copy">      <nav class="edition-jump-links" aria-label="Edition sections"><a href="archive/edition-24/">Edition 24 archive</a><a href="archive/edition-23/">Edition 23 archive</a><a href="archive/edition-22/">Edition 22 archive</a><a href="archive/edition-19/">Edition 19 archive</a><a href="archive/edition-17/">Edition 17 archive</a></nav></div></details>
+</section>
+<section class="block" id="sources"><h2>Report sources</h2><ol class="sources">
 <li data-source-index="0"><span>01</span><a data-bind-href="sources.0.url" href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.0.publisher">Alphabet · US SEC</strong><em data-bind="sources.0.title">Form 8-K disclosure of the Google intrusion</em><small data-bind="sources.0.date">29 December 2026</small></a></li>
 <li data-source-index="1"><span>02</span><a data-bind-href="sources.1.url" href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.1.publisher">Google</strong><em data-bind="sources.1.title">Unauthorised access to a Gemini testing environment</em><small data-bind="sources.1.date">29 December 2026</small></a></li>
 <li data-source-index="2"><span>03</span><a data-bind-href="sources.2.url" href="https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.2.publisher">Singapore Police Force and Cyber Security Agency</strong><em data-bind="sources.2.title">Joint advisory on AI-enabled tools in breaches</em><small data-bind="sources.2.date">27 December 2026</small></a></li>
@@ -496,18 +313,10 @@
 <li data-source-index="6"><span>07</span><a data-bind-href="sources.6.url" href="https://english.news.cn/20261227/8bde1f2751a945e5a615a09bef405acc/c.html" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.6.publisher">Xinhua</strong><em data-bind="sources.6.title">Inside UBTECH’s Liuzhou factory</em><small data-bind="sources.6.date">27 December 2026</small></a></li>
 <li data-source-index="7"><span>08</span><a data-bind-href="sources.7.url" href="https://www.nasa.gov/missions/mars-science-laboratory/curiosity-rover/nasas-curiosity-mars-rover-becomes-longest-operating-surface-mission/" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.7.publisher">NASA</strong><em data-bind="sources.7.title">Curiosity sets a Mars surface mission record</em><small data-bind="sources.7.date">23 December 2026</small></a></li>
 <li data-source-index="8"><span>09</span><a data-bind-href="sources.8.url" href="https://bostondynamics.com/news/boston-dynamics-and-veho-partner-to-bring-advanced-robotics-to-parcel-delivery/" target="_blank" rel="noopener noreferrer"><strong data-bind="sources.8.publisher">Boston Dynamics</strong><em data-bind="sources.8.title">Boston Dynamics and Veho announce a delivery pilot</em><small data-bind="sources.8.date">15 December 2026</small></a></li>
-</ol>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <a href="https://de-omega-point.com/">De-Omega-Point</a>
-    <span>Human-value-centric intelligence · Adelaide, Australia</span>
-    <a href="#front-page">Back to top ↑</a>
-  </footer>
-
-  <script type="module" src="app.js?v=threat-v1"></script>
+</ol></section>
+</main>
+<footer><div class="wrap"><a href="https://de-omega-point.com/">De-Omega-Point</a><button id="copyButton" type="button">Copy link</button><button id="printButton" type="button">Print</button><a href="#front-page">Back to top ↑</a></div></footer>
+  <script type="module" src="app.js?v=simplified-1"></script>
   <script type="application/json" id="threat-register">{"schemaVersion":1,"ruleVersion":"dop-threat-v1","methodologyStatus":"Pilot; ordinal response levels, not a calibrated probability model","scope":{"id":"monitored-global-ai-incidents","label":"Monitored global AI incidents","description":"A limited, evidence-linked watch of AI-enabled cyber misuse and physical AI safety. This is not a measurement of all worldwide AI harm or a finding about any visitor's own systems."},"assessedAt":"2026-12-31T14:37:16+10:30","reviewDue":"2027-01-04T06:00:00+10:30","reviewDueNote":"Next Monday editorial checkpoint in Adelaide. Fresh evidence review is required before renewal.","coverage":{"status":"healthy","lastCheckedAt":"2026-12-31T04:04:00Z","expectedSources":7,"checkedSources":7,"note":"All seven monitored source families checked. The review samples public records. Reports can overlap and global prevalence remains unknown."},"provenance":{"preparationMode":"Assistant review of primary records, selected AIID and OECD reports and a CISA watchlist check under dop-threat-v1","humanReviewStatus":"No named human approval recorded","retrievedAt":"2026-12-31T04:04:00Z","datePolicy":"Source publication dates use date-only ISO values when no time is given. firstSeenAt is entry into this register; lastVerifiedAt is this source check. Neither is an incident occurrence date.","countingNote":"Two national advisory records, one model-security incident and one unresolved hazard. These are not four confirmed independent events. No common attacker is inferred."},"feeds":[{"id":"acsc","name":"ASD's Australian Cyber Security Centre","url":"https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools","mode":"manual-review","status":"manually-reviewed","integrationStatus":"not-connected","lastCheckedAt":"2026-12-31T04:04:00Z","lastSuccessfulCheckAt":"2026-12-31T04:04:00Z","checkedSourceIds":["acsc-ai-ost-2026-12-03"],"note":"Rechecked the 3 December advisory. It documents intrusions, without establishing the current condition of individual organisations."},{"id":"nhtsa","name":"US National Highway Traffic Safety Administration","url":"https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf","mode":"manual-review","status":"manually-reviewed","integrationStatus":"not-connected","lastCheckedAt":"2026-12-31T04:04:00Z","lastSuccessfulCheckAt":"2026-12-31T04:04:00Z","checkedSourceIds":["nhtsa-rq26006-open-resume"],"note":"Rechecked the RQ26006 opening record. No final finding on recall 25E084 was verified in this review."},{"id":"sg","name":"Singapore Police Force and Cyber Security Agency","url":"https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex","mode":"manual-review","status":"manually-reviewed","integrationStatus":"not-connected","lastCheckedAt":"2026-12-31T04:04:00Z","lastSuccessfulCheckAt":"2026-12-31T04:04:00Z","checkedSourceIds":["sg-2026-12-27"],"note":"Joint statement counted once. Individual victim outcomes remain unverified."},{"id":"google","name":"Google and Alphabet","url":"https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/","mode":"manual-review","status":"manually-reviewed","integrationStatus":"not-connected","lastCheckedAt":"2026-12-31T04:04:00Z","lastSuccessfulCheckAt":"2026-12-31T04:04:00Z","checkedSourceIds":["google-2026-12-29","sec-2026-12-29"],"note":"Company statement and regulatory filing share a single corporate source. No independent forensic conclusion inferred."},{"id":"aiid","name":"AI Incident Database","url":"https://incidentdatabase.ai/cite/1300/","mode":"manual-review","status":"manually-reviewed","integrationStatus":"on-demand","lastCheckedAt":"2026-12-31T04:03:44Z","lastSuccessfulCheckAt":"2026-12-31T04:03:44Z","checkedSourceIds":["AIID-1300"],"upstreamCadence":"Weekly snapshots","note":"Incident 1300 describes earlier Texas school-bus reports. Related to the Waymo watch item. It does not settle the recall inquiry or add a rating driver."},{"id":"oecd-aim","name":"OECD AI Incidents and Hazards Monitor","url":"https://oecd.ai/en/incidents/2025-10-21-06e5","mode":"manual-review","status":"manually-reviewed","integrationStatus":"on-demand","lastCheckedAt":"2026-12-31T04:03:45Z","lastSuccessfulCheckAt":"2026-12-31T04:03:45Z","checkedSourceIds":["2025-10-21-06e5","2026-12-24-933a"],"note":"The Atlanta school-bus report overlaps the Waymo watch item. Also screened https://oecd.ai/en/incidents/2026-12-24-933a for follow-up. Neither report independently changes the rating."},{"id":"cisa-kev","name":"CISA Known Exploited Vulnerabilities","url":"https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json","mode":"network","status":"network-reviewed","integrationStatus":"on-demand","lastCheckedAt":"2026-12-31T04:03:42.098Z","lastSuccessfulCheckAt":"2026-12-31T04:03:42.098Z","checkedSourceIds":["CISA-KEV-2026.12.30"],"note":"Checked 1,882 catalogue entries against Gemini, Waymo, Ollama, MLflow, PyTorch and vLLM. One MLflow name match. Exposure and an AI incident are both unconfirmed.","catalogueSha256":"5366a7d791b71dcb12d9b89432ff4c618ac70158e6c0521bcdf8cdcc527aa6fe"}],"incidents":[{"id":"acsc-ai-ost-pattern-2026-12-03","recordType":"advisory","title":"ASD reports AI-enabled cyber intrusions","summary":"ASD reports AI-enabled intrusions affecting Australian organisations, including rapid compromise and supplier pathways. This establishes a reported operational pattern; it does not measure global prevalence or demonstrate a compromise of De-Omega-Point.","domain":"AI-enabled cyber misuse","tags":["cyber","AI agents","organisations","software teams","Australia","identity","suppliers"],"useCaseTags":["business operations","AI development","cloud administration","supplier management"],"tools":[],"firstSeenAt":"2026-12-12T00:04:30Z","reportedAt":"2026-12-03","occurrenceDateStatus":"Individual occurrence dates are not disclosed in the cited account","lastVerifiedAt":"2026-12-31T04:04:00Z","reviewDue":"2027-01-04T06:00:00+10:30","status":"monitoring","statusReason":"An observed pattern under review; this does not assert that the unnamed victims remain compromised.","evidenceStatus":"verified","confidence":"moderate","confidenceReason":"Primary agency attribution is verified. Public case details and completeness are limited; the local response classification is an editorial inference.","severity":"material","breadth":"multiple-organisations","operationalRelevance":"confirmed","relevanceBasis":"Confirmed relevance to this AI-misuse watch. Exposure of a visitor's own systems remains unassessed.","action":"Check exposure, protect administrative access and rehearse containment with a tested recovery path.","known":["ASD attributes observed intrusions to AI-enabled offensive tools.","The advisory is directed at organisational cyber defence."],"unknown":["Individual incident dates and independently inspectable case records.","Whether the reported victims have fully recovered.","De-Omega-Point's actual exposure and control effectiveness."],"actions":[{"id":"acsc-check-exposure","title":"Check which systems and suppliers are exposed","ownerRole":"System owner or IT provider","verification":"Record the in-scope systems, responsible owners and evidence supporting each exposure decision.","status":"suggested","appliesWhen":"You operate internet-accessible services or depend on external technology suppliers."},{"id":"acsc-protect-access","title":"Review privileged access and phishing-resistant MFA","ownerRole":"Identity or platform administrator","verification":"Attach a dated access review and verify the relevant administrator sign-in controls without exposing credentials.","status":"suggested","appliesWhen":"You administer organisational accounts, cloud systems or agent integrations."},{"id":"acsc-rehearse-recovery","title":"Rehearse containment and recovery","ownerRole":"Incident response lead or business owner","verification":"Document a bounded rehearsal, who can authorise containment and evidence that the recovery path works.","status":"suggested","appliesWhen":"A compromised service could interrupt operations or expose sensitive records."}],"intervention":"A named operator should have authority to pause affected automation under a rehearsed incident procedure.","fallback":"Identify a manual operating route and test the restore process before relying on it.","correction":"Record disputed evidence or changed exposure as a new revision. A task tick alone does not lower the published threat level.","sources":[{"id":"acsc-ai-ost-2026-12-03","url":"https://www.cyber.gov.au/advisory/recent-experiences-of-ai-enabled-offensive-security-tools","title":"Recent experiences of AI-enabled offensive security tools","publisher":"ASD's Australian Cyber Security Centre","publishedAt":"2026-12-03","sourceReviewedAt":"2026-12-31","retrievedAt":"2026-12-31T04:04:00Z","lineageId":"asds-acsc-ai-ost-advisory-2026-12-03","sourceType":"primary-agency-advisory","supports":["reported AI-enabled intrusion pattern","organisational defensive response"]}],"severityBasis":"The advisory describes rapid compromise affecting multiple organisations. The public evidence reviewed does not establish widespread severe operational consequences."},{"id":"nhtsa-waymo-rq26006","recordType":"hazard","title":"Waymo school-bus remedy inquiry","summary":"NHTSA opened a recall query into the adequacy of a Waymo software remedy after reports of vehicles passing stopped school buses. The opening document establishes an inquiry, not a final causal finding.","domain":"Robotics and physical AI","tags":["robotics","physical AI","autonomous vehicles","transport","schools","United States"],"useCaseTags":["robotics operations","public-space autonomy","transport safety"],"tools":["Waymo 5th Generation ADS"],"firstSeenAt":"2026-12-12T00:04:30Z","reportedAt":"2026-11-06","inquiryOpenedAt":"2026-11-06","occurrenceDateStatus":"This is an inquiry date, not the dates of all reported events","lastVerifiedAt":"2026-12-31T04:04:00Z","reviewDue":"2027-01-04T06:00:00+10:30","status":"monitoring","statusReason":"The inquiry is documented. Effectiveness of the school-bus remedy remains uncertain. The separate hand-gesture recall 26E087 does not resolve this question.","evidenceStatus":"uncertain","confidence":"moderate","confidenceReason":"High confidence that the inquiry was opened; current remedy effectiveness and the broader implication remain unresolved here.","severity":"severe","severityBasis":"Potential physical-safety consequence requiring review; this is not a claim of severe harm having occurred in this record.","breadth":"isolated","operationalRelevance":"potential","urgent":true,"action":"If relevant to your fleet or safety work, check the current regulator record and obtain evidence that the remedy handles the affected scenario.","known":["The recall query was opened on 6 November 2026.","Its subject is the effectiveness of recall 25E084's remedy."],"unknown":["A current closure or final causal finding.","Whether later changes resolve the reported behaviour.","Applicability to other vehicles, robots or operating environments."],"actions":[{"id":"nhtsa-check-remedy-evidence","title":"Check the regulator outcome and remedy evidence","ownerRole":"Fleet safety lead or robotics assurance reviewer","verification":"Link the latest official finding and applicable scenario-test evidence; record unresolved gaps before accepting the remedy.","status":"suggested","appliesWhen":"Your work involves the affected system or assessment of public-space autonomy."}],"intervention":"Ask who can halt the affected operation and what triggers intervention.","fallback":"Define a safe alternative for the affected use case before resuming it.","correction":"Update this record when a dated official finding or correction is verified; preserve the earlier assessment and its uncertainty.","sources":[{"id":"nhtsa-rq26006-open-resume","url":"https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf","title":"Recall Query RQ26006: opening resume","publisher":"NHTSA Office of Defects Investigation","publishedAt":"2026-11-06","publicationDateBasis":"Date opened on the official document; a separate web-posting time is not supplied","retrievedAt":"2026-12-31T04:04:00Z","lineageId":"nhtsa-rq26006","sourceType":"primary-regulator-record","supports":["inquiry opening","reported post-remedy concern"],"sourceReviewedAt":"2026-12-31"}]},{"id":"sg-spf-csa-2026-12-27","recordType":"advisory","title":"Singapore authorities confirm AI tool use in breaches","summary":"The joint advisory confirms that AI-enabled tools were involved in breaches at organisations in Singapore. The advisory does not establish a connection to Google.","domain":"AI-enabled cyber misuse","tags":["Singapore","AI agents","identity","organisations"],"useCaseTags":["cloud administration","business operations"],"tools":[],"firstSeenAt":"2026-12-31T03:51:55Z","reportedAt":"2026-12-27","occurrenceDateStatus":"Individual occurrence dates not established","lastVerifiedAt":"2026-12-31T04:04:00Z","reviewDue":"2027-01-04T06:00:00+10:30","status":"monitoring","statusReason":"The extent of recovery for each affected organisation remains unclear.","evidenceStatus":"verified","confidence":"moderate","confidenceReason":"The primary disclosure supports the limited claim. Independent case details and downstream effects remain uncertain.","severity":"material","severityBasis":"Confirmed breaches warrant checks. The advisory does not quantify severe disruption or establish the degree of autonomy.","breadth":"multiple-organisations","operationalRelevance":"confirmed","relevanceBasis":"Directly relevant to monitored AI risk. No exposure of a particular visitor is assumed.","known":["Authorities identified AI-enabled tools across multiple organisations."],"unknown":["The extent of recovery for each affected organisation remains unclear.","How much of each incident was automated."],"action":"Verify who can suspend agent access","actions":[{"id":"sg-spf-csa-2026-12-27-review","title":"Verify who can suspend agent access","ownerRole":"Identity administrator","verification":"Record the authorised reviewer and evidence from a controlled access review.","status":"suggested","appliesWhen":"Cloud administration is part of your work."}],"intervention":"An authorised administrator should be able to suspend affected integrations.","fallback":"Keep a human approval route available during suspension.","correction":"Record new primary findings with dates and retain the original evidence for review.","sources":[{"id":"sg-2026-12-27","title":"Joint advisory on AI-enabled tools in breaches","url":"https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex","publisher":"Singapore Police Force and Cyber Security Agency","publishedAt":"2026-12-27","sourceReviewedAt":"2026-12-31","retrievedAt":"2026-12-31T04:04:00Z","lineageId":"spf-csa-2026-12-27","sourceType":"primary-agency-advisory","supports":["Use of AI-enabled tools in organisational breaches"]}]},{"id":"google-gemini-test-2026-12-24","recordType":"incident","title":"Google reports theft of Gemini code","summary":"Google disclosed that an intruder copied code associated with two Gemini models from a testing environment on 24–25 December. Alphabet and Google describe the same event.","domain":"AI model security","tags":["AI models","cloud","testing","software teams"],"useCaseTags":["AI development","cloud administration"],"tools":[],"firstSeenAt":"2026-12-31T03:51:55Z","reportedAt":"2026-12-29","occurrenceDateStatus":"24–25 December 2026, disclosed on 29 December","lastVerifiedAt":"2026-12-31T04:04:00Z","reviewDue":"2027-01-04T06:00:00+10:30","status":"monitoring","statusReason":"Independent confirmation of containment and the exact assets copied remain outstanding.","evidenceStatus":"verified","confidence":"moderate","confidenceReason":"The primary disclosure supports the limited claim. Independent case details and downstream effects remain uncertain.","severity":"material","severityBasis":"Unauthorised copying is a material loss of control. The reviewed evidence identifies one corporate environment and no confirmed broader operational impact.","breadth":"isolated","operationalRelevance":"confirmed","relevanceBasis":"Directly relevant to monitored AI risk. No exposure of a particular visitor is assumed.","known":["Google reported blocking access.","Google reported no signs of model tampering or unauthorised access to customer, user or training data."],"unknown":["Independent confirmation of containment and the exact assets copied remain outstanding.","The disclosures do not establish that model weights were taken."],"action":"Review custody of model assets in testing","actions":[{"id":"google-gemini-test-2026-12-24-review","title":"Review custody of model assets in testing","ownerRole":"AI platform owner","verification":"Match each approved asset to a custodian and dated access review.","status":"suggested","appliesWhen":"Ai development is part of your work."}],"intervention":"Give a named reviewer authority to pause transfers when records disagree.","fallback":"Hold releases until a reviewer can verify asset provenance.","correction":"Record new primary findings with dates and retain the original evidence for review.","sources":[{"id":"google-2026-12-29","title":"Unauthorised access to a Gemini testing environment","url":"https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/","publisher":"Google","publishedAt":"2026-12-29","sourceReviewedAt":"2026-12-31","retrievedAt":"2026-12-31T04:04:00Z","lineageId":"alphabet-google-dec-2026","sourceType":"primary-corporate-disclosure","supports":["Code copied, reported containment and limits"]},{"id":"sec-2026-12-29","title":"Form 8-K disclosure of the Google intrusion","url":"https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm","publisher":"Alphabet · US SEC","publishedAt":"2026-12-29","sourceReviewedAt":"2026-12-31","retrievedAt":"2026-12-31T04:04:00Z","lineageId":"alphabet-google-dec-2026","sourceType":"primary-corporate-disclosure","supports":["Alphabet filing on the testing environment intrusion"]}]}],"excludedFromIncidentCount":["Regulatory changes without a separately evidenced incident","Product launches and design reviews without evidenced harm or a documented hazard","Duplicate reporting of an existing event or an upstream incident database record","Vulnerability scores without an evidenced incident or an applicable documented hazard"],"assessmentId":"205b38596189b0be","history":[{"id":"9e214b5b1fe55875","assessedAt":"2026-12-12T00:04:30Z","previousTier":null,"tier":3,"label":"Moderate","confidence":"moderate","coverage":"partial","ruleVersion":"dop-threat-v1","reason":"Verified material pressure within the monitored scope.","driverIds":["acsc-ai-ost-pattern-2026-12-03"]},{"id":"198a7c3e2d7f391c","assessedAt":"2026-12-31T14:22:35+10:30","previousTier":3,"tier":3,"label":"Moderate","confidence":"moderate","coverage":"partial","ruleVersion":"dop-threat-v1","reason":"Verified material pressure within the monitored scope.","driverIds":["acsc-ai-ost-pattern-2026-12-03","google-gemini-test-2026-12-24","sg-spf-csa-2026-12-27"]},{"id":"205b38596189b0be","assessedAt":"2026-12-31T14:37:16+10:30","previousTier":3,"tier":3,"label":"Moderate","confidence":"moderate","coverage":"healthy","ruleVersion":"dop-threat-v1","reason":"Verified material pressure within the monitored scope.","driverIds":["acsc-ai-ost-pattern-2026-12-03","google-gemini-test-2026-12-24","sg-spf-csa-2026-12-27"]}],"previousAssessment":{"tier":3,"assessedAt":"2026-12-31T14:22:35+10:30","driverIds":["acsc-ai-ost-pattern-2026-12-03","google-gemini-test-2026-12-24","sg-spf-csa-2026-12-27"]}}</script>
 </body>
 </html>
