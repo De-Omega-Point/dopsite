@@ -1,0 +1,322 @@
+{
+  "schemaVersion": 1,
+  "edition": {
+    "number": 24,
+    "publishedAt": "2026-12-21T11:07:59+10:30",
+    "lastUpdatedAt": "2026-12-21T11:07:59+10:30",
+    "scheduledFor": "2026-12-21T06:00:00+10:30",
+    "displayDate": "Published 21 December 2026",
+    "deck": "AI safety · Robotics · Human agency",
+    "cadence": "Editorial review Monday + Thursday",
+    "nextUpdate": "Editorial review · Monday and Thursday at 6 am Adelaide time",
+    "description": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?"
+  },
+  "metrics": [
+    {
+      "label": "Threat Index",
+      "value": "3 / 5 · Moderate",
+      "trend": "SCOPED RESPONSE PRIORITY",
+      "note": "Monitored global AI incidents. Limited coverage. Response priority for reviewed evidence; not a probability of worldwide harm."
+    },
+    {
+      "label": "Assurance Index",
+      "value": "Not scored",
+      "trend": "PRACTICE, NOT PROOF",
+      "note": "Disclosure, supervision and design review do not prove controls work."
+    },
+    {
+      "label": "Control Debt",
+      "value": "Not scored",
+      "trend": "SCALES NOT VALIDATED",
+      "note": "There is no comparable evidence for a numeric score."
+    },
+    {
+      "label": "Human Authority",
+      "value": "Not scored",
+      "trend": "REVIEW MUST BE USABLE",
+      "note": "Check whether a person can correct a record or pause a machine in practice."
+    },
+    {
+      "label": "Assessment confidence",
+      "value": "Moderate",
+      "trend": "EVIDENCE QUALITY",
+      "note": "Confidence describes the supporting evidence. Coverage and response priority are shown separately."
+    }
+  ],
+  "lead": {
+    "headline": "Human control needs capacity, not just authority",
+    "summary": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?"
+  },
+  "stories": [
+    {
+      "title": "Australian cyber responders warn of capacity pressure",
+      "summary": "CI-ISAC Australia raised its own critical-infrastructure cyber threat level from Elevated to High on 18 December, citing pressure on internal and external response teams. ASD separately urged organisations to prepare for reduced holiday staffing and monitoring. CI-ISAC’s level is a sector warning, not an Australian Government alert or the Observatory’s AI response rating."
+    },
+    {
+      "title": "AMP discloses a breach at its mortgage technology provider",
+      "summary": "AMP Bank says a preliminary investigation found information relating to approximately 4,950 individuals was accessed at Simpology, a supplier supporting its mortgage lending operations. The investigation continues. AI involvement has not been established."
+    },
+    {
+      "title": "Home Affairs temporarily takes some online services offline",
+      "summary": "Home Affairs says a cyber incident affected a public-facing system outside its core operations. The department took some forms and portals offline as a precaution. The notice does not establish how well alternative routes work for people who need timely help."
+    },
+    {
+      "title": "Europe proposes human review for consequential workplace decisions",
+      "summary": "The European Commission’s proposed Quality Jobs Act would reserve dismissal and significant disciplinary decisions for people. Workers could request explanations and human review for qualifying algorithmic decisions or outputs. This is a proposal, not law in force or an Australian obligation."
+    },
+    {
+      "title": "Researchers propose AI-assisted independent auditing",
+      "summary": "A preprint proposes using AI to help independent auditors review evidence from frontier AI developers, with protected access and reviewable findings. The authors propose bounded pilots. The framework is not evidence that AI-assisted audits are already reliable."
+    }
+  ],
+  "threat": {
+    "currentTier": 3,
+    "currentLabel": "Moderate",
+    "score": "3 / 5",
+    "status": "reviewed-pilot",
+    "disclaimer": "Monitored global AI incidents. Limited coverage. Response priority for reviewed evidence; not a probability of worldwide harm.",
+    "assessmentId": "9e214b5b1fe55875",
+    "assessedAt": "2026-12-12T00:04:30Z",
+    "reviewDue": "2026-12-14T06:00:00+10:30",
+    "ruleVersion": "dop-threat-v1",
+    "scope": "Monitored global AI incidents",
+    "confidence": "moderate",
+    "coverage": "partial"
+  },
+  "outlook": {
+    "label": "Test who can act before the deadline",
+    "summary": "Run two fictional cases at once. Record who can see the evidence, who can act and whether people can still get help when a decision is held.",
+    "quote": "Human agency is prime."
+  },
+  "report": {
+    "title": "Human control needs capacity, not just authority",
+    "standfirst": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?",
+    "intro": "An AI oversight plan can name a person and still fail when that person is busy, absent or unable to see the record. This edition looks at what Australian service disruptions and a proposed European worker-review rule can tell us about making intervention usable. It does not attribute the cyber incidents to AI.",
+    "sections": [
+      {
+        "kicker": "01 · Response capacity",
+        "heading": "Australian cyber responders warn of capacity pressure",
+        "body": "CI-ISAC Australia raised its own critical-infrastructure cyber threat level from Elevated to High on 18 December, citing pressure on internal and external response teams. ASD separately urged organisations to prepare for reduced holiday staffing and monitoring. CI-ISAC’s level is a sector warning, not an Australian Government alert or the Observatory’s AI response rating.",
+        "sourceIds": [
+          "ci",
+          "asd"
+        ],
+        "quote": "Name a backup who can open the records and act before the deadline. Then test it with two jobs arriving together."
+      },
+      {
+        "kicker": "02 · Supplier resilience",
+        "heading": "AMP discloses a breach at its mortgage technology provider",
+        "body": "AMP Bank says a preliminary investigation found information relating to approximately 4,950 individuals was accessed at Simpology, a supplier supporting its mortgage lending operations. The investigation continues. AI involvement has not been established.",
+        "sourceIds": [
+          "amp"
+        ],
+        "stat": "About 4,950",
+        "statLabel": "Individuals whose information was accessed, according to preliminary findings cited by AMP"
+      },
+      {
+        "kicker": "03 · Service continuity",
+        "heading": "Home Affairs temporarily takes some online services offline",
+        "body": "Home Affairs says a cyber incident affected a public-facing system outside its core operations. The department took some forms and portals offline as a precaution. The notice does not establish how well alternative routes work for people who need timely help.",
+        "sourceIds": [
+          "home"
+        ]
+      },
+      {
+        "kicker": "04 · Human review",
+        "heading": "Europe proposes human review for consequential workplace decisions",
+        "body": "The European Commission’s proposed Quality Jobs Act would reserve dismissal and significant disciplinary decisions for people. Workers could request explanations and human review for qualifying algorithmic decisions or outputs. This is a proposal, not law in force or an Australian obligation.",
+        "sourceIds": [
+          "eu"
+        ]
+      },
+      {
+        "kicker": "05 · AI safety research",
+        "heading": "Researchers propose AI-assisted independent auditing",
+        "body": "A preprint proposes using AI to help independent auditors review evidence from frontier AI developers, with protected access and reviewable findings. The authors propose bounded pilots. The framework is not evidence that AI-assisted audits are already reliable.",
+        "sourceIds": [
+          "audit"
+        ]
+      }
+    ]
+  },
+  "sources": [
+    {
+      "id": "ci",
+      "publisher": "CI-ISAC Australia",
+      "title": "Cyber threat level raised from Elevated to High",
+      "date": "18 December 2026",
+      "url": "https://ci-isac.org.au/resources-posts/ci-isac-raises-cyber-threat-level-from-elevated-to-high"
+    },
+    {
+      "id": "asd",
+      "publisher": "Australian Signals Directorate",
+      "title": "Get cyber ready before Christmas",
+      "date": "17 December 2026",
+      "url": "https://www.cyber.gov.au/news/get-cyber-ready-before-christmas"
+    },
+    {
+      "id": "amp",
+      "publisher": "AMP Bank",
+      "title": "AMP Bank home loan customer security update",
+      "date": "18 December 2026",
+      "url": "https://www.amp.com.au/about-amp/news/2026/december/AMP-Bank-home-loan-customer-security-update"
+    },
+    {
+      "id": "home",
+      "publisher": "Department of Home Affairs",
+      "title": "Notice about affected online services",
+      "date": "Checked 21 December 2026",
+      "url": "https://www.homeaffairs.gov.au/"
+    },
+    {
+      "id": "audit",
+      "publisher": "Bakker et al. · arXiv",
+      "title": "Automated Auditing: Expanding Independent Oversight of Frontier AI Companies",
+      "date": "15 December 2026 · preprint",
+      "url": "https://arxiv.org/abs/2612.23541"
+    },
+    {
+      "id": "eu",
+      "publisher": "European Commission",
+      "title": "Commission proposes the Quality Jobs Act",
+      "date": "15 December 2026 · proposal",
+      "url": "https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en"
+    },
+    {
+      "id": "robot",
+      "publisher": "NHTSA",
+      "title": "Recall Query RQ26006: Waymo school-bus remedy",
+      "date": "6 November 2026 · continuing watchpoint",
+      "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
+    }
+  ],
+  "voices": [],
+  "incidents": [],
+  "investigativeSummary": "In a fictional exercise, two decisions need review within 10 minutes and each takes eight minutes. One reviewer finishes at minutes 8 and 16. A backup who can see the records and start at minute 1 finishes the second at minute 9. Keep any unverified promise on hold and give people a usable way to seek help. This is a test design, not measured incident-response performance.",
+  "methodology": {
+    "status": "What this edition can tell us",
+    "version": "Selected public cases and guidance",
+    "note": "These examples do not establish how common the risks are or whether global risk rose. The separate scoped incident assessment remains last verified and overdue for review. The CI-ISAC sector warning does not alter it."
+  },
+  "roboticsAssessment": {
+    "scope": "Continuing US automated-driving safety watchpoint.",
+    "assessedAt": "2026-12-21",
+    "status": "CONTINUING REGULATORY WATCHPOINT; NO GLOBAL TREND",
+    "methodologyNote": "This is an open question from an earlier regulator notice, not a newly reported incident or a finding that all autonomous systems share the same risk.",
+    "entries": [
+      {
+        "id": "ROB24-01",
+        "title": "Waymo school-bus remedy remains a watchpoint",
+        "affectedGroup": "Students, families and people using roads near stopped buses",
+        "finding": "NHTSA opened an inquiry into whether an earlier remedy addressed the reported behaviour.",
+        "evidenceStatus": "Regulator opening notice; no final finding verified",
+        "controlGap": "A reported remedy is not proof of safe behaviour in service.",
+        "nextVerification": "Look for an independent finding on remedy effectiveness and any required follow-up.",
+        "sources": [
+          {
+            "title": "Recall Query RQ26006: Waymo school-bus remedy",
+            "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
+          }
+        ]
+      }
+    ],
+    "news": [],
+    "watchlist": [
+      {
+        "title": "Waymo school-bus recall inquiry",
+        "summary": "The US regulator is examining whether an earlier software fix adequately addressed vehicles passing stopped school buses. We have not verified a final finding.",
+        "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
+      }
+    ],
+    "newsCheckedAt": "21 December 2026"
+  },
+  "humanAgencyTracker": {
+    "scope": "Public service continuity and workplace review.",
+    "assessedAt": "2026-12-21",
+    "status": "CASE-SPECIFIC EVIDENCE; NO AGGREGATE SCORE",
+    "methodologyNote": "A route on paper is not evidence that a person received timely help or correction.",
+    "entries": [
+      {
+        "id": "AG24-01",
+        "title": "Can people reach Home Affairs when a form is unavailable?",
+        "affectedGroup": "People needing affected online services",
+        "finding": "A limited number of non-core online services are affected.",
+        "evidenceStatus": "Department notice",
+        "controlGap": "Timeliness and accessibility have not been demonstrated.",
+        "nextVerification": "Check whether a person can use another route and preserve any relevant deadline.",
+        "sources": [
+          {
+            "title": "Notice about affected online services",
+            "url": "https://www.homeaffairs.gov.au/"
+          }
+        ]
+      },
+      {
+        "id": "AG24-02",
+        "title": "Who can correct a consequential workplace decision?",
+        "affectedGroup": "Workers affected by qualifying algorithmic decisions",
+        "finding": "The Commission proposes explanation, human review and correction rights for qualifying cases.",
+        "evidenceStatus": "Legislative proposal, not law in force",
+        "controlGap": "A reviewer may be available too late to affect a shift or pay outcome.",
+        "nextVerification": "In a fictional roster error, test whether an authorised manager can correct the record before it affects the next shift or pay. This is a usability test, not a legal deadline.",
+        "sources": [
+          {
+            "title": "Commission proposes the Quality Jobs Act",
+            "url": "https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en"
+          }
+        ]
+      },
+      {
+        "id": "AG24-03",
+        "title": "Can a named backup take over in time?",
+        "affectedGroup": "People relying on affected services",
+        "finding": "Australian advisories identified pressures on incident-response staffing.",
+        "evidenceStatus": "Primary advisories; no response-time benchmark",
+        "controlGap": "An escalation contact may lack capacity, access or authority.",
+        "nextVerification": "Use two concurrent fictional cases and check who can act before harm.",
+        "sources": [
+          {
+            "title": "Cyber threat level raised from Elevated to High",
+            "url": "https://ci-isac.org.au/resources-posts/ci-isac-raises-cyber-threat-level-from-elevated-to-high"
+          },
+          {
+            "title": "Get cyber ready before Christmas",
+            "url": "https://www.cyber.gov.au/news/get-cyber-ready-before-christmas"
+          }
+        ]
+      }
+    ]
+  },
+  "reportRail": {
+    "direction": "No global trend assigned",
+    "highestSignal": "Available responders matter as much as named responders",
+    "positiveSignal": "Human review and fallback can be tested before release",
+    "bottomLine": "Record who can act, by when and what people can do while waiting."
+  },
+  "focusAreas": [
+    "Response capacity",
+    "Service continuity",
+    "Qualified human review",
+    "Backup and fallback",
+    "Robotics remedy checks",
+    "Independent audit evidence"
+  ],
+  "publicationManifest": {
+    "editionId": "DOP-AIS-2026-12-21-E24",
+    "scheduledFor": "2026-12-21T06:00:00+10:30",
+    "preparedAt": "2026-12-21T11:07:59+10:30",
+    "methodologyVersion": null,
+    "publicRoute": "https://de-omega-point.com/ai-safety/",
+    "mirror": "https://dop-ai-safety-observatory.sammielee.chatgpt.site/",
+    "previousEdition": "archive/edition-23/",
+    "scoreStatus": "No global score; last verified scoped response assessment unchanged",
+    "releasePreparedAt": "2026-12-21T11:07:59+10:30",
+    "editorialStatus": "Public-only, source-checked recovery edition; no new threat rating.",
+    "publicationStatus": "Publication receipts tracked independently.",
+    "publicUrl": "https://de-omega-point.com/ai-safety/",
+    "mirrorStatus": "Publication receipt tracked independently.",
+    "sourceLedgerVerifiedAt": "2026-12-21",
+    "officialLogo": "Existing official brand mark retained; no new external artwork.",
+    "docs": "Website edition; independent publication receipts are tracked outside this payload."
+  }
+}

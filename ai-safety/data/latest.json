@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "edition": {
-    "number": 24,
-    "publishedAt": "2026-12-21T11:07:59+10:30",
-    "lastUpdatedAt": "2026-12-21T11:07:59+10:30",
-    "scheduledFor": "2026-12-21T06:00:00+10:30",
-    "displayDate": "Published 21 December 2026",
+    "number": 25,
+    "publishedAt": "2026-12-31T13:59:24+10:30",
+    "lastUpdatedAt": "2026-12-31T13:59:24+10:30",
+    "scheduledFor": "2026-12-31T06:00:00+10:30",
+    "displayDate": "Published 31 December 2026",
     "deck": "AI safety · Robotics · Human agency",
     "cadence": "Editorial review Monday + Thursday",
     "nextUpdate": "Editorial review · Monday and Thursday at 6 am Adelaide time",
-    "description": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?"
+    "description": "Google reported the theft of Gemini code from a test environment. Its disclosure raises a practical question for every team using AI. Which protections still work outside the usual service?"
   },
   "metrics": [
     {
@@ -21,8 +21,8 @@
     {
       "label": "Assurance Index",
       "value": "Not scored",
-      "trend": "PRACTICE, NOT PROOF",
-      "note": "Disclosure, supervision and design review do not prove controls work."
+      "trend": "VERIFY THE CONTROL",
+      "note": "A policy or disclosure alone cannot demonstrate that a safeguard worked."
     },
     {
       "label": "Control Debt",
@@ -44,29 +44,29 @@
     }
   ],
   "lead": {
-    "headline": "Human control needs capacity, not just authority",
-    "summary": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?"
+    "headline": "What happens when AI code leaves its safeguards behind?",
+    "summary": "Google reported the theft of Gemini code from a test environment. Its disclosure raises a practical question for every team using AI. Which protections still work outside the usual service?"
   },
   "stories": [
     {
-      "title": "Australian cyber responders warn of capacity pressure",
-      "summary": "CI-ISAC Australia raised its own critical-infrastructure cyber threat level from Elevated to High on 18 December, citing pressure on internal and external response teams. ASD separately urged organisations to prepare for reduced holiday staffing and monitoring. CI-ISAC’s level is a sector warning, not an Australian Government alert or the Observatory’s AI response rating."
+      "title": "Google reports theft of Gemini code",
+      "summary": "Google says it blocked access to a test environment. The disclosures do not establish that model weights were taken."
     },
     {
-      "title": "AMP discloses a breach at its mortgage technology provider",
-      "summary": "AMP Bank says a preliminary investigation found information relating to approximately 4,950 individuals was accessed at Simpology, a supplier supporting its mortgage lending operations. The investigation continues. AI involvement has not been established."
+      "title": "Singapore links AI tools to data breaches",
+      "summary": "Investigators identified AI-enabled tools in breaches affecting organisations in Singapore."
     },
     {
-      "title": "Home Affairs temporarily takes some online services offline",
-      "summary": "Home Affairs says a cyber incident affected a public-facing system outside its core operations. The department took some forms and portals offline as a precaution. The notice does not establish how well alternative routes work for people who need timely help."
+      "title": "South Korea sets out workplace guidance for humanoid robots",
+      "summary": "Employers need to assess the tasks people and robots perform together."
     },
     {
-      "title": "Europe proposes human review for consequential workplace decisions",
-      "summary": "The European Commission’s proposed Quality Jobs Act would reserve dismissal and significant disciplinary decisions for people. Workers could request explanations and human review for qualifying algorithmic decisions or outputs. This is a proposal, not law in force or an Australian obligation."
+      "title": "Anthropic ends a Claude Desktop device check",
+      "summary": "A test intended to prevent fraud raised questions about what an app could collect."
     },
     {
-      "title": "Researchers propose AI-assisted independent auditing",
-      "summary": "A preprint proposes using AI to help independent auditors review evidence from frontier AI developers, with protected access and reviewable findings. The authors propose bounded pilots. The framework is not evidence that AI-assisted audits are already reliable."
+      "title": "Blackboard reports broad restoration with exceptions",
+      "summary": "Service availability and a student’s ability to complete an assessment are different measures."
     }
   ],
   "threat": {
@@ -84,204 +84,216 @@
     "coverage": "partial"
   },
   "outlook": {
-    "label": "Test who can act before the deadline",
-    "summary": "Run two fictional cases at once. Record who can see the evidence, who can act and whether people can still get help when a decision is held.",
+    "label": "Trace one safeguard across environments",
+    "summary": "Choose one sensitive action. Ask who can prevent it in testing and in production, then compare the evidence from both environments.",
     "quote": "Human agency is prime."
   },
   "report": {
-    "title": "Human control needs capacity, not just authority",
-    "standfirst": "Australian cyber advisories make the staffing question concrete. Who can act on time when two things go wrong at once?",
-    "intro": "An AI oversight plan can name a person and still fail when that person is busy, absent or unable to see the record. This edition looks at what Australian service disruptions and a proposed European worker-review rule can tell us about making intervention usable. It does not attribute the cyber incidents to AI.",
+    "title": "What happens when AI code leaves its safeguards behind?",
+    "standfirst": "Year-end intelligence · Five cases across model security, cyber incidents, robotics, privacy and service recovery.",
+    "intro": "A safeguard can disappear when software moves, a person changes roles or a service fails. Across these cases, ask who can still intervene and what evidence would show that the intervention worked.",
     "sections": [
       {
-        "kicker": "01 · Response capacity",
-        "heading": "Australian cyber responders warn of capacity pressure",
-        "body": "CI-ISAC Australia raised its own critical-infrastructure cyber threat level from Elevated to High on 18 December, citing pressure on internal and external response teams. ASD separately urged organisations to prepare for reduced holiday staffing and monitoring. CI-ISAC’s level is a sector warning, not an Australian Government alert or the Observatory’s AI response rating.",
+        "kicker": "01 · Model security",
+        "heading": "Google reports theft of Gemini code",
+        "body": "Alphabet disclosed that an intruder copied code associated with Gemini 4 Hydrogen and Carbon on 24–25 December. Google said it had blocked access and found no indication of model tampering or access to customer, user or training data. The filing and the blog share a corporate source. Neither establishes precisely which assets left the environment or whether anyone can reproduce the models.",
         "sourceIds": [
-          "ci",
-          "asd"
+          "sec",
+          "google"
         ],
-        "quote": "Name a backup who can open the records and act before the deadline. Then test it with two jobs arriving together."
+        "quote": "Ask which protections travel with the software and which depend on the service running it."
       },
       {
-        "kicker": "02 · Supplier resilience",
-        "heading": "AMP discloses a breach at its mortgage technology provider",
-        "body": "AMP Bank says a preliminary investigation found information relating to approximately 4,950 individuals was accessed at Simpology, a supplier supporting its mortgage lending operations. The investigation continues. AI involvement has not been established.",
+        "kicker": "02 · Incident evidence",
+        "heading": "Singapore links AI tools to data breaches",
+        "body": "On 27 December the Singapore Police Force and Cyber Security Agency reported evidence of AI-enabled tools in recent breaches. The advisory supports a finding about tool use. It does not establish how much autonomy those tools had or link these breaches to Google. For a response team, the immediate question is whether an authorised person can revoke access and confirm the action worked.",
         "sourceIds": [
-          "amp"
+          "sg"
         ],
-        "stat": "About 4,950",
-        "statLabel": "Individuals whose information was accessed, according to preliminary findings cited by AMP"
+        "stat": "27 December",
+        "statLabel": "Joint advisory from Singapore’s police and cybersecurity agency"
       },
       {
-        "kicker": "03 · Service continuity",
-        "heading": "Home Affairs temporarily takes some online services offline",
-        "body": "Home Affairs says a cyber incident affected a public-facing system outside its core operations. The department took some forms and portals offline as a precaution. The notice does not establish how well alternative routes work for people who need timely help.",
+        "kicker": "03 · Physical safety",
+        "heading": "South Korea sets out workplace guidance for humanoid robots",
+        "body": "Two Korean ministries announced guidance on 29 December for workplaces introducing humanoid robots. It covers risk assessment, training and work procedures. A shared workspace without fencing depends on the safeguards and rules applicable to that task. The guidance alone cannot establish that a particular installation is safe.",
         "sourceIds": [
-          "home"
+          "korea"
         ]
       },
       {
-        "kicker": "04 · Human review",
-        "heading": "Europe proposes human review for consequential workplace decisions",
-        "body": "The European Commission’s proposed Quality Jobs Act would reserve dismissal and significant disciplinary decisions for people. Workers could request explanations and human review for qualifying algorithmic decisions or outputs. This is a proposal, not law in force or an Australian obligation.",
+        "kicker": "04 · Privacy",
+        "heading": "Anthropic ends a Claude Desktop device check",
+        "body": "Digital Trends reported that Anthropic ended a 15–27 December test affecting fewer than 10% of eligible personal accounts. The report describes collection of device identifiers and configuration information and a commitment to delete data subject to retention obligations. We did not independently verify deletion. Ask for an inventory of fields collected and evidence showing how long each was retained.",
         "sourceIds": [
-          "eu"
+          "desktop"
         ]
       },
       {
-        "kicker": "05 · AI safety research",
-        "heading": "Researchers propose AI-assisted independent auditing",
-        "body": "A preprint proposes using AI to help independent auditors review evidence from frontier AI developers, with protected access and reviewable findings. The authors propose bounded pilots. The framework is not evidence that AI-assisted audits are already reliable.",
+        "kicker": "05 · Service recovery",
+        "heading": "Blackboard reports broad restoration with exceptions",
+        "body": "In its 28 December update, Blackboard said it had restored its learning platform across environments except for a small group of affected customers. That update does not tell us whether every student recovered work or received a deadline adjustment. We include this as a continuity case. We found no basis in the update to attribute the incident to AI.",
         "sourceIds": [
-          "audit"
+          "lms"
         ]
       }
     ]
   },
   "sources": [
     {
-      "id": "ci",
-      "publisher": "CI-ISAC Australia",
-      "title": "Cyber threat level raised from Elevated to High",
-      "date": "18 December 2026",
-      "url": "https://ci-isac.org.au/resources-posts/ci-isac-raises-cyber-threat-level-from-elevated-to-high"
+      "id": "sec",
+      "publisher": "Alphabet · US SEC",
+      "title": "Form 8-K disclosure of the Google intrusion",
+      "date": "29 December 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
     },
     {
-      "id": "asd",
-      "publisher": "Australian Signals Directorate",
-      "title": "Get cyber ready before Christmas",
-      "date": "17 December 2026",
-      "url": "https://www.cyber.gov.au/news/get-cyber-ready-before-christmas"
+      "id": "google",
+      "publisher": "Google",
+      "title": "Unauthorised access to a Gemini testing environment",
+      "date": "29 December 2026",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
     },
     {
-      "id": "amp",
-      "publisher": "AMP Bank",
-      "title": "AMP Bank home loan customer security update",
-      "date": "18 December 2026",
-      "url": "https://www.amp.com.au/about-amp/news/2026/december/AMP-Bank-home-loan-customer-security-update"
+      "id": "sg",
+      "publisher": "Singapore Police Force and Cyber Security Agency",
+      "title": "Joint advisory on AI-enabled tools in breaches",
+      "date": "27 December 2026",
+      "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex"
     },
     {
-      "id": "home",
-      "publisher": "Department of Home Affairs",
-      "title": "Notice about affected online services",
-      "date": "Checked 21 December 2026",
-      "url": "https://www.homeaffairs.gov.au/"
+      "id": "korea",
+      "publisher": "Korea.net",
+      "title": "Humanoid robot safety guidance for industrial workplaces",
+      "date": "30 December 2026",
+      "url": "https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497"
     },
     {
-      "id": "audit",
-      "publisher": "Bakker et al. · arXiv",
-      "title": "Automated Auditing: Expanding Independent Oversight of Frontier AI Companies",
-      "date": "15 December 2026 · preprint",
-      "url": "https://arxiv.org/abs/2612.23541"
+      "id": "desktop",
+      "publisher": "Digital Trends · Keval Shukla",
+      "title": "Anthropic ends its Claude Desktop device check",
+      "date": "29 December 2026",
+      "url": "https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/"
     },
     {
-      "id": "eu",
-      "publisher": "European Commission",
-      "title": "Commission proposes the Quality Jobs Act",
-      "date": "15 December 2026 · proposal",
-      "url": "https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en"
-    },
-    {
-      "id": "robot",
-      "publisher": "NHTSA",
-      "title": "Recall Query RQ26006: Waymo school-bus remedy",
-      "date": "6 November 2026 · continuing watchpoint",
-      "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
+      "id": "lms",
+      "publisher": "Blackboard",
+      "title": "LMS service interruption and restoration update, 08:35 EST",
+      "date": "28 December 2026",
+      "url": "https://status.blackboard.com/"
     }
   ],
-  "voices": [],
-  "incidents": [],
-  "investigativeSummary": "In a fictional exercise, two decisions need review within 10 minutes and each takes eight minutes. One reviewer finishes at minutes 8 and 16. A backup who can see the records and start at minute 1 finishes the second at minute 9. Keep any unverified promise on hold and give people a usable way to seek help. This is a test design, not measured incident-response performance.",
+  "voices": [
+    {
+      "speaker": "Google",
+      "role": "Incident disclosure",
+      "date": "29 December 2026",
+      "quote": "Our security teams blocked the attacker’s access to the testing environment.",
+      "context": "This describes containment at the original site. It leaves the use of any copied material unresolved.",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    }
+  ],
+  "incidents": [
+    {
+      "name": "Gemini test environment",
+      "date": "24–25 December · disclosed 29 December 2026",
+      "classification": "Model security",
+      "severity": "Company disclosure",
+      "known": "Google reports that an intruder copied code from two Gemini models.",
+      "unknown": "The disclosures reviewed do not establish whether trained weights were copied.",
+      "lesson": "Keep a record of assets and independently check which protections remain in effect.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+    },
+    {
+      "name": "Singapore organisational breaches",
+      "date": "Advisory issued 27 December 2026",
+      "classification": "AI-enabled misuse",
+      "severity": "Official advisory",
+      "known": "Authorities identified AI-enabled tools in the breaches.",
+      "unknown": "The level of autonomy and the contribution of each tool remain unclear.",
+      "lesson": "Check who can withdraw permissions and how staff verify that access ended.",
+      "url": "https://www.police.gov.sg/media-hub/news/2026/12/20261227_joint_advisory_by_the_singapore_police_force_spf_and_the_cyber_security_agency_of_singapore_csa_on_investigations_into_the_cyberattacks_in_singapore_including_the_use_of_agentic_offensive_frameworks_such_as_artex"
+    }
+  ],
+  "investigativeSummary": "A product can continue working while an incident elsewhere exposes code. Separate the asset copied, the permissions it carried and the protections supplied by the original service. For each, record what is confirmed and what remains unknown.",
   "methodology": {
     "status": "What this edition can tell us",
     "version": "Selected public cases and guidance",
-    "note": "These examples do not establish how common the risks are or whether global risk rose. The separate scoped incident assessment remains last verified and overdue for review. The CI-ISAC sector warning does not alter it."
+    "note": "Selected public reports through 31 December. Company accounts are attributed and the desktop story uses secondary reporting. These cases cannot establish global trends. Moderate (3/5) is the last scoped assessment from 12 December. Its review is overdue and this edition does not renew it."
   },
   "roboticsAssessment": {
-    "scope": "Continuing US automated-driving safety watchpoint.",
-    "assessedAt": "2026-12-21",
-    "status": "CONTINUING REGULATORY WATCHPOINT; NO GLOBAL TREND",
-    "methodologyNote": "This is an open question from an earlier regulator notice, not a newly reported incident or a finding that all autonomous systems share the same risk.",
+    "scope": "Industrial humanoid robots in South Korea",
+    "assessedAt": "2026-12-31",
+    "status": "Workplace guidance",
+    "methodologyNote": "No global trend inferred.",
     "entries": [
       {
-        "id": "ROB24-01",
-        "title": "Waymo school-bus remedy remains a watchpoint",
-        "affectedGroup": "Students, families and people using roads near stopped buses",
-        "finding": "NHTSA opened an inquiry into whether an earlier remedy addressed the reported behaviour.",
-        "evidenceStatus": "Regulator opening notice; no final finding verified",
-        "controlGap": "A reported remedy is not proof of safe behaviour in service.",
-        "nextVerification": "Look for an independent finding on remedy effectiveness and any required follow-up.",
+        "id": "ROB25-01",
+        "title": "South Korea sets out workplace guidance for humanoid robots",
+        "affectedGroup": "Workers sharing space with robots",
+        "finding": "Employers need to assess the tasks people and robots perform together.",
+        "evidenceStatus": "Korea.net",
+        "controlGap": "A written procedure does not demonstrate that staff can stop work safely.",
+        "nextVerification": "Look for task-specific risk assessments and documented training.",
         "sources": [
           {
-            "title": "Recall Query RQ26006: Waymo school-bus remedy",
-            "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
+            "title": "Humanoid robot safety guidance for industrial workplaces",
+            "url": "https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497"
           }
         ]
       }
     ],
-    "news": [],
-    "watchlist": [
+    "news": [
       {
-        "title": "Waymo school-bus recall inquiry",
-        "summary": "The US regulator is examining whether an earlier software fix adequately addressed vehicles passing stopped school buses. We have not verified a final finding.",
-        "url": "https://static.nhtsa.gov/odi/inv/2026/INOA-RQ26006-19477.pdf"
+        "title": "South Korea sets out workplace guidance for humanoid robots",
+        "what": "Employers need to assess the tasks people and robots perform together.",
+        "date": "29 December 2026",
+        "safety": "A written procedure does not demonstrate that staff can stop work safely.",
+        "agency": "Look for task-specific risk assessments and documented training.",
+        "sources": [
+          {
+            "title": "Humanoid robot safety guidance for industrial workplaces",
+            "url": "https://www.korea.net/NewsFocus/Sci-Tech/view?articleId=305497"
+          }
+        ]
       }
     ],
-    "newsCheckedAt": "21 December 2026"
+    "watchlist": [],
+    "newsCheckedAt": "31 December 2026"
   },
   "humanAgencyTracker": {
-    "scope": "Public service continuity and workplace review.",
-    "assessedAt": "2026-12-21",
+    "scope": "Privacy and education service recovery",
+    "assessedAt": "2026-12-31",
     "status": "CASE-SPECIFIC EVIDENCE; NO AGGREGATE SCORE",
-    "methodologyNote": "A route on paper is not evidence that a person received timely help or correction.",
+    "methodologyNote": "Published commitments and individual outcomes are tracked separately.",
     "entries": [
       {
-        "id": "AG24-01",
-        "title": "Can people reach Home Affairs when a form is unavailable?",
-        "affectedGroup": "People needing affected online services",
-        "finding": "A limited number of non-core online services are affected.",
-        "evidenceStatus": "Department notice",
-        "controlGap": "Timeliness and accessibility have not been demonstrated.",
-        "nextVerification": "Check whether a person can use another route and preserve any relevant deadline.",
+        "id": "AG25-01",
+        "title": "Anthropic ends a Claude Desktop device check",
+        "affectedGroup": "People using Claude Desktop",
+        "finding": "A test intended to prevent fraud raised questions about what an app could collect.",
+        "evidenceStatus": "Digital Trends · Keval Shukla",
+        "controlGap": "Users may not know which device fields were collected.",
+        "nextVerification": "Request field-level retention and deletion evidence.",
         "sources": [
           {
-            "title": "Notice about affected online services",
-            "url": "https://www.homeaffairs.gov.au/"
+            "title": "Anthropic ends its Claude Desktop device check",
+            "url": "https://www.digitaltrends.com/computing/anthropic-pulls-the-plug-on-claudes-system-checks/"
           }
         ]
       },
       {
-        "id": "AG24-02",
-        "title": "Who can correct a consequential workplace decision?",
-        "affectedGroup": "Workers affected by qualifying algorithmic decisions",
-        "finding": "The Commission proposes explanation, human review and correction rights for qualifying cases.",
-        "evidenceStatus": "Legislative proposal, not law in force",
-        "controlGap": "A reviewer may be available too late to affect a shift or pay outcome.",
-        "nextVerification": "In a fictional roster error, test whether an authorised manager can correct the record before it affects the next shift or pay. This is a usability test, not a legal deadline.",
+        "id": "AG25-02",
+        "title": "Blackboard reports broad restoration with exceptions",
+        "affectedGroup": "Students and educators",
+        "finding": "Service availability and a student’s ability to complete an assessment are different measures.",
+        "evidenceStatus": "Blackboard",
+        "controlGap": "A restored service does not prove a submission was recovered.",
+        "nextVerification": "Check access, submission history and routes for requesting review.",
         "sources": [
           {
-            "title": "Commission proposes the Quality Jobs Act",
-            "url": "https://employment-social-affairs.ec.europa.eu/news/commission-proposes-quality-jobs-act-strengthen-workers-rights-and-give-businesses-clearer-rules-2026-12-15_en"
-          }
-        ]
-      },
-      {
-        "id": "AG24-03",
-        "title": "Can a named backup take over in time?",
-        "affectedGroup": "People relying on affected services",
-        "finding": "Australian advisories identified pressures on incident-response staffing.",
-        "evidenceStatus": "Primary advisories; no response-time benchmark",
-        "controlGap": "An escalation contact may lack capacity, access or authority.",
-        "nextVerification": "Use two concurrent fictional cases and check who can act before harm.",
-        "sources": [
-          {
-            "title": "Cyber threat level raised from Elevated to High",
-            "url": "https://ci-isac.org.au/resources-posts/ci-isac-raises-cyber-threat-level-from-elevated-to-high"
-          },
-          {
-            "title": "Get cyber ready before Christmas",
-            "url": "https://www.cyber.gov.au/news/get-cyber-ready-before-christmas"
+            "title": "LMS service interruption and restoration update, 08:35 EST",
+            "url": "https://status.blackboard.com/"
           }
         ]
       }
@@ -289,33 +301,33 @@
   },
   "reportRail": {
     "direction": "No global trend assigned",
-    "highestSignal": "Available responders matter as much as named responders",
-    "positiveSignal": "Human review and fallback can be tested before release",
-    "bottomLine": "Record who can act, by when and what people can do while waiting."
+    "highestSignal": "Code was copied from a separate testing environment.",
+    "positiveSignal": "A named reviewer can check evidence of containment and recovery.",
+    "bottomLine": "Verify what remains protected when the environment changes."
   },
   "focusAreas": [
-    "Response capacity",
-    "Service continuity",
-    "Qualified human review",
-    "Backup and fallback",
-    "Robotics remedy checks",
-    "Independent audit evidence"
+    "Model custody",
+    "Incident evidence",
+    "Workplace robotics",
+    "Data minimisation",
+    "Service recovery",
+    "Human intervention"
   ],
   "publicationManifest": {
-    "editionId": "DOP-AIS-2026-12-21-E24",
-    "scheduledFor": "2026-12-21T06:00:00+10:30",
-    "preparedAt": "2026-12-21T11:07:59+10:30",
+    "editionId": "DOP-AIS-2026-12-31-E25",
+    "scheduledFor": "2026-12-31T06:00:00+10:30",
+    "preparedAt": "2026-12-31T13:59:24+10:30",
     "methodologyVersion": null,
     "publicRoute": "https://de-omega-point.com/ai-safety/",
     "mirror": "https://dop-ai-safety-observatory.sammielee.chatgpt.site/",
-    "previousEdition": "archive/edition-23/",
+    "previousEdition": "archive/edition-24/",
     "scoreStatus": "No global score; last verified scoped response assessment unchanged",
-    "releasePreparedAt": "2026-12-21T11:07:59+10:30",
-    "editorialStatus": "Public-only, source-checked recovery edition; no new threat rating.",
+    "releasePreparedAt": "2026-12-31T13:59:24+10:30",
+    "editorialStatus": "Source-checked public recovery edition drawn from the 31 December briefing. No new incident rating.",
     "publicationStatus": "Publication receipts tracked independently.",
     "publicUrl": "https://de-omega-point.com/ai-safety/",
     "mirrorStatus": "Publication receipt tracked independently.",
-    "sourceLedgerVerifiedAt": "2026-12-21",
+    "sourceLedgerVerifiedAt": "2026-12-31",
     "officialLogo": "Existing official brand mark retained; no new external artwork.",
     "docs": "Website edition; independent publication receipts are tracked outside this payload."
   }
