@@ -2,8 +2,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const page = readFileSync('ai-visibility/index.html','utf8');
-test('public homepage links directly to the audit page',()=>{
- for(const path of ['index.html','app/page.tsx']) assert.match(readFileSync(path,'utf8'),/href="\/ai-visibility\/"/);
+test('homepage highlights the three focus areas and existing agent check',()=>{
+ const assurance = readFileSync('ai-assurance/index.html','utf8');
+ for(const path of ['index.html','app/page.tsx']){
+  const home=readFileSync(path,'utf8');
+  assert.ok(home.includes('space &amp; defence.'));
+  assert.ok(home.includes('href="#systems"') && home.includes('id="systems"'));
+  for(const id of ['assessment','sprint']){
+   assert.ok(home.includes('/ai-assurance/#'+id));
+   assert.ok(assurance.includes('id="'+id+'"'));
+  }
+ }
  assert.ok(!page.includes('chatgpt.site'));
 });
 test('requests are separate, addressed and prefilled',()=>{
@@ -19,7 +28,7 @@ test('manual review has consistent scope and working destinations',()=>{
   const source=readFileSync(path,'utf8');
   assert.doesNotMatch(source,/About 20 seconds|Competitor readiness|AI readiness scan/i);
   for(const id of ['request','check']){
-   assert.ok(source.includes('/ai-visibility/#'+id));
+   if(source.includes('/ai-visibility/#')) assert.ok(source.includes('/ai-visibility/#'+id));
    assert.ok(page.includes('id="'+id+'"'));
   }
  }

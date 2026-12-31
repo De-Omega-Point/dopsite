@@ -15,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "De-Omega-Point | Homepage Audits, Apps & AI Safety",
-  description: "Get a free headline rewrite or an A$99 homepage audit for your small business. Explore De-Omega-Point apps and AI safety research.",
+  title: "De-Omega-Point | AI Safety, Space & Defence",
+  description: "Adelaide-based De-Omega-Point examines how people can keep control of AI agents, with a focus on safety in space and defence.",
   other: {
     "codex-preview": "development",
   },
