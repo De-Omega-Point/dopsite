@@ -120,7 +120,9 @@ function checkThreatState(data, evidence, page, where) {
 
 const approved = await readFile(new URL('../ai-safety/outlook-2027/index.html',import.meta.url),'utf8');
 const digest = createHash('sha256').update(approved).digest('hex');
-assert(digest==='cb9fd9869499292c7d22197d70be3f9f7dc3e7dc5545cc6d56615e29a5428aa8','Approved Outlook changed');
+assert(digest==='b7b44e869769d1d17f8593de2d58be58e0364c692b23cc06281b4b1557b2a9fa','Approved Outlook changed');
+const returnLink = approved.match(/<a href="([^"]+)" aria-label="Back to the AI Safety Observatory"[^>]*><img [^>]*><\/a>/)?.[1];
+assert(returnLink==='../','Missing Observatory return link on the logo');
 const baseline = checkEdition(local, "Repository", html);
 checkThreatState(local, register, html, 'Repository');
 console.log("Local AI Safety edition valid:", JSON.stringify(baseline));
@@ -148,6 +150,7 @@ let report = await reportResponse.text();
 if(url.hostname.endsWith('.chatgpt.site') && report!==approved) {
   report=report.replace(/<script>\(function\(\)(?=[^]*?\/cdn-cgi\/challenge-platform\/)(?:(?!<\/script>)[\s\S])*<\/script>\s*/,'');
 }
+assert(new URL(returnLink,reportResponse.url).href===new URL('./',url).href,'Outlook logo would return to the wrong Observatory');
 assert(report===approved,'Public 2027 Outlook differs from approved report');
 const remote = await feedResponse.json();
 const page = await pageResponse.text();
