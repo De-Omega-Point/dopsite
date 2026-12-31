@@ -24,3 +24,17 @@ test('a current report cannot mask old, duplicate or missing source checks',asyn
     assert.throws(()=>verifyReview(copy,now));
   }
 });
+
+test('perspectives must have current analysis, dated forecasts and traceable evidence',async()=>{
+ const {verifyPerspectives}=await import('../scripts/threat-coverage.mjs');
+ const feed=JSON.parse(await readFile(new URL('../ai-safety/data/latest.json',import.meta.url)));
+ const now=new Date(feed.edition.lastUpdatedAt);
+ assert.equal(verifyPerspectives(feed,now).edition,feed.edition.number);
+ assert.throws(()=>verifyPerspectives(feed,new Date(feed.threat.reviewDue)));
+ for(const change of [p=>p.edition--,p=>p.reviewedAt='2020-01-01T12:00:00Z',p=>p.forecasts=[],
+   p=>p.forecasts[0].sourceIds=['missing'],p=>p.forecasts[0].signal='',p=>p.forecasts[0].confidence='']){
+   const copy=structuredClone(feed);
+   change(copy.perspectives);
+   assert.throws(()=>verifyPerspectives(copy,now));
+ }
+});

@@ -104,3 +104,9 @@ main{padding-top:28px}
 footer button{font:inherit;background:none;color:white;border:0;padding:10px}
 @media(max-width:550px){.risk .spread{flex-wrap:wrap;line-height:1.6;margin:8px 0}.risk .spread b{font-size:14px}.risk .spread .score{font-size:18px}#editionStatus{margin-left:0;display:block}.hero .risk{margin-top:14px}}
 @media print{details.row{break-inside:avoid}header,footer,#threat-levels{print-color-adjust:exact}.grid{display:block}button,.button{display:none}.risk{margin-top:20px}}
+.perspectives .grid{padding-top:22px}
+.perspectives h3{font-size:clamp(22px,2vw,28px);line-height:1.18;letter-spacing:-.025em;margin:10px 0 14px}
+.perspectives details.row>summary{font-size:18px;padding:13px 0}
+.perspectives .source{display:inline-block}
+@media(max-width:850px){.perspectives .grid>div+div{margin-top:24px}header nav div{gap:10px;flex-wrap:wrap;justify-content:flex-start}}
+@media(min-width:851px) and (max-width:1020px){header nav div{gap:12px;font-size:11px}}

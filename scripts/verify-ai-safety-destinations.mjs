@@ -12,6 +12,8 @@ const main=process.env.AI_SAFETY_PUBLIC_URL||'https://de-omega-point.com/ai-safe
 if(new URL(main).origin===new URL(mirror).origin)throw new Error('Main and mirror must be different destinations.');
 const feed=await readFile(new URL('../ai-safety/data/latest.json',import.meta.url));
 const receipt={schemaVersion:1,checkedAt:new Date().toISOString(),edition:JSON.parse(feed).edition,feedSha256:createHash('sha256').update(feed).digest('hex'),destinations:{}};
+const {edition,reviewedAt,forecasts}=JSON.parse(feed).perspectives;
+receipt.perspectives={edition,reviewedAt,forecasts:forecasts.length,report:'outlook-2027/',sha256:createHash('sha256').update(await readFile(new URL('../ai-safety/outlook-2027/index.html',import.meta.url))).digest('hex')};
 const register=await readFile(new URL("../ai-safety/data/incident-register.json",import.meta.url));
 const {assessmentId,assessedAt,reviewDue,coverage}=JSON.parse(register);
 receipt.review={assessmentId,assessedAt,reviewDue,coverage,registerSha256:createHash("sha256").update(register).digest("hex")};

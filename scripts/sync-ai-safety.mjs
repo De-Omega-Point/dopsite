@@ -4,7 +4,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 import {isDeepStrictEqual} from 'node:util';
 import {elements,escapeHTML as e,syncBindings,auditBindings} from './ai-safety-html.mjs';
-import {renderBrief, renderPanels,renderSources,renderEditorial,renderReportSources} from '../ai-safety/panels.mjs';
+import {renderPerspectives, renderBrief, renderPanels,renderSources,renderEditorial,renderReportSources} from '../ai-safety/panels.mjs';
 import {validateRegister} from '../ai-safety/threat-model.mjs';
 import {renderThreatPanel} from '../ai-safety/threat-panel.mjs';
 import {applyThreatAssessment} from '../ai-safety/threat-state.mjs';
@@ -42,6 +42,8 @@ if(!oldHistory.some(entry=>entry.id===assessmentId)){
 }
 const data=applyThreatAssessment(JSON.parse(originalFeed),register,{now:register.assessedAt});
 html=html.replace(/<!-- BRIEF:START -->[\s\S]*?<!-- BRIEF:END -->/,()=> '<!-- BRIEF:START -->'+renderBrief(register,data.threat,'Last verified')+'<!-- BRIEF:END -->');
+if(!html.includes('<!-- PERSPECTIVES:START -->'))throw Error('Missing perspectives mount');
+html=html.replace(/<!-- PERSPECTIVES:START -->[\s\S]*?<!-- PERSPECTIVES:END -->/,()=> '<!-- PERSPECTIVES:START -->'+renderPerspectives(data)+'<!-- PERSPECTIVES:END -->');
 const sourceSection=elements(html).find(n=>n.attrs.id==='sources');
 if(!sourceSection)throw Error('Missing evidence ledger');
 const list=elements(html).find(n=>n.tag==='ol'&&n.start>sourceSection.start&&n.end<sourceSection.end);

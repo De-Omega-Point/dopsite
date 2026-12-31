@@ -46,3 +46,21 @@ export function verifyReview(r, now = new Date()) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   console.log(verifyReview(JSON.parse(await readFile(new URL('../ai-safety/data/incident-register.json',import.meta.url)))));
 }
+
+// The editorial outlook has its own review time, independent of the incident register.
+export function verifyPerspectives(data, now = new Date()) {
+  const p = data.perspectives;
+  const reviewed = instant(p?.reviewedAt);
+  const slot = reviewWindow(now).start;
+  assert.equal(p.edition, data.edition.number, 'Perspectives edition mismatch');
+  assert.equal(clock.format(instant(data.edition.scheduledFor)), slot, 'Incorrect scheduled edition');
+  assert(clock.format(reviewed) >= slot && reviewed <= now.getTime() &&
+    reviewed <= instant(data.edition.lastUpdatedAt), 'Stale or future perspectives review');
+  const present = value => typeof value === 'string' && value.trim().length > 0;
+  assert(present(p.headline) && present(p.analysis) && Array.isArray(p.forecasts) && p.forecasts.length, 'Missing perspective or forecasts');
+  for(const f of p.forecasts) {
+    assert([f.title,f.horizon,f.confidence,f.forecast,f.signal,f.review].every(present), 'Incomplete forecast');
+    assert(Array.isArray(f.sourceIds) && f.sourceIds.length && f.sourceIds.every(id=>data.sources.some(s=>s.id===id && /^https:\/\//.test(s.url))), 'Missing forecast evidence');
+  }
+  return {edition:p.edition,reviewedAt:p.reviewedAt,forecasts:p.forecasts.length};
+}

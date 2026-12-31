@@ -1,4 +1,4 @@
-import { renderBrief, renderPanels, renderSources, renderEditorial, renderReportSources } from "./panels.mjs?v=simplified-1";
+import { renderPerspectives, renderBrief, renderPanels, renderSources, renderEditorial, renderReportSources } from "./panels.mjs?v=outlook-1";
 import { validateRegister } from "./threat-model.mjs";
 import { applyThreatAssessment, threatPresentation, selectRegisterUpdate } from "./threat-state.mjs";
 import { mountThreatPanel } from "./threat-panel.js";
@@ -72,6 +72,8 @@ function latestScheduledEditionDate() {
 
 function renderEdition(data) {
   if (threatRegister) data = applyThreatAssessment(data, threatRegister, { feedError: threatFeedError });
+  const perspectives = document.querySelector('#editionPerspectives');
+  if (perspectives) perspectives.innerHTML = renderPerspectives(data);
   const editorial = document.querySelector("#editionEditorial");
   if (editorial) editorial.innerHTML = renderEditorial(data);
   document.querySelectorAll("[data-section-sources]").forEach(node => { node.innerHTML = renderReportSources(data, Number(node.dataset.sectionSources)); });
