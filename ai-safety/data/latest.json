@@ -3,7 +3,7 @@
   "edition": {
     "number": 25,
     "publishedAt": "2026-12-31T13:59:24+10:30",
-    "lastUpdatedAt": "2026-12-31T14:22:35+10:30",
+    "lastUpdatedAt": "2026-12-31T14:37:16+10:30",
     "scheduledFor": "2026-12-31T06:00:00+10:30",
     "displayDate": "Published 31 December 2026",
     "deck": "AI safety · Robotics · Human agency",
@@ -16,7 +16,7 @@
       "label": "Threat Index",
       "value": "3 / 5 · Moderate",
       "trend": "SCOPED RESPONSE PRIORITY",
-      "note": "Monitored global AI incidents. Limited coverage. Response priority for reviewed evidence; not a probability of worldwide harm."
+      "note": "Monitored global AI incidents. Current assessment. Response priority for reviewed evidence; not a probability of worldwide harm."
     },
     {
       "label": "Assurance Index",
@@ -74,14 +74,14 @@
     "currentLabel": "Moderate",
     "score": "3 / 5",
     "status": "reviewed-pilot",
-    "disclaimer": "Monitored global AI incidents. Limited coverage. Response priority for reviewed evidence; not a probability of worldwide harm.",
-    "assessmentId": "198a7c3e2d7f391c",
-    "assessedAt": "2026-12-31T14:22:35+10:30",
+    "disclaimer": "Monitored global AI incidents. Current assessment. Response priority for reviewed evidence; not a probability of worldwide harm.",
+    "assessmentId": "205b38596189b0be",
+    "assessedAt": "2026-12-31T14:37:16+10:30",
     "reviewDue": "2027-01-04T06:00:00+10:30",
     "ruleVersion": "dop-threat-v1",
     "scope": "Monitored global AI incidents",
     "confidence": "moderate",
-    "coverage": "partial"
+    "coverage": "healthy"
   },
   "outlook": {
     "label": "Trace one safeguard across environments",
@@ -219,7 +219,7 @@
   "methodology": {
     "status": "What this edition can tell us",
     "version": "Selected public cases and guidance",
-    "note": "Selected public reports through 31 December. The desktop story uses secondary reporting. The 31 December incident review retained Moderate (3/5) with moderate confidence and limited coverage. The Australian and Singapore advisories and the Google disclosure support material concern. The Waymo school-bus inquiry remains an urgent watch item outside the rating. See Threat levels for the next review and current status."
+    "note": "Selected public reports through 31 December. The desktop story uses secondary reporting. The 31 December incident review retained Moderate (3/5) with moderate confidence and all seven monitored source families checked in a selective review. The Australian and Singapore advisories and the Google disclosure support material concern. The Waymo school-bus inquiry remains an urgent watch item outside the rating. See Threat levels for the next review and current status."
   },
   "roboticsAssessment": {
     "scope": "Industrial humanoid robots in South Korea",
@@ -321,7 +321,7 @@
     "publicRoute": "https://de-omega-point.com/ai-safety/",
     "mirror": "https://dop-ai-safety-observatory.sammielee.chatgpt.site/",
     "previousEdition": "archive/edition-24/",
-    "scoreStatus": "31 December review under dop-threat-v1. Moderate (3/5), moderate confidence, limited coverage. No global score.",
+    "scoreStatus": "31 December review under dop-threat-v1. Moderate (3/5), moderate confidence, all seven monitored source families checked in a selective review. No global score.",
     "releasePreparedAt": "2026-12-31T13:59:24+10:30",
     "editorialStatus": "Edition 25, updated with the 31 December incident assessment.",
     "publicationStatus": "Publication receipts tracked independently.",

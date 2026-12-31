@@ -4,6 +4,7 @@
  * Read-only: it never fabricates an edition, alters scores or republishes old news.
  * Usage: node scripts/verify-ai-safety.mjs [local|public]
  */
+import { verifyReview } from "./threat-coverage.mjs";
 import { readFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { auditBindings } from "./ai-safety-html.mjs";
@@ -146,6 +147,7 @@ assert(remote.edition.number === local.edition.number, "Public JSON edition numb
 assert(remote.lead.headline === local.lead.headline, "Public lead headline differs from approved repository feed.");
 assert(page.includes('"datePublished": "' + baseline.published + '"'), "Public HTML metadata is out of sync.");
 assert(page.includes(local.edition.displayDate), "Public HTML date fallback is out of sync.");
+console.log("Adelaide incident review:", verifyReview(remoteEvidence));
 console.log("PASS: public AI Safety edition " + baseline.edition + " (" + baseline.published + ") matches verified repository content.");
 console.log("Note: this tests publication and internal anchor references, NOT external source uptime or a separate Sites mirror.");
 

@@ -69,7 +69,7 @@ The pilot retained Level 3 with moderate confidence. Three records support a mat
 
 The school-bus remedy inquiry RQ26006 stays on the urgent evidence list. The [separate recall 26E087](https://static.nhtsa.gov/odi/rcl/2026/RCAK-26E087-9613.pdf) concerns hand gestures. It does not establish the outcome of RQ26006. The workplace robotics guidance and the service restoration report are context. The desktop privacy report still requires primary evidence for classification.
 
-The register records four checked source families of seven. Three discovery or enrichment feeds remain unconnected. Check the dated register for later reviews.
+The initial 31 December review checked four families. The follow-up sampled all seven, including [AIID 1300](https://incidentdatabase.ai/cite/1300/), [OECD coverage](https://oecd.ai/en/incidents/2025-10-21-06e5), [another OECD lead](https://oecd.ai/en/incidents/2026-12-24-933a) and a CISA KEV watchlist check. Coverage counts families checked in the review window. It cannot measure completeness or independent corroboration. These checks run on demand during reviews.
 
 ## Primary references
 
