@@ -1,0 +1,58 @@
+name: Observatory threat scale visual regression
+
+# Separate from the editorial publication gate. Tests only: no schedule,
+# deployment, live probes or publication writes.
+on:
+  pull_request:
+    paths:
+      - "ai-safety/index.html"
+      - "ai-safety/*.css"
+      - "ai-safety/app.js"
+      - "ai-safety/threat-*.js"
+      - "ai-safety/threat-*.mjs"
+      - "tests/threat-layout.browser.py"
+      - ".github/workflows/threat-layout.yml"
+  push:
+    branches: [main]
+    paths:
+      - "ai-safety/index.html"
+      - "ai-safety/*.css"
+      - "ai-safety/app.js"
+      - "ai-safety/threat-*.js"
+      - "ai-safety/threat-*.mjs"
+      - "tests/threat-layout.browser.py"
+      - ".github/workflows/threat-layout.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  visual-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install pinned browser test runner
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps ${{ matrix.browser }}
+      - name: Render Observatory against layout assertions
+        run: python tests/threat-layout.browser.py --browser ${{ matrix.browser }}
+      - name: Keep visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: threat-layout-${{ matrix.browser }}
+          path: artifacts/threat-layout/
+          if-no-files-found: warn
+          retention-days: 14
