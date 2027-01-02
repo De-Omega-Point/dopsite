@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import { actionKey, formatThreatTime, getProfileChoices, renderThreatPanel } from '../ai-safety/threat-panel.mjs';
 import { buildActionExport, createLocalStore, sanitiseLocalState, THREAT_LOCAL_KEY } from '../ai-safety/threat-panel.js';
 
@@ -167,4 +168,20 @@ test('action export identifies the assessed scope and distinguishes completion f
   assert.equal(result.actions[0].owner, 'Local owner');
   assert.match(result.actions[0].evidenceStatus, /risk reduction not independently verified/);
   assert.match(result.note, /does not change/);
+});
+
+// The component must own its layout, even if the Observatory stylesheet changes.
+test('threat scale owns its grid, wrapping and print selection styles', () => {
+  const css = readFileSync(new URL('../ai-safety/threat-panel.css', import.meta.url), 'utf8');
+  const list = css.match(/#threat-levels \.threat-list\s*\{([^}]+)\}/)?.[1];
+  const row = css.match(/#threat-levels \.threat-list > div\s*\{([^}]+)\}/)?.[1];
+  const cells = css.match(/#threat-levels \.threat-list > div > \*\s*\{([^}]+)\}/)?.[1];
+  assert.match(list || '', /display:\s*grid\b/);
+  assert.match(row || '', /display:\s*grid\b/);
+  assert.match(row || '', /grid-template-columns:[^;]*minmax\(0,\s*1fr\)/);
+  assert.match(cells || '', /min-width:\s*0\b/);
+  assert.match(cells || '', /overflow-wrap:\s*anywhere\b/);
+  const print = css.slice(css.indexOf('@media print'));
+  assert.match(print, /#threat-levels \.threat-list > div,[\s\S]*?break-inside:\s*avoid/);
+  assert.match(print, /#threat-levels \.threat-list \.current\s*\{[^}]*border-color:\s*#111/);
 });
